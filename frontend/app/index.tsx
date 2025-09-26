@@ -1,30 +1,219 @@
-import { Text, View, StyleSheet, Image } from "react-native";
+import React from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 
-const EXPO_PUBLIC_BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
-
-export default function Index() {
-  console.log(EXPO_PUBLIC_BACKEND_URL, "EXPO_PUBLIC_BACKEND_URL");
-
+export default function HomeScreen() {
   return (
-    <View style={styles.container}>
-      <Image
-        source={require("../assets/images/app-image.png")}
-        style={styles.image}
-      />
-    </View>
+    <SafeAreaView style={styles.container}>
+      <StatusBar style="dark" />
+      
+      {/* Header */}
+      <View style={styles.header}>
+        <View style={styles.headerContent}>
+          <Ionicons name="heart" size={32} color="#E91E63" />
+          <Text style={styles.headerTitle}>Family Emotions</Text>
+        </View>
+        <Text style={styles.headerSubtitle}>
+          Ajude o seu filho a gerir as emoções
+        </Text>
+      </View>
+
+      {/* Main Actions */}
+      <View style={styles.mainActions}>
+        <TouchableOpacity 
+          style={[styles.actionButton, styles.primaryButton]}
+          onPress={() => router.push('/nova-situacao')}
+        >
+          <View style={styles.buttonContent}>
+            <Ionicons name="add-circle" size={40} color="#FFFFFF" />
+            <Text style={styles.buttonTitle}>Nova Situação</Text>
+            <Text style={styles.buttonSubtitle}>
+              Registar uma nova atitude emocional
+            </Text>
+          </View>
+        </TouchableOpacity>
+
+        <TouchableOpacity 
+          style={[styles.actionButton, styles.secondaryButton]}
+          onPress={() => router.push('/historico')}
+        >
+          <View style={styles.buttonContent}>
+            <Ionicons name="time" size={40} color="#2196F3" />
+            <Text style={[styles.buttonTitle, { color: '#2196F3' }]}>Histórico</Text>
+            <Text style={[styles.buttonSubtitle, { color: '#666' }]}>
+              Ver situações anteriores e análises
+            </Text>
+          </View>
+        </TouchableOpacity>
+      </View>
+
+      {/* Quick Stats */}
+      <View style={styles.quickStats}>
+        <Text style={styles.statsTitle}>Resumo Rápido</Text>
+        <View style={styles.statsRow}>
+          <View style={styles.statItem}>
+            <Text style={styles.statNumber}>0</Text>
+            <Text style={styles.statLabel}>Situações</Text>
+          </View>
+          <View style={styles.statItem}>
+            <Text style={styles.statNumber}>0</Text>
+            <Text style={styles.statLabel}>Crianças</Text>
+          </View>
+        </View>
+      </View>
+
+      {/* Bottom Navigation Hint */}
+      <View style={styles.bottomHint}>
+        <TouchableOpacity 
+          style={styles.profileButton}
+          onPress={() => router.push('/perfis')}
+        >
+          <Ionicons name="person" size={20} color="#666" />
+          <Text style={styles.profileText}>Gerir Perfis</Text>
+        </TouchableOpacity>
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#0c0c0c",
-    alignItems: "center",
-    justifyContent: "center",
+    backgroundColor: '#F8F9FA',
   },
-  image: {
-    width: "100%",
-    height: "100%",
-    resizeMode: "contain",
+  header: {
+    paddingHorizontal: 24,
+    paddingTop: 20,
+    paddingBottom: 32,
+    backgroundColor: '#FFFFFF',
+    borderBottomLeftRadius: 20,
+    borderBottomRightRadius: 20,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+  headerContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  headerTitle: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#212529',
+    marginLeft: 12,
+  },
+  headerSubtitle: {
+    fontSize: 16,
+    color: '#6C757D',
+    fontWeight: '500',
+  },
+  mainActions: {
+    paddingHorizontal: 24,
+    paddingTop: 32,
+    gap: 16,
+  },
+  actionButton: {
+    borderRadius: 16,
+    padding: 24,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+  primaryButton: {
+    backgroundColor: '#E91E63',
+  },
+  secondaryButton: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#E3F2FD',
+  },
+  buttonContent: {
+    alignItems: 'center',
+  },
+  buttonTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    marginTop: 12,
+  },
+  buttonSubtitle: {
+    fontSize: 14,
+    color: '#FFFFFF',
+    opacity: 0.9,
+    marginTop: 4,
+    textAlign: 'center',
+  },
+  quickStats: {
+    paddingHorizontal: 24,
+    paddingTop: 32,
+  },
+  statsTitle: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#212529',
+    marginBottom: 16,
+  },
+  statsRow: {
+    flexDirection: 'row',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    padding: 16,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    elevation: 2,
+  },
+  statItem: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  statNumber: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#E91E63',
+  },
+  statLabel: {
+    fontSize: 14,
+    color: '#6C757D',
+    marginTop: 4,
+  },
+  bottomHint: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    paddingHorizontal: 24,
+    paddingBottom: 32,
+  },
+  profileButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#E9ECEF',
+  },
+  profileText: {
+    fontSize: 14,
+    color: '#666',
+    marginLeft: 8,
   },
 });
