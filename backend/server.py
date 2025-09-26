@@ -25,7 +25,7 @@ app = FastAPI(title="Family Emotions API", version="1.0.0")
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
-# MongoDB ObjectId converter
+# MongoDB ObjectId converter for Pydantic v2
 class PyObjectId(ObjectId):
     @classmethod
     def __get_validators__(cls):
@@ -38,8 +38,9 @@ class PyObjectId(ObjectId):
         return ObjectId(v)
 
     @classmethod
-    def __modify_schema__(cls, field_schema):
+    def __get_pydantic_json_schema__(cls, field_schema, handler):
         field_schema.update(type="string")
+        return field_schema
 
 # === MODELS ===
 
