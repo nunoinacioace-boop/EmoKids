@@ -90,7 +90,8 @@ export default function SelecionarAtitudeScreen() {
     try {
       console.log('Loading attitudes...');
       setLoading(true);
-      const fetchedAttitudes = await api.getAttitudes();
+      const currentLanguage = language || 'pt';
+      const fetchedAttitudes = await api.getAttitudes(currentLanguage);
       
       console.log('Fetched attitudes:', fetchedAttitudes);
       
