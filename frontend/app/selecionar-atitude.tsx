@@ -82,9 +82,9 @@ export default function SelecionarAtitudeScreen() {
   };
 
   useEffect(() => {
-    console.log('SelecionarAtitude - useEffect triggered');
+    console.log('SelecionarAtitude - useEffect triggered', { language });
     loadAttitudes();
-  }, []);
+  }, [language]); // Add language as dependency
 
   const loadAttitudes = async () => {
     try {
