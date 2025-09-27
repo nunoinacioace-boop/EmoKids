@@ -8,6 +8,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 
 export default function HomeScreen() {
   const { children, situations, loading } = useAppContext();
+  const { translations } = useLanguage();
 
   const totalSituations = situations.length;
   const totalChildren = children.length;
