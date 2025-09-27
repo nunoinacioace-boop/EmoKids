@@ -314,7 +314,7 @@ frontend:
     implemented: true
     working: false
     file: "/app/frontend/app/perfis.tsx"
-    stuck_count: 2
+    stuck_count: 3
     priority: "high"
     needs_retesting: false
     status_history:
@@ -327,6 +327,9 @@ frontend:
       - working: false
         agent: "testing"
         comment: "❌ COMPREHENSIVE INVESTIGATION COMPLETED: 1) ✅ Navigation to 'Gerir Perfis' works correctly, 2) ✅ Children load properly (5 profiles: 2 Gabriel, 3 Maria), 3) ✅ Delete buttons are visually present (red trash icons), 4) ✅ Code has been updated to use Pressable components with proper accessibility attributes (accessibilityRole='button', accessibilityLabel), 5) ❌ CRITICAL ISSUE: Delete buttons are still not triggering the handleDeleteChild function. The buttons are visible and have proper styling but clicking them does not execute any JavaScript. No console logs show 'handleDeleteChild called', no Alert.alert() appears, no API calls are made. ROOT CAUSE: The Pressable components are not properly handling click events in the web environment, despite having correct accessibility attributes. This is a React Native Web compatibility issue where Pressable onPress events are not being triggered."
+      - working: false
+        agent: "testing"
+        comment: "❌ CRITICAL DISCOVERY: WebButton component testing IMPOSSIBLE due to complete page crash. The profiles page (/perfis) crashes with React Native Web CSS error: 'Failed to set an indexed property [0] on CSSStyleDeclaration: Indexed property setter is not supported.' This occurs during React rendering before any components can be interacted with. FINDINGS: 1) ✅ Home page loads correctly, 2) ✅ Other pages (Nova Situação) work fine, 3) ❌ CRITICAL: Profiles page completely broken - red error screen appears immediately upon navigation, 4) ❌ WebButton cannot be tested as page doesn't render. ROOT CAUSE: React Native Web CSS compatibility issue in profiles page styling, not the WebButton component itself. The entire page needs CSS fixes before WebButton functionality can be evaluated."
 
 metadata:
   created_by: "testing_agent"
