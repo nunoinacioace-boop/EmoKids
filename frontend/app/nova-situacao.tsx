@@ -75,7 +75,14 @@ export default function NovaSituacaoScreen() {
                 <TouchableOpacity
                   key={child.id}
                   style={styles.childItem}
-                  onPress={() => router.push(`/selecionar-atitude?childId=${child.id}&childName=${encodeURIComponent(child.name)}&childAge=${child.age}`)}
+                  onPress={() => router.push({
+                    pathname: '/selecionar-atitude',
+                    params: {
+                      childId: child.id,
+                      childName: child.name,
+                      childAge: child.age.toString()
+                    }
+                  })}
                 >
                   <View style={styles.childItemContent}>
                     <View style={styles.childItemAvatar}>
