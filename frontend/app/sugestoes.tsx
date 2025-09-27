@@ -268,7 +268,16 @@ export default function SugestoesScreen() {
       >
         <View style={styles.modalOverlay}>
           <View style={styles.modalContainer}>
-            <Text style={styles.modalTitle}>Como foi a eficácia?</Text>
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitle}>Como foi a eficácia?</Text>
+              <TouchableOpacity
+                style={styles.closeButton}
+                onPress={() => setShowRatingModal(false)}
+              >
+                <Ionicons name="close" size={24} color="#6C757D" />
+              </TouchableOpacity>
+            </View>
+            
             <Text style={styles.modalSubtitle}>
               Avalie como as sugestões funcionaram (opcional)
             </Text>
@@ -282,14 +291,16 @@ export default function SugestoesScreen() {
                 style={[styles.modalButton, styles.skipButton]}
                 onPress={handleSubmitRating}
               >
-                <Text style={styles.skipButtonText}>Pular Avaliação</Text>
+                <Text style={styles.skipButtonText}>Registar sem Avaliação</Text>
               </TouchableOpacity>
               
               <TouchableOpacity
                 style={[styles.modalButton, styles.submitButton]}
                 onPress={handleSubmitRating}
               >
-                <Text style={styles.submitButtonText}>Registar</Text>
+                <Text style={styles.submitButtonText}>
+                  {selectedRating > 0 ? 'Registar Avaliação' : 'Registar'}
+                </Text>
               </TouchableOpacity>
             </View>
           </View>
