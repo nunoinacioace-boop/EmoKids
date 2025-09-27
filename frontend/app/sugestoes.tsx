@@ -1,0 +1,573 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  View, 
+  Text, 
+  StyleSheet, 
+  SafeAreaView, 
+  TouchableOpacity, 
+  ScrollView, 
+  Alert,
+  Modal 
+} from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { Ionicons } from '@expo/vector-icons';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useApi, Suggestion } from '../hooks/useApi';
+
+export default function SugestoesScreen() {
+  const params = useLocalSearchParams();
+  const api = useApi();
+  const [suggestion, setSuggestion] = useState<Suggestion | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [showRatingModal, setShowRatingModal] = useState(false);
+  const [selectedRating, setSelectedRating] = useState<number>(0);
+  const [notes, setNotes] = useState('');
+  
+  const childId = params.childId as string;
+  const childName = params.childName as string;
+  const childAge = parseInt(params.childAge as string);
+  const attitudeId = params.attitudeId as string;
+  const attitudeName = params.attitudeName as string;
+
+  useEffect(() => {
+    loadSuggestion();
+  }, []);
+
+  const loadSuggestion = async () => {
+    try {
+      setLoading(true);
+      const fetchedSuggestion = await api.getSuggestionsForChild(childId, attitudeId);
+      setSuggestion(fetchedSuggestion);
+    } catch (error) {
+      Alert.alert('Erro', 'Não foi possível carregar as sugestões');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleFinalizeSituation = () => {
+    setShowRatingModal(true);
+  };
+
+  const handleSubmitRating = async () => {
+    try {
+      await api.createSituation(
+        childId,
+        attitudeId,
+        suggestion?.id,
+        selectedRating || undefined,
+        notes || undefined
+      );
+
+      Alert.alert(
+        'Situação Registada',
+        'A situação foi registada com sucesso!',
+        [
+          {
+            text: 'Ver Histórico',
+            onPress: () => {
+              setShowRatingModal(false);
+              router.push('/historico');
+            }
+          },
+          {
+            text: 'Nova Situação',
+            onPress: () => {
+              setShowRatingModal(false);
+              router.push('/nova-situacao');
+            }
+          },
+          {
+            text: 'Voltar ao Início',
+            style: 'cancel',
+            onPress: () => {
+              setShowRatingModal(false);
+              router.push('/');
+            }
+          }
+        ]
+      );
+    } catch (error) {
+      Alert.alert('Erro', 'Não foi possível registar a situação');
+    }
+  };
+
+  const renderStars = () => {
+    const stars = [];
+    for (let i = 1; i <= 5; i++) {
+      stars.push(
+        <TouchableOpacity
+          key={i}
+          onPress={() => setSelectedRating(i)}
+        >
+          <Ionicons
+            name={i <= selectedRating ? 'star' : 'star-outline'}
+            size={40}
+            color={i <= selectedRating ? '#FFC107' : '#CED4DA'}
+            style={styles.star}
+          />
+        </TouchableOpacity>
+      );
+    }
+    return stars;
+  };
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <StatusBar style="dark" />
+      
+      {/* Header */}
+      <View style={styles.header}>
+        <TouchableOpacity 
+          style={styles.backButton}
+          onPress={() => router.back()}
+        >
+          <Ionicons name="arrow-back" size={24} color="#212529" />
+        </TouchableOpacity>
+        <Text style={styles.headerTitle}>Sugestões</Text>
+        <View style={styles.headerSpace} />
+      </View>
+
+      <ScrollView style={styles.content}>
+        {/* Step Indicator */}
+        <View style={styles.stepContainer}>
+          <View style={styles.stepIndicator}>
+            <View style={styles.stepDot}>
+              <Ionicons name="checkmark" size={16} color="#FFFFFF" />
+            </View>
+            <View style={styles.stepLine} />
+            <View style={styles.stepDot}>
+              <Ionicons name="checkmark" size={16} color="#FFFFFF" />
+            </View>
+            <View style={styles.stepLine} />
+            <View style={[styles.stepDot, styles.stepDotActive]}>
+              <Text style={styles.stepNumber}>3</Text>
+            </View>
+          </View>
+
+          <View style={styles.stepLabels}>
+            <Text style={styles.stepLabel}>Criança</Text>
+            <Text style={styles.stepLabel}>Atitude</Text>
+            <Text style={[styles.stepLabel, styles.stepLabelActive]}>Sugestões</Text>
+          </View>
+        </View>
+
+        {/* Situation Summary */}
+        <View style={styles.situationSummary}>
+          <View style={styles.summaryItem}>
+            <Ionicons name="person" size={16} color="#E91E63" />
+            <Text style={styles.summaryText}>{childName} ({childAge} anos)</Text>
+          </View>
+          <View style={styles.summaryItem}>
+            <Ionicons name="information-circle" size={16} color="#6C757D" />
+            <Text style={styles.summaryText}>{attitudeName}</Text>
+          </View>
+        </View>
+
+        {loading ? (
+          <View style={styles.loadingContainer}>
+            <Text style={styles.loadingText}>Carregando sugestões...</Text>
+          </View>
+        ) : suggestion ? (
+          <View style={styles.suggestionContainer}>
+            <Text style={styles.suggestionTitle}>{suggestion.title}</Text>
+            <Text style={styles.suggestionDescription}>{suggestion.description}</Text>
+
+            {/* Techniques */}
+            <View style={styles.section}>
+              <View style={styles.sectionHeader}>
+                <Ionicons name="bulb-outline" size={20} color="#FFC107" />
+                <Text style={styles.sectionTitle}>Técnicas</Text>
+              </View>
+              <View style={styles.listContainer}>
+                {suggestion.techniques.map((technique, index) => (
+                  <View key={index} style={styles.listItem}>
+                    <View style={styles.listBullet} />
+                    <Text style={styles.listText}>{technique}</Text>
+                  </View>
+                ))}
+              </View>
+            </View>
+
+            {/* Helpful Phrases */}
+            <View style={styles.section}>
+              <View style={styles.sectionHeader}>
+                <Ionicons name="chatbubble-outline" size={20} color="#28A745" />
+                <Text style={styles.sectionTitle}>Frases Úteis</Text>
+              </View>
+              <View style={styles.listContainer}>
+                {suggestion.helpful_phrases.map((phrase, index) => (
+                  <View key={index} style={styles.phraseItem}>
+                    <Ionicons name="quote" size={16} color="#28A745" />
+                    <Text style={styles.phraseText}>"{phrase}"</Text>
+                  </View>
+                ))}
+              </View>
+            </View>
+
+            {/* Activities */}
+            <View style={styles.section}>
+              <View style={styles.sectionHeader}>
+                <Ionicons name="game-controller-outline" size={20} color="#2196F3" />
+                <Text style={styles.sectionTitle}>Atividades</Text>
+              </View>
+              <View style={styles.listContainer}>
+                {suggestion.activities.map((activity, index) => (
+                  <View key={index} style={styles.listItem}>
+                    <View style={styles.listBullet} />
+                    <Text style={styles.listText}>{activity}</Text>
+                  </View>
+                ))}
+              </View>
+            </View>
+          </View>
+        ) : (
+          <View style={styles.errorContainer}>
+            <Text style={styles.errorText}>Nenhuma sugestão encontrada</Text>
+          </View>
+        )}
+      </ScrollView>
+
+      {/* Action Button */}
+      {suggestion && (
+        <View style={styles.actionContainer}>
+          <TouchableOpacity
+            style={styles.actionButton}
+            onPress={handleFinalizeSituation}
+          >
+            <Text style={styles.actionButtonText}>Registar Situação</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+
+      {/* Rating Modal */}
+      <Modal
+        visible={showRatingModal}
+        transparent={true}
+        animationType="fade"
+        onRequestClose={() => setShowRatingModal(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContainer}>
+            <Text style={styles.modalTitle}>Como foi a eficácia?</Text>
+            <Text style={styles.modalSubtitle}>
+              Avalie como as sugestões funcionaram (opcional)
+            </Text>
+
+            <View style={styles.starsContainer}>
+              {renderStars()}
+            </View>
+
+            <View style={styles.modalButtons}>
+              <TouchableOpacity
+                style={[styles.modalButton, styles.skipButton]}
+                onPress={handleSubmitRating}
+              >
+                <Text style={styles.skipButtonText}>Pular Avaliação</Text>
+              </TouchableOpacity>
+              
+              <TouchableOpacity
+                style={[styles.modalButton, styles.submitButton]}
+                onPress={handleSubmitRating}
+              >
+                <Text style={styles.submitButtonText}>Registar</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F8F9FA',
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 24,
+    paddingVertical: 16,
+    backgroundColor: '#FFFFFF',
+    borderBottomWidth: 1,
+    borderBottomColor: '#E9ECEF',
+  },
+  backButton: {
+    padding: 8,
+    marginLeft: -8,
+  },
+  headerTitle: {
+    flex: 1,
+    fontSize: 20,
+    fontWeight: '600',
+    color: '#212529',
+    textAlign: 'center',
+  },
+  headerSpace: {
+    width: 40,
+  },
+  content: {
+    flex: 1,
+    paddingHorizontal: 24,
+  },
+  stepContainer: {
+    paddingTop: 32,
+    marginBottom: 24,
+  },
+  stepIndicator: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 8,
+  },
+  stepDot: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: '#28A745',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stepDotActive: {
+    backgroundColor: '#E91E63',
+  },
+  stepNumber: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  stepLine: {
+    flex: 1,
+    height: 2,
+    backgroundColor: '#28A745',
+    marginHorizontal: 8,
+  },
+  stepLabels: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 8,
+  },
+  stepLabel: {
+    fontSize: 12,
+    color: '#6C757D',
+    fontWeight: '500',
+  },
+  stepLabelActive: {
+    color: '#E91E63',
+    fontWeight: '600',
+  },
+  situationSummary: {
+    backgroundColor: '#FFFFFF',
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 24,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    elevation: 2,
+  },
+  summaryItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  summaryText: {
+    fontSize: 16,
+    color: '#212529',
+    marginLeft: 8,
+    fontWeight: '500',
+  },
+  loadingContainer: {
+    padding: 48,
+    alignItems: 'center',
+  },
+  loadingText: {
+    fontSize: 16,
+    color: '#6C757D',
+  },
+  suggestionContainer: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    padding: 24,
+    marginBottom: 100,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    elevation: 2,
+  },
+  suggestionTitle: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#212529',
+    marginBottom: 8,
+  },
+  suggestionDescription: {
+    fontSize: 16,
+    color: '#6C757D',
+    lineHeight: 24,
+    marginBottom: 32,
+  },
+  section: {
+    marginBottom: 32,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#212529',
+    marginLeft: 8,
+  },
+  listContainer: {
+    gap: 12,
+  },
+  listItem: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+  },
+  listBullet: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: '#E91E63',
+    marginTop: 8,
+    marginRight: 12,
+  },
+  listText: {
+    fontSize: 16,
+    color: '#212529',
+    lineHeight: 24,
+    flex: 1,
+  },
+  phraseItem: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    backgroundColor: '#F8F9FA',
+    padding: 12,
+    borderRadius: 8,
+    borderLeftWidth: 3,
+    borderLeftColor: '#28A745',
+  },
+  phraseText: {
+    fontSize: 16,
+    color: '#212529',
+    fontStyle: 'italic',
+    lineHeight: 24,
+    marginLeft: 8,
+    flex: 1,
+  },
+  errorContainer: {
+    padding: 48,
+    alignItems: 'center',
+  },
+  errorText: {
+    fontSize: 16,
+    color: '#DC3545',
+  },
+  actionContainer: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    paddingHorizontal: 24,
+    paddingVertical: 16,
+    backgroundColor: '#FFFFFF',
+    borderTopWidth: 1,
+    borderTopColor: '#E9ECEF',
+  },
+  actionButton: {
+    backgroundColor: '#E91E63',
+    borderRadius: 8,
+    paddingVertical: 16,
+    alignItems: 'center',
+  },
+  actionButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalContainer: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    padding: 24,
+    margin: 24,
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 8,
+    elevation: 5,
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#212529',
+    marginBottom: 8,
+    textAlign: 'center',
+  },
+  modalSubtitle: {
+    fontSize: 16,
+    color: '#6C757D',
+    marginBottom: 24,
+    textAlign: 'center',
+  },
+  starsContainer: {
+    flexDirection: 'row',
+    marginBottom: 32,
+  },
+  star: {
+    marginHorizontal: 4,
+  },
+  modalButtons: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  modalButton: {
+    paddingVertical: 12,
+    paddingHorizontal: 24,
+    borderRadius: 8,
+    minWidth: 120,
+  },
+  skipButton: {
+    backgroundColor: '#F8F9FA',
+    borderWidth: 1,
+    borderColor: '#DEE2E6',
+  },
+  skipButtonText: {
+    fontSize: 16,
+    fontWeight: '500',
+    color: '#6C757D',
+    textAlign: 'center',
+  },
+  submitButton: {
+    backgroundColor: '#E91E63',
+  },
+  submitButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#FFFFFF',
+    textAlign: 'center',
+  },
+});
