@@ -307,7 +307,6 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    paddingHorizontal: 24,
   },
   emptyState: {
     alignItems: 'center',
@@ -342,23 +341,61 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     marginLeft: 8,
   },
-  futureFeatures: {
-    paddingTop: 32,
+  filterContainer: {
+    paddingHorizontal: 24,
+    paddingVertical: 16,
   },
-  futureTitle: {
-    fontSize: 18,
+  filterTitle: {
+    fontSize: 16,
     fontWeight: '600',
     color: '#212529',
-    marginBottom: 16,
-    textAlign: 'center',
+    marginBottom: 12,
   },
-  featureList: {
-    gap: 12,
+  childFilter: {
+    flexDirection: 'row',
   },
-  featureCard: {
+  filterChip: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 20,
     backgroundColor: '#FFFFFF',
-    padding: 20,
+    borderWidth: 1,
+    borderColor: '#DEE2E6',
+    marginRight: 8,
+  },
+  filterChipActive: {
+    backgroundColor: '#E91E63',
+    borderColor: '#E91E63',
+  },
+  filterChipText: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: '#6C757D',
+  },
+  filterChipTextActive: {
+    color: '#FFFFFF',
+  },
+  analyticsContainer: {
+    paddingHorizontal: 24,
+    paddingBottom: 16,
+  },
+  analyticsTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#212529',
+    marginBottom: 16,
+  },
+  summaryStats: {
+    flexDirection: 'row',
+    gap: 12,
+    marginBottom: 16,
+  },
+  statCard: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+    padding: 16,
     borderRadius: 12,
+    alignItems: 'center',
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
@@ -368,16 +405,121 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 2,
   },
-  featureCardTitle: {
+  statNumber: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#E91E63',
+  },
+  statLabel: {
+    fontSize: 14,
+    color: '#6C757D',
+    marginTop: 4,
+  },
+  insightCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 16,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    elevation: 2,
+  },
+  insightHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  insightTitle: {
     fontSize: 16,
     fontWeight: '600',
     color: '#212529',
-    marginTop: 8,
+    marginLeft: 8,
+  },
+  insightContent: {
+    gap: 8,
+  },
+  insightItem: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 4,
+  },
+  insightItemText: {
+    fontSize: 14,
+    color: '#212529',
+    flex: 1,
+  },
+  insightItemCount: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#6C757D',
+  },
+  ratingContainer: {
+    flexDirection: 'row',
+    flex: 1,
+  },
+  recentContainer: {
+    paddingHorizontal: 24,
+    paddingBottom: 32,
+  },
+  recentTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#212529',
+    marginBottom: 16,
+  },
+  situationsList: {
+    gap: 12,
+  },
+  situationCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    padding: 16,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    elevation: 2,
+  },
+  situationHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  situationInfo: {
+    flex: 1,
+  },
+  situationChild: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#212529',
+  },
+  situationDate: {
+    fontSize: 12,
+    color: '#6C757D',
+    marginTop: 2,
+  },
+  situationRating: {
+    flexDirection: 'row',
+  },
+  situationAttitude: {
+    fontSize: 14,
+    color: '#E91E63',
+    fontWeight: '500',
     marginBottom: 4,
   },
-  featureCardText: {
+  situationNotes: {
     fontSize: 14,
     color: '#6C757D',
-    lineHeight: 20,
+    fontStyle: 'italic',
   },
 });
