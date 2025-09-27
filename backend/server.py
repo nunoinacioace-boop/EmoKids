@@ -105,6 +105,103 @@ class SituationRecordCreate(BaseModel):
     effectiveness_rating: Optional[int] = Field(None, ge=1, le=5)
     notes: Optional[str] = None
 
+# === TRANSLATION DICTIONARIES ===
+ATTITUDE_TRANSLATIONS = {
+    "birra": {
+        "name": {
+            "pt": "Birra",
+            "en": "Tantrum",
+            "es": "Rabieta", 
+            "fr": "Colère"
+        },
+        "description": {
+            "pt": "Choro intenso, gritos, resistência a instruções",
+            "en": "Intense crying, screaming, resistance to instructions",
+            "es": "Llanto intenso, gritos, resistencia a instrucciones",
+            "fr": "Pleurs intenses, cris, résistance aux instructions"
+        }
+    },
+    "silencio": {
+        "name": {
+            "pt": "Silêncio",
+            "en": "Silence",
+            "es": "Silencio",
+            "fr": "Silence"
+        },
+        "description": {
+            "pt": "Retraimento, não comunicação, isolamento",
+            "en": "Withdrawal, non-communication, isolation", 
+            "es": "Retraimiento, no comunicación, aislamiento",
+            "fr": "Repli sur soi, non-communication, isolement"
+        }
+    },
+    "agressividade": {
+        "name": {
+            "pt": "Agressividade",
+            "en": "Aggression",
+            "es": "Agresividad",
+            "fr": "Agressivité"
+        },
+        "description": {
+            "pt": "Comportamento violento, bater, atirar objetos",
+            "en": "Violent behavior, hitting, throwing objects",
+            "es": "Comportamiento violento, golpear, arrojar objetos", 
+            "fr": "Comportement violent, frapper, lancer des objets"
+        }
+    },
+    "choro": {
+        "name": {
+            "pt": "Choro",
+            "en": "Crying",
+            "es": "Llanto",
+            "fr": "Pleurs"
+        },
+        "description": {
+            "pt": "Choro prolongado sem motivo aparente",
+            "en": "Prolonged crying without apparent reason",
+            "es": "Llanto prolongado sin razón aparente", 
+            "fr": "Pleurs prolongés sans raison apparente"
+        }
+    },
+    "euforia": {
+        "name": {
+            "pt": "Euforia Excessiva",
+            "en": "Excessive Euphoria",
+            "es": "Euforia Excesiva",
+            "fr": "Euphorie Excessive"
+        },
+        "description": {
+            "pt": "Excitação extrema, hiperatividade, dificuldade em se acalmar",
+            "en": "Extreme excitement, hyperactivity, difficulty calming down",
+            "es": "Excitación extrema, hiperactividad, dificultad para calmarse",
+            "fr": "Excitation extrême, hyperactivité, difficulté à se calmer"
+        }
+    },
+    "ansiedade": {
+        "name": {
+            "pt": "Ansiedade",
+            "en": "Anxiety",
+            "es": "Ansiedad",
+            "fr": "Anxiété"
+        },
+        "description": {
+            "pt": "Preocupação excessiva, nervosismo, medos",
+            "en": "Excessive worry, nervousness, fears",
+            "es": "Preocupación excesiva, nerviosismo, miedos",
+            "fr": "Inquiétude excessive, nervosité, peurs"
+        }
+    }
+}
+
+def translate_attitude(attitude: EmotionalAttitude, language: str = "pt") -> dict:
+    """Translate attitude to requested language"""
+    translated = attitude.dict()
+    if attitude.id in ATTITUDE_TRANSLATIONS:
+        translations = ATTITUDE_TRANSLATIONS[attitude.id]
+        translated["name"] = translations["name"].get(language, attitude.name)
+        translated["description"] = translations["description"].get(language, attitude.description)
+    return translated
+
 # === PRE-DEFINED DATA ===
 
 EMOTIONAL_ATTITUDES = [
