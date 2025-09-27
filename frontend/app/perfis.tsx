@@ -121,17 +121,6 @@ export default function PerfisScreen() {
                   </View>
                 </View>
                 
-                {/* Botão de teste grande e visível */}
-                <TouchableOpacity
-                  style={styles.testDeleteButton}
-                  onPress={() => {
-                    console.log('🔥 BOTÃO TESTE CLICADO!', child);
-                    handleDeleteChild(child);
-                  }}
-                >
-                  <Text style={styles.testDeleteText}>ELIMINAR TESTE</Text>
-                </TouchableOpacity>
-                
                 <View style={styles.childActions}>
                   <WebButton
                     style={{
@@ -152,7 +141,7 @@ export default function PerfisScreen() {
                       ...styles.deleteButton,
                     }}
                     onPress={() => {
-                      console.log('Delete button clicked via WebButton!', child);
+                      console.log('🗑️ Eliminando perfil de', child.name);
                       handleDeleteChild(child);
                     }}
                     accessibilityLabel={`Eliminar perfil de ${child.name}`}
