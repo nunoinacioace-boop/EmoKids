@@ -328,14 +328,21 @@ async def create_child_profile(child_data: ChildProfileCreate):
     created_child = await db.children.find_one({"_id": result.inserted_id})
     return ChildProfile(**created_child)
 
-@api_router.get("/children", response_model=List[ChildProfile])
+@api_router.get("/children")
 async def get_children():
     children = await db.children.find().sort("created_at", -1).to_list(100)
-    # Convert _id to string for frontend compatibility
+    # Convert to JSON-serializable format with id field
+    result = []
     for child in children:
-        child["id"] = str(child["_id"])
-        child["_id"] = str(child["_id"])  # Also convert the _id field
-    return [ChildProfile(**child) for child in children]
+        child_data = {
+            "id": str(child["_id"]),
+            "name": child["name"],
+            "age": child["age"],
+            "created_at": child["created_at"].isoformat() if child.get("created_at") else None,
+            "updated_at": child["updated_at"].isoformat() if child.get("updated_at") else None
+        }
+        result.append(child_data)
+    return result
 
 @api_router.get("/children/{child_id}", response_model=ChildProfile)
 async def get_child(child_id: str):
