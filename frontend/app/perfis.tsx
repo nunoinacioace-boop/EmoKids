@@ -142,7 +142,10 @@ export default function PerfisScreen() {
                 
                 <View style={styles.childActions}>
                   <WebButton
-                    style={[styles.actionButton, styles.editButton]}
+                    style={{
+                      ...styles.actionButton,
+                      ...styles.editButton,
+                    }}
                     onPress={() => {
                       console.log('Edit button clicked via WebButton!', child);
                       router.push(`/criar-perfil?id=${child.id}&name=${encodeURIComponent(child.name)}&age=${child.age}`);
@@ -152,7 +155,10 @@ export default function PerfisScreen() {
                     <Ionicons name="pencil" size={16} color="#2196F3" />
                   </WebButton>
                   <WebButton
-                    style={[styles.actionButton, styles.deleteButton]}
+                    style={{
+                      ...styles.actionButton,
+                      ...styles.deleteButton,
+                    }}
                     onPress={() => {
                       console.log('Delete button clicked via WebButton!', child);
                       handleDeleteChild(child);
