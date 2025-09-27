@@ -34,9 +34,8 @@ export default function HomeScreen() {
             style={styles.languageButton}
             onPress={() => setShowLanguageModal(true)}
           >
-            <Ionicons name="language" size={24} color="#666" />
             <Text style={styles.languageText}>
-              {availableLanguages.find(lang => lang.code === language)?.flag || '🌐'}
+              {language?.toUpperCase() || 'PT'}
             </Text>
           </TouchableOpacity>
         </View>
