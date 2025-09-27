@@ -110,43 +110,103 @@ class SituationRecordCreate(BaseModel):
 EMOTIONAL_ATTITUDES = [
     EmotionalAttitude(
         id="birra",
-        name="Birra",
-        description="Choro intenso, gritos, resistência a instruções",
+        name={
+            "pt": "Birra",
+            "en": "Tantrum", 
+            "es": "Rabieta",
+            "fr": "Colère"
+        },
+        description={
+            "pt": "Choro intenso, gritos, resistência a instruções",
+            "en": "Intense crying, screaming, resistance to instructions",
+            "es": "Llanto intenso, gritos, resistencia a instrucciones", 
+            "fr": "Pleurs intenses, cris, résistance aux instructions"
+        },
         category="resistencia",
         age_groups=["0-3", "4-6", "7-12"]
     ),
     EmotionalAttitude(
         id="silencio",
-        name="Silêncio",
-        description="Retraimento, não comunicação, isolamento",
+        name={
+            "pt": "Silêncio",
+            "en": "Silence",
+            "es": "Silencio", 
+            "fr": "Silence"
+        },
+        description={
+            "pt": "Retraimento, não comunicação, isolamento",
+            "en": "Withdrawal, non-communication, isolation",
+            "es": "Retraimiento, no comunicación, aislamiento",
+            "fr": "Repli sur soi, non-communication, isolement"
+        },
         category="retraimento",
         age_groups=["4-6", "7-12", "13-18"]
     ),
     EmotionalAttitude(
         id="agressividade",
-        name="Agressividade",
-        description="Comportamento violento, bater, atirar objetos",
+        name={
+            "pt": "Agressividade",
+            "en": "Aggression",
+            "es": "Agresividad",
+            "fr": "Agressivité"
+        },
+        description={
+            "pt": "Comportamento violento, bater, atirar objetos",
+            "en": "Violent behavior, hitting, throwing objects",
+            "es": "Comportamiento violento, golpear, arrojar objetos",
+            "fr": "Comportement violent, frapper, lancer des objets"
+        },
         category="agressao",
         age_groups=["4-6", "7-12", "13-18"]
     ),
     EmotionalAttitude(
         id="choro",
-        name="Choro",
-        description="Choro prolongado sem motivo aparente",
+        name={
+            "pt": "Choro",
+            "en": "Crying",
+            "es": "Llanto",
+            "fr": "Pleurs"
+        },
+        description={
+            "pt": "Choro prolongado sem motivo aparente",
+            "en": "Prolonged crying without apparent reason",
+            "es": "Llanto prolongado sin razón aparente",
+            "fr": "Pleurs prolongés sans raison apparente"
+        },
         category="tristeza",
         age_groups=["0-3", "4-6", "7-12"]
     ),
     EmotionalAttitude(
         id="euforia",
-        name="Euforia Excessiva",
-        description="Excitação extrema, hiperatividade, dificuldade em se acalmar",
+        name={
+            "pt": "Euforia Excessiva",
+            "en": "Excessive Euphoria",
+            "es": "Euforia Excesiva",
+            "fr": "Euphorie Excessive"
+        },
+        description={
+            "pt": "Excitação extrema, hiperatividade, dificuldade em se acalmar",
+            "en": "Extreme excitement, hyperactivity, difficulty calming down",
+            "es": "Excitación extrema, hiperactividad, dificultad para calmarse",
+            "fr": "Excitation extrême, hyperactivité, difficulté à se calmer"
+        },
         category="excitacao",
         age_groups=["4-6", "7-12", "13-18"]
     ),
     EmotionalAttitude(
         id="ansiedade",
-        name="Ansiedade",
-        description="Preocupação excessiva, nervosismo, medos",
+        name={
+            "pt": "Ansiedade",
+            "en": "Anxiety",
+            "es": "Ansiedad",
+            "fr": "Anxiété"
+        },
+        description={
+            "pt": "Preocupação excessiva, nervosismo, medos",
+            "en": "Excessive worry, nervousness, fears",
+            "es": "Preocupación excesiva, nerviosismo, miedos",
+            "fr": "Inquiétude excessive, nervosité, peurs"
+        },
         category="ansiedade",
         age_groups=["7-12", "13-18"]
     ),
