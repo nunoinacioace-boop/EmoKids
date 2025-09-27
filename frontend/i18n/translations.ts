@@ -758,6 +758,30 @@ export const translations: Record<string, Translations> = {
     english: "Anglais",
     spanish: "Espagnol",
     french: "Français",
+    
+    // Missing translations - French
+    analyticsFor: "Analyses pour",
+    analyticsByChild: "Analyses par enfant:",
+    all: "Tous",
+    mostCommonAttitudes: "Attitudes Les Plus Communes",
+    mostEffectiveSuggestions: "Suggestions Les Plus Efficaces",
+    recentSituations: "Situations Récentes",
+    clearAll: "Tout Effacer",
+    deleteSituation: "Supprimer cette situation",
+    noSuggestionsFound: "Aucune suggestion trouvée",
+    situationRegistered: "Situation Enregistrée",
+    situationRegisteredSuccess: "La situation a été enregistrée avec succès!",
+    howEffective: "Quelle était l'efficacité?",
+    rateEffectiveness: "Évaluez l'efficacité des suggestions (optionnel)",
+    registerWithoutRating: "Enregistrer sans Évaluation",
+    register: "Enregistrer",
+    registerRating: "Enregistrer l'Évaluation",
+    registerSituation: "Enregistrer la Situation",
+    techniques: "Techniques",
+    helpfulPhrases: "Phrases Utiles",
+    activities: "Activités",
+    noSituationsRegistered: "Aucune situation enregistrée",
+    noSituationsText: "Commencez à enregistrer les situations émotionnelles de vos enfants pour voir les analyses et les modèles ici.",
   }
 };
 
