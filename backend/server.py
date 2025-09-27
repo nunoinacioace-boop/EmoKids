@@ -344,7 +344,7 @@ async def get_children():
         result.append(child_data)
     return result
 
-@api_router.get("/children/{child_id}", response_model=ChildProfile)
+@api_router.get("/children/{child_id}")
 async def get_child(child_id: str):
     if not ObjectId.is_valid(child_id):
         raise HTTPException(status_code=400, detail="Invalid child ID format")
@@ -352,7 +352,16 @@ async def get_child(child_id: str):
     child = await db.children.find_one({"_id": ObjectId(child_id)})
     if not child:
         raise HTTPException(status_code=404, detail="Child not found")
-    return ChildProfile(**child)
+    
+    # Convert to JSON-serializable format
+    child_data = {
+        "id": str(child["_id"]),
+        "name": child["name"],
+        "age": child["age"],
+        "created_at": child["created_at"].isoformat() if child.get("created_at") else None,
+        "updated_at": child["updated_at"].isoformat() if child.get("updated_at") else None
+    }
+    return child_data
 
 @api_router.put("/children/{child_id}", response_model=ChildProfile)
 async def update_child(child_id: str, child_data: ChildProfileUpdate):
