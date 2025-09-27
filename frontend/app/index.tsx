@@ -26,8 +26,19 @@ export default function HomeScreen() {
       {/* Header */}
       <View style={styles.header}>
         <View style={styles.headerContent}>
-          <Ionicons name="heart" size={32} color="#E91E63" />
-          <Text style={styles.headerTitle}>Family Emotions</Text>
+          <View style={styles.headerLeft}>
+            <Ionicons name="heart" size={32} color="#E91E63" />
+            <Text style={styles.headerTitle}>Family Emotions</Text>
+          </View>
+          <TouchableOpacity 
+            style={styles.languageButton}
+            onPress={() => setShowLanguageModal(true)}
+          >
+            <Ionicons name="language" size={24} color="#666" />
+            <Text style={styles.languageText}>
+              {availableLanguages.find(lang => lang.code === language)?.flag || '🌐'}
+            </Text>
+          </TouchableOpacity>
         </View>
         <Text style={styles.headerSubtitle}>
           {translations.appSubtitle}
