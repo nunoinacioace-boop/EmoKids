@@ -172,6 +172,25 @@ export const useApi = () => {
     return makeRequest(`/situations${params}`);
   }, [makeRequest]);
 
+  // Delete situations functions
+  const deleteSituation = useCallback(async (situationId: string): Promise<void> => {
+    return makeRequest(`/situations/${situationId}`, {
+      method: 'DELETE',
+    });
+  }, [makeRequest]);
+
+  const deleteChildSituations = useCallback(async (childId: string): Promise<void> => {
+    return makeRequest(`/situations/child/${childId}`, {
+      method: 'DELETE',
+    });
+  }, [makeRequest]);
+
+  const deleteAllSituations = useCallback(async (): Promise<void> => {
+    return makeRequest('/situations', {
+      method: 'DELETE',
+    });
+  }, [makeRequest]);
+
   // Analytics API methods
   const getChildAnalytics = useCallback(async (childId: string) => {
     return makeRequest(`/analytics/child/${childId}`);
