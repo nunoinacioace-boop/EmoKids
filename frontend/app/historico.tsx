@@ -25,6 +25,40 @@ export default function HistoricoScreen() {
   const [loading, setLoading] = useState(false);
   const [selectedChild, setSelectedChild] = useState<string | null>(null);
 
+  // Componente WebButton para compatibilidade (mesmo do perfis.tsx)
+  const WebButton = ({ onPress, style, children: buttonChildren, accessibilityLabel }: any) => {
+    const flattenedStyle = StyleSheet.flatten(style);
+    
+    if (Platform.OS === 'web') {
+      return (
+        <div
+          onClick={onPress}
+          style={{
+            ...flattenedStyle,
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            userSelect: 'none',
+          }}
+          aria-label={accessibilityLabel}
+        >
+          {buttonChildren}
+        </div>
+      );
+    }
+    
+    return (
+      <TouchableOpacity 
+        style={flattenedStyle}
+        onPress={onPress}
+        accessibilityLabel={accessibilityLabel}
+      >
+        {buttonChildren}
+      </TouchableOpacity>
+    );
+  };
+
   useEffect(() => {
     loadAttitudes();
     if (situations.length > 0) {
