@@ -125,8 +125,8 @@ export const useApi = () => {
   }, [makeRequest]);
 
   // Attitudes API methods
-  const getAttitudes = useCallback(async (): Promise<EmotionalAttitude[]> => {
-    return makeRequest('/attitudes');
+  const getAttitudes = useCallback(async (language: string = 'pt'): Promise<EmotionalAttitude[]> => {
+    return makeRequest(`/attitudes?lang=${language}`);
   }, [makeRequest]);
 
   const getAttitude = useCallback(async (id: string): Promise<EmotionalAttitude> => {
