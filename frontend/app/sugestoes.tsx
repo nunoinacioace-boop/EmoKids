@@ -346,21 +346,29 @@ export default function SugestoesScreen() {
             </View>
 
             <View style={styles.modalButtons}>
-              <TouchableOpacity
-                style={[styles.modalButton, styles.skipButton]}
-                onPress={handleSubmitRating}
+              <WebButton
+                style={styles.skipButton}
+                onPress={() => {
+                  console.log('🔘 Botão "Registar sem Avaliação" clicado');
+                  handleSubmitRating();
+                }}
+                accessibilityLabel="Registar situação sem avaliação"
               >
                 <Text style={styles.skipButtonText}>Registar sem Avaliação</Text>
-              </TouchableOpacity>
+              </WebButton>
               
-              <TouchableOpacity
-                style={[styles.modalButton, styles.submitButton]}
-                onPress={handleSubmitRating}
+              <WebButton
+                style={styles.submitButton}
+                onPress={() => {
+                  console.log('🌟 Botão "Registar Avaliação" clicado, rating:', selectedRating);
+                  handleSubmitRating();
+                }}
+                accessibilityLabel="Registar situação com avaliação"
               >
                 <Text style={styles.submitButtonText}>
                   {selectedRating > 0 ? 'Registar Avaliação' : 'Registar'}
                 </Text>
-              </TouchableOpacity>
+              </WebButton>
             </View>
           </View>
         </View>
