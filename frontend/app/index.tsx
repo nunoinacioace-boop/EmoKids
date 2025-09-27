@@ -293,18 +293,19 @@ const styles = StyleSheet.create({
   },
   // Language Selection Styles
   languageButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
     paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 8,
+    paddingVertical: 6,
+    borderRadius: 6,
     backgroundColor: '#F8F9FA',
     borderWidth: 1,
-    borderColor: '#E9ECEF',
+    borderColor: '#DEE2E6',
+    minWidth: 40,
+    alignItems: 'center',
   },
   languageText: {
-    fontSize: 18,
-    marginLeft: 6,
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#495057',
   },
   modalOverlay: {
     flex: 1,
