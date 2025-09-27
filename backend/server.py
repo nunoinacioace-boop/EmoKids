@@ -77,11 +77,11 @@ class Suggestion(BaseModel):
     id: str
     attitude_id: str
     age_group: str  # "0-3", "4-6", "7-12", "13-18"
-    title: dict  # Changed to support multiple languages
-    description: dict  # Changed to support multiple languages
-    techniques: dict  # Changed to support multiple languages
-    helpful_phrases: dict  # Changed to support multiple languages
-    activities: dict  # Changed to support multiple languages
+    title: str  # Keep as string, add translations dynamically
+    description: str  # Keep as string, add translations dynamically
+    techniques: List[str]  # Keep as list, add translations dynamically
+    helpful_phrases: List[str]  # Keep as list, add translations dynamically
+    activities: List[str]  # Keep as list, add translations dynamically
 
 class SituationRecord(BaseModel):
     id: Optional[PyObjectId] = Field(default_factory=PyObjectId, alias="_id")
