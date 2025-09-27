@@ -111,53 +111,167 @@ export default function HistoricoScreen() {
       </View>
 
       <ScrollView style={styles.content}>
-        {/* Empty State */}
-        <View style={styles.emptyState}>
-          <Ionicons name="time-outline" size={64} color="#CED4DA" />
-          <Text style={styles.emptyTitle}>Nenhuma situação registada</Text>
-          <Text style={styles.emptyText}>
-            Comece a registar situações emocionais das suas crianças para ver análises e padrões aqui.
-          </Text>
-          
-          <TouchableOpacity 
-            style={styles.addButton}
-            onPress={() => router.push('/nova-situacao')}
-          >
-            <Ionicons name="add" size={20} color="#FFFFFF" />
-            <Text style={styles.addButtonText}>Registar Primeira Situação</Text>
-          </TouchableOpacity>
-        </View>
-
-        {/* Future Features Preview */}
-        <View style={styles.futureFeatures}>
-          <Text style={styles.futureTitle}>Em breve você poderá ver:</Text>
-          
-          <View style={styles.featureList}>
-            <View style={styles.featureCard}>
-              <Ionicons name="analytics" size={24} color="#2196F3" />
-              <Text style={styles.featureCardTitle}>Análises de Padrões</Text>
-              <Text style={styles.featureCardText}>
-                Tendências das atitudes mais comuns
-              </Text>
-            </View>
+        {situations.length === 0 ? (
+          /* Empty State */
+          <View style={styles.emptyState}>
+            <Ionicons name="time-outline" size={64} color="#CED4DA" />
+            <Text style={styles.emptyTitle}>Nenhuma situação registada</Text>
+            <Text style={styles.emptyText}>
+              Comece a registar situações emocionais das suas crianças para ver análises e padrões aqui.
+            </Text>
             
-            <View style={styles.featureCard}>
-              <Ionicons name="star" size={24} color="#FFC107" />
-              <Text style={styles.featureCardTitle}>Abordagens Eficazes</Text>
-              <Text style={styles.featureCardText}>
-                Sugestões que funcionaram melhor
-              </Text>
-            </View>
-            
-            <View style={styles.featureCard}>
-              <Ionicons name="calendar" size={24} color="#28A745" />
-              <Text style={styles.featureCardTitle}>Histórico Temporal</Text>
-              <Text style={styles.featureCardText}>
-                Evolução emocional ao longo do tempo
-              </Text>
-            </View>
+            <TouchableOpacity 
+              style={styles.addButton}
+              onPress={() => router.push('/nova-situacao')}
+            >
+              <Ionicons name="add" size={20} color="#FFFFFF" />
+              <Text style={styles.addButtonText}>Registar Primeira Situação</Text>
+            </TouchableOpacity>
           </View>
-        </View>
+        ) : (
+          /* Content with data */
+          <>
+            {/* Child Filter */}
+            {children.length > 0 && (
+              <View style={styles.filterContainer}>
+                <Text style={styles.filterTitle}>Análises por criança:</Text>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.childFilter}>
+                  <TouchableOpacity
+                    style={[
+                      styles.filterChip,
+                      !selectedChild && styles.filterChipActive
+                    ]}
+                    onPress={() => setSelectedChild(null)}
+                  >
+                    <Text style={[
+                      styles.filterChipText,
+                      !selectedChild && styles.filterChipTextActive
+                    ]}>
+                      Todas
+                    </Text>
+                  </TouchableOpacity>
+                  {children.map((child) => (
+                    <TouchableOpacity
+                      key={child.id}
+                      style={[
+                        styles.filterChip,
+                        selectedChild === child.id && styles.filterChipActive
+                      ]}
+                      onPress={() => setSelectedChild(child.id)}
+                    >
+                      <Text style={[
+                        styles.filterChipText,
+                        selectedChild === child.id && styles.filterChipTextActive
+                      ]}>
+                        {child.name}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </ScrollView>
+              </View>
+            )}
+
+            {/* Analytics */}
+            {selectedChild && analytics && (
+              <View style={styles.analyticsContainer}>
+                <Text style={styles.analyticsTitle}>
+                  Análises para {getChildName(selectedChild)}
+                </Text>
+
+                {/* Summary Stats */}
+                <View style={styles.summaryStats}>
+                  <View style={styles.statCard}>
+                    <Text style={styles.statNumber}>{analytics.total_situations}</Text>
+                    <Text style={styles.statLabel}>Situações</Text>
+                  </View>
+                  <View style={styles.statCard}>
+                    <Text style={styles.statNumber}>{analytics.most_common_attitudes.length}</Text>
+                    <Text style={styles.statLabel}>Atitudes</Text>
+                  </View>
+                </View>
+
+                {/* Most Common Attitudes */}
+                {analytics.most_common_attitudes.length > 0 && (
+                  <View style={styles.insightCard}>
+                    <View style={styles.insightHeader}>
+                      <Ionicons name="analytics" size={20} color="#2196F3" />
+                      <Text style={styles.insightTitle}>Atitudes Mais Comuns</Text>
+                    </View>
+                    <View style={styles.insightContent}>
+                      {analytics.most_common_attitudes.slice(0, 3).map(([attitudeId, count], index) => (
+                        <View key={attitudeId} style={styles.insightItem}>
+                          <Text style={styles.insightItemText}>
+                            {index + 1}. {getAttitudeName(attitudeId)}
+                          </Text>
+                          <Text style={styles.insightItemCount}>{count}x</Text>
+                        </View>
+                      ))}
+                    </View>
+                  </View>
+                )}
+
+                {/* Most Effective Suggestions */}
+                {analytics.most_effective_suggestions.length > 0 && (
+                  <View style={styles.insightCard}>
+                    <View style={styles.insightHeader}>
+                      <Ionicons name="star" size={20} color="#FFC107" />
+                      <Text style={styles.insightTitle}>Sugestões Mais Eficazes</Text>
+                    </View>
+                    <View style={styles.insightContent}>
+                      {analytics.most_effective_suggestions.slice(0, 3).map((suggestion, index) => (
+                        <View key={suggestion.suggestion_id} style={styles.insightItem}>
+                          <View style={styles.ratingContainer}>
+                            {renderStars(Math.round(suggestion.average_rating))}
+                          </View>
+                          <Text style={styles.insightItemCount}>
+                            {suggestion.average_rating.toFixed(1)} ({suggestion.usage_count}x)
+                          </Text>
+                        </View>
+                      ))}
+                    </View>
+                  </View>
+                )}
+              </View>
+            )}
+
+            {/* Recent Situations */}
+            <View style={styles.recentContainer}>
+              <Text style={styles.recentTitle}>Situações Recentes</Text>
+              
+              <View style={styles.situationsList}>
+                {situations.slice(0, 10).map((situation) => (
+                  <View key={situation.id} style={styles.situationCard}>
+                    <View style={styles.situationHeader}>
+                      <View style={styles.situationInfo}>
+                        <Text style={styles.situationChild}>
+                          {getChildName(situation.child_id)}
+                        </Text>
+                        <Text style={styles.situationDate}>
+                          {formatDate(situation.created_at)}
+                        </Text>
+                      </View>
+                      {situation.effectiveness_rating && (
+                        <View style={styles.situationRating}>
+                          {renderStars(situation.effectiveness_rating)}
+                        </View>
+                      )}
+                    </View>
+                    
+                    <Text style={styles.situationAttitude}>
+                      {getAttitudeName(situation.attitude_id)}
+                    </Text>
+                    
+                    {situation.notes && (
+                      <Text style={styles.situationNotes}>
+                        {situation.notes}
+                      </Text>
+                    )}
+                  </View>
+                ))}
+              </View>
+            </View>
+          </>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
