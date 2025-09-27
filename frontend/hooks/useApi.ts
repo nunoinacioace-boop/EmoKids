@@ -143,8 +143,8 @@ export const useApi = () => {
     return makeRequest(`/suggestions${query ? `?${query}` : ''}`);
   }, [makeRequest]);
 
-  const getSuggestionsForChild = useCallback(async (childId: string, attitudeId: string): Promise<Suggestion> => {
-    return makeRequest(`/suggestions/${childId}/${attitudeId}`);
+  const getSuggestionsForChild = useCallback(async (childId: string, attitudeId: string, language: string = 'pt'): Promise<Suggestion> => {
+    return makeRequest(`/suggestions/${childId}/${attitudeId}?lang=${language}`);
   }, [makeRequest]);
 
   // Situations API methods
