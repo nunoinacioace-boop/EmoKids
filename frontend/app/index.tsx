@@ -49,7 +49,7 @@ export default function HomeScreen() {
         >
           <View style={styles.buttonContent}>
             <Ionicons name="time" size={40} color="#2196F3" />
-            <Text style={[styles.buttonTitle, { color: '#2196F3' }]}>Histórico</Text>
+            <Text style={[styles.buttonTitle, { color: '#2196F3' }]}>{translations.history}</Text>
             <Text style={[styles.buttonSubtitle, { color: '#666' }]}>
               Ver situações anteriores e análises
             </Text>
