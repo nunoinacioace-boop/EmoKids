@@ -209,6 +209,9 @@ export const useApi = () => {
     getSuggestionsForChild,
     createSituation,
     getSituations,
+    deleteSituation,
+    deleteChildSituations,
+    deleteAllSituations,
     getChildAnalytics,
   };
 };
