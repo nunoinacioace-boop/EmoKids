@@ -24,7 +24,7 @@ export default function HomeScreen() {
           <Text style={styles.headerTitle}>Family Emotions</Text>
         </View>
         <Text style={styles.headerSubtitle}>
-          Ajude o seu filho a gerir as emoções
+          {translations.appSubtitle}
         </Text>
       </View>
 
