@@ -102,7 +102,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Teste completo do backend da app 'Family Emotions' - testar todos os endpoints sistematicamente incluindo health check, perfis de crianças, atitudes emocionais, sugestões, registo de situações e análises."
+user_problem_statement: "Implementar suporte multi-idioma na app 'Family Emotions' com 4 idiomas: Português, Inglês, Espanhol e Francês. Adicionar seleção de idioma no menu principal."
 
 backend:
   - task: "Health Check API"
