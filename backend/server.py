@@ -580,7 +580,7 @@ async def get_child(child_id: str):
     }
     return child_data
 
-@api_router.put("/children/{child_id}", response_model=ChildProfile)
+@api_router.put("/children/{child_id}")
 async def update_child(child_id: str, child_data: ChildProfileUpdate):
     if not ObjectId.is_valid(child_id):
         raise HTTPException(status_code=400, detail="Invalid child ID format")
@@ -593,7 +593,16 @@ async def update_child(child_id: str, child_data: ChildProfileUpdate):
     updated_child = await db.children.find_one({"_id": ObjectId(child_id)})
     if not updated_child:
         raise HTTPException(status_code=404, detail="Child not found")
-    return ChildProfile(**updated_child)
+    
+    # Convert to JSON-serializable format like other endpoints
+    child_response = {
+        "id": str(updated_child["_id"]),
+        "name": updated_child["name"],
+        "age": updated_child["age"],
+        "created_at": updated_child["created_at"].isoformat() if updated_child.get("created_at") else None,
+        "updated_at": updated_child["updated_at"].isoformat() if updated_child.get("updated_at") else None
+    }
+    return child_response
 
 @api_router.delete("/children/{child_id}")
 async def delete_child(child_id: str):
