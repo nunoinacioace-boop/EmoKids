@@ -31,6 +31,7 @@ const attitudeColors: AttitudeIconMap = {
 export default function SelecionarAtitudeScreen() {
   const params = useLocalSearchParams();
   const api = useApi();
+  const { children, refreshSituations } = useAppContext();
   const [attitudes, setAttitudes] = useState<EmotionalAttitude[]>([]);
   const [loading, setLoading] = useState(true);
   
