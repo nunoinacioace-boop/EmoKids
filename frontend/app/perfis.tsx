@@ -338,6 +338,18 @@ const styles = StyleSheet.create({
   deleteButton: {
     backgroundColor: '#FFEBEE',
   },
+  testDeleteButton: {
+    backgroundColor: '#DC3545',
+    padding: 12,
+    borderRadius: 8,
+    marginVertical: 8,
+  },
+  testDeleteText: {
+    color: '#FFFFFF',
+    fontWeight: 'bold',
+    textAlign: 'center',
+    fontSize: 14,
+  },
   infoCard: {
     backgroundColor: '#FFFFFF',
     padding: 20,
