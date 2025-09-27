@@ -8,10 +8,16 @@ import { useLanguage } from '../contexts/LanguageContext';
 
 export default function HomeScreen() {
   const { children, situations, loading } = useAppContext();
-  const { translations } = useLanguage();
+  const { translations, language, setLanguage, availableLanguages } = useLanguage();
+  const [showLanguageModal, setShowLanguageModal] = useState(false);
 
   const totalSituations = situations.length;
   const totalChildren = children.length;
+
+  const handleLanguageSelect = async (langCode: string) => {
+    await setLanguage(langCode);
+    setShowLanguageModal(false);
+  };
 
   return (
     <SafeAreaView style={styles.container}>
