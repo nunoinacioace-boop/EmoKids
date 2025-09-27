@@ -3,8 +3,14 @@ import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView } from 'react-na
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import { useAppContext } from '../contexts/AppContext';
 
 export default function HomeScreen() {
+  const { children, situations, loading } = useAppContext();
+
+  const totalSituations = situations.length;
+  const totalChildren = children.length;
+
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar style="dark" />
@@ -54,11 +60,11 @@ export default function HomeScreen() {
         <Text style={styles.statsTitle}>Resumo Rápido</Text>
         <View style={styles.statsRow}>
           <View style={styles.statItem}>
-            <Text style={styles.statNumber}>0</Text>
+            <Text style={styles.statNumber}>{loading ? '...' : totalSituations}</Text>
             <Text style={styles.statLabel}>Situações</Text>
           </View>
           <View style={styles.statItem}>
-            <Text style={styles.statNumber}>0</Text>
+            <Text style={styles.statNumber}>{loading ? '...' : totalChildren}</Text>
             <Text style={styles.statLabel}>Crianças</Text>
           </View>
         </View>
