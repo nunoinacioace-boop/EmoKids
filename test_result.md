@@ -310,6 +310,21 @@ frontend:
         agent: "testing"
         comment: "❌ ISSUE: Children API returns data but child.id is undefined, breaking navigation parameters. Attitudes API works but frontend filtering fails due to missing childId. Backend logs show successful API calls but frontend parameter passing is broken."
 
+  - task: "Child Profile Deletion"
+    implemented: true
+    working: false
+    file: "/app/frontend/app/perfis.tsx"
+    stuck_count: 1
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "User reported: Cannot delete child profiles from 'Perfis das Crianças' screen. Delete buttons (trash icons) not working."
+      - working: false
+        agent: "testing"
+        comment: "❌ CRITICAL ISSUE: Delete buttons are not accessible for automated testing. Children load correctly (5 profiles visible: 3 Gabriel, 2 Maria), delete buttons are visually present (red trash icons), but buttons are not properly implemented for web interaction. TouchableOpacity components with Ionicons don't translate to clickable web elements. API calls work (children load from /api/children), but delete functionality cannot be triggered. Root cause: React Native TouchableOpacity components not rendering as accessible web buttons."
+
 metadata:
   created_by: "testing_agent"
   version: "1.0"
