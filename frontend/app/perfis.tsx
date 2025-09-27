@@ -46,31 +46,54 @@ export default function PerfisScreen() {
   const handleDeleteChild = (child: any) => {
     console.log('handleDeleteChild called for child:', child);
     
-    Alert.alert(
-      'Confirmar Eliminação',
-      `Tem certeza que deseja remover o perfil de ${child.name}?`,
-      [
-        {
-          text: 'Cancelar',
-          style: 'cancel',
-          onPress: () => console.log('User cancelled deletion')
-        },
-        {
-          text: 'Eliminar',
-          style: 'destructive',
-          onPress: async () => {
-            console.log('User confirmed deletion for child:', child.id);
-            try {
-              await removeChild(child.id);
-              console.log('Child deleted successfully');
-            } catch (error) {
-              console.error('Error deleting child:', error);
-              Alert.alert('Erro', 'Não foi possível remover o perfil. Tente novamente.');
+    // Platform-specific confirmation dialogs
+    if (Platform.OS === 'web') {
+      // Use native browser confirm dialog for web
+      const confirmed = window.confirm(`Tem certeza que deseja remover o perfil de ${child.name}?`);
+      
+      if (confirmed) {
+        console.log('User confirmed deletion via window.confirm');
+        removeChild(child.id)
+          .then(() => {
+            console.log('Child deleted successfully');
+            window.alert('Perfil eliminado com sucesso!');
+          })
+          .catch((error) => {
+            console.error('Error deleting child:', error);
+            window.alert('Erro: Não foi possível remover o perfil');
+          });
+      } else {
+        console.log('User cancelled deletion');
+      }
+    } else {
+      // Use React Native Alert for mobile platforms
+      Alert.alert(
+        'Confirmar Eliminação',
+        `Tem certeza que deseja remover o perfil de ${child.name}?`,
+        [
+          {
+            text: 'Cancelar',
+            style: 'cancel',
+            onPress: () => console.log('User cancelled deletion')
+          },
+          {
+            text: 'Eliminar',
+            style: 'destructive',
+            onPress: async () => {
+              console.log('User confirmed deletion via Alert.alert');
+              try {
+                await removeChild(child.id);
+                console.log('Child deleted successfully');
+                Alert.alert('Sucesso', 'Perfil eliminado com sucesso!');
+              } catch (error) {
+                console.error('Error deleting child:', error);
+                Alert.alert('Erro', 'Não foi possível remover o perfil. Tente novamente.');
+              }
             }
           }
-        }
-      ]
-    );
+        ]
+      );
+    }
   };
 
   return (
