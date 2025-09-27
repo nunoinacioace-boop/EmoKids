@@ -53,8 +53,10 @@ export default function SugestoesScreen() {
         childAge
       });
       
-      if (!childId || !attitudeId) {
-        Alert.alert('Erro', 'Parâmetros inválidos');
+      if (!childId || !attitudeId || childId === 'undefined' || attitudeId === 'undefined') {
+        console.error('Invalid parameters:', { childId, attitudeId });
+        Alert.alert('Erro', 'Parâmetros inválidos. Por favor, tente novamente a partir do início.');
+        router.back();
         return;
       }
       
@@ -62,7 +64,7 @@ export default function SugestoesScreen() {
       setSuggestion(fetchedSuggestion);
     } catch (error) {
       console.error('Error loading suggestion:', error);
-      Alert.alert('Erro', 'Não foi possível carregar as sugestões');
+      Alert.alert('Erro', 'Não foi possível carregar as sugestões. Verifique sua conexão e tente novamente.');
     } finally {
       setLoading(false);
     }
