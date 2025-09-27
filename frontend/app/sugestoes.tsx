@@ -136,24 +136,15 @@ export default function SugestoesScreen() {
       // Use platform-specific notification
       if (Platform.OS === 'web') {
         window.alert('Situação registada com sucesso!');
-        // Optional: navigate to history or home
-        router.push('/historico');
+        // Navigate directly to main menu
+        router.push('/');
       } else {
         Alert.alert(
           'Situação Registada',
           'A situação foi registada com sucesso!',
           [
             {
-              text: 'Ver Histórico',
-              onPress: () => router.push('/historico')
-            },
-            {
-              text: 'Nova Situação',
-              onPress: () => router.push('/nova-situacao')
-            },
-            {
-              text: 'Voltar ao Início',
-              style: 'cancel',
+              text: 'OK',
               onPress: () => router.push('/')
             }
           ]
