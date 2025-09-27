@@ -14,10 +14,12 @@ import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useApi, Suggestion } from '../hooks/useApi';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export default function SugestoesScreen() {
   const params = useLocalSearchParams();
   const api = useApi();
+  const { translations } = useLanguage();
   const [suggestion, setSuggestion] = useState<Suggestion | null>(null);
   const [loading, setLoading] = useState(true);
   const [showRatingModal, setShowRatingModal] = useState(false);
@@ -90,7 +92,7 @@ export default function SugestoesScreen() {
       
       if (!childId || !attitudeId || childId === 'undefined' || attitudeId === 'undefined') {
         console.error('Invalid parameters:', { childId, attitudeId });
-        Alert.alert('Erro', 'Parâmetros inválidos. Por favor, tente novamente a partir do início.');
+        Alert.alert(translations.error, 'Parâmetros inválidos. Por favor, tente novamente a partir do início.');
         router.back();
         return;
       }
@@ -99,7 +101,7 @@ export default function SugestoesScreen() {
       setSuggestion(fetchedSuggestion);
     } catch (error) {
       console.error('Error loading suggestion:', error);
-      Alert.alert('Erro', 'Não foi possível carregar as sugestões. Verifique sua conexão e tente novamente.');
+      Alert.alert(translations.error, translations.couldNotLoad);
     } finally {
       setLoading(false);
     }
@@ -135,16 +137,16 @@ export default function SugestoesScreen() {
 
       // Use platform-specific notification
       if (Platform.OS === 'web') {
-        window.alert('Situação registada com sucesso!');
+        window.alert(translations.situationRegisteredSuccess);
         // Navigate directly to main menu
         router.push('/');
       } else {
         Alert.alert(
-          'Situação Registada',
-          'A situação foi registada com sucesso!',
+          translations.situationRegistered,
+          translations.situationRegisteredSuccess,
           [
             {
-              text: 'OK',
+              text: translations.ok,
               onPress: () => router.push('/')
             }
           ]
@@ -154,9 +156,9 @@ export default function SugestoesScreen() {
       console.error('❌ Erro ao registar situação:', error);
       
       if (Platform.OS === 'web') {
-        window.alert('Erro: Não foi possível registar a situação');
+        window.alert(`${translations.error}: Não foi possível registar a situação`);
       } else {
-        Alert.alert('Erro', 'Não foi possível registar a situação');
+        Alert.alert(translations.error, 'Não foi possível registar a situação');
       }
     }
   };
@@ -193,7 +195,7 @@ export default function SugestoesScreen() {
         >
           <Ionicons name="arrow-back" size={24} color="#212529" />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Sugestões</Text>
+        <Text style={styles.headerTitle}>{translations.suggestions}</Text>
         <View style={styles.headerSpace} />
       </View>
 
@@ -215,9 +217,9 @@ export default function SugestoesScreen() {
           </View>
 
           <View style={styles.stepLabels}>
-            <Text style={styles.stepLabel}>Criança</Text>
-            <Text style={styles.stepLabel}>Atitude</Text>
-            <Text style={[styles.stepLabel, styles.stepLabelActive]}>Sugestões</Text>
+            <Text style={styles.stepLabel}>{translations.child}</Text>
+            <Text style={styles.stepLabel}>{translations.attitude}</Text>
+            <Text style={[styles.stepLabel, styles.stepLabelActive]}>{translations.suggestions}</Text>
           </View>
         </View>
 
@@ -235,7 +237,7 @@ export default function SugestoesScreen() {
 
         {loading ? (
           <View style={styles.loadingContainer}>
-            <Text style={styles.loadingText}>Carregando sugestões...</Text>
+            <Text style={styles.loadingText}>{translations.loading}</Text>
           </View>
         ) : suggestion ? (
           <View style={styles.suggestionContainer}>
@@ -246,7 +248,7 @@ export default function SugestoesScreen() {
             <View style={styles.section}>
               <View style={styles.sectionHeader}>
                 <Ionicons name="bulb-outline" size={20} color="#FFC107" />
-                <Text style={styles.sectionTitle}>Técnicas</Text>
+                <Text style={styles.sectionTitle}>{translations.techniques}</Text>
               </View>
               <View style={styles.listContainer}>
                 {suggestion.techniques.map((technique, index) => (
@@ -262,7 +264,7 @@ export default function SugestoesScreen() {
             <View style={styles.section}>
               <View style={styles.sectionHeader}>
                 <Ionicons name="chatbubble-outline" size={20} color="#28A745" />
-                <Text style={styles.sectionTitle}>Frases Úteis</Text>
+                <Text style={styles.sectionTitle}>{translations.helpfulPhrases}</Text>
               </View>
               <View style={styles.listContainer}>
                 {suggestion.helpful_phrases.map((phrase, index) => (
@@ -278,7 +280,7 @@ export default function SugestoesScreen() {
             <View style={styles.section}>
               <View style={styles.sectionHeader}>
                 <Ionicons name="game-controller-outline" size={20} color="#2196F3" />
-                <Text style={styles.sectionTitle}>Atividades</Text>
+                <Text style={styles.sectionTitle}>{translations.activities}</Text>
               </View>
               <View style={styles.listContainer}>
                 {suggestion.activities.map((activity, index) => (
@@ -292,7 +294,7 @@ export default function SugestoesScreen() {
           </View>
         ) : (
           <View style={styles.errorContainer}>
-            <Text style={styles.errorText}>Nenhuma sugestão encontrada</Text>
+            <Text style={styles.errorText}>{translations.noSuggestionsFound}</Text>
           </View>
         )}
       </ScrollView>
@@ -304,7 +306,7 @@ export default function SugestoesScreen() {
             style={styles.actionButton}
             onPress={handleFinalizeSituation}
           >
-            <Text style={styles.actionButtonText}>Registar Situação</Text>
+            <Text style={styles.actionButtonText}>{translations.registerSituation}</Text>
           </TouchableOpacity>
         </View>
       )}
@@ -319,7 +321,7 @@ export default function SugestoesScreen() {
         <View style={styles.modalOverlay}>
           <View style={styles.modalContainer}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>Como foi a eficácia?</Text>
+              <Text style={styles.modalTitle}>{translations.howEffective}</Text>
               <TouchableOpacity
                 style={styles.closeButton}
                 onPress={() => setShowRatingModal(false)}
@@ -329,7 +331,7 @@ export default function SugestoesScreen() {
             </View>
             
             <Text style={styles.modalSubtitle}>
-              Avalie como as sugestões funcionaram (opcional)
+              {translations.rateEffectiveness}
             </Text>
 
             <View style={styles.starsContainer}>
@@ -345,7 +347,7 @@ export default function SugestoesScreen() {
                 }}
                 accessibilityLabel="Registar situação sem avaliação"
               >
-                <Text style={styles.skipButtonText}>Registar sem Avaliação</Text>
+                <Text style={styles.skipButtonText}>{translations.registerWithoutRating}</Text>
               </WebButton>
               
               <WebButton
@@ -357,7 +359,7 @@ export default function SugestoesScreen() {
                 accessibilityLabel="Registar situação com avaliação"
               >
                 <Text style={styles.submitButtonText}>
-                  {selectedRating > 0 ? 'Registar Avaliação' : 'Registar'}
+                  {selectedRating > 0 ? translations.registerRating : translations.register}
                 </Text>
               </WebButton>
             </View>

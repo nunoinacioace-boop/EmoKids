@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useAppContext } from '../contexts/AppContext';
 import { useApi, SituationRecord, EmotionalAttitude } from '../hooks/useApi';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface Analytics {
   total_situations: number;
@@ -19,6 +20,7 @@ interface Analytics {
 
 export default function HistoricoScreen() {
   const { children, situations, refreshSituations } = useAppContext();
+  const { translations } = useLanguage();
   const api = useApi();
   const [analytics, setAnalytics] = useState<Analytics | null>(null);
   const [attitudes, setAttitudes] = useState<EmotionalAttitude[]>([]);
@@ -122,7 +124,7 @@ export default function HistoricoScreen() {
       const fetchedAnalytics = await api.getChildAnalytics(childId);
       setAnalytics(fetchedAnalytics);
     } catch (error) {
-      Alert.alert('Erro', 'Não foi possível carregar as análises');
+      Alert.alert(translations.error, 'Não foi possível carregar as análises');
     } finally {
       setLoading(false);
     }
@@ -175,7 +177,7 @@ export default function HistoricoScreen() {
         >
           <Ionicons name="arrow-back" size={24} color="#212529" />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Histórico</Text>
+        <Text style={styles.headerTitle}>{translations.history}</Text>
         <View style={styles.headerSpace} />
       </View>
 
@@ -184,9 +186,9 @@ export default function HistoricoScreen() {
           /* Empty State */
           <View style={styles.emptyState}>
             <Ionicons name="time-outline" size={64} color="#CED4DA" />
-            <Text style={styles.emptyTitle}>Nenhuma situação registada</Text>
+            <Text style={styles.emptyTitle}>{translations.noSituationsRegistered}</Text>
             <Text style={styles.emptyText}>
-              Comece a registar situações emocionais das suas crianças para ver análises e padrões aqui.
+              {translations.noSituationsText}
             </Text>
             
             <TouchableOpacity 
@@ -194,7 +196,7 @@ export default function HistoricoScreen() {
               onPress={() => router.push('/nova-situacao')}
             >
               <Ionicons name="add" size={20} color="#FFFFFF" />
-              <Text style={styles.addButtonText}>Registar Primeira Situação</Text>
+              <Text style={styles.addButtonText}>{translations.registerFirstSituation}</Text>
             </TouchableOpacity>
           </View>
         ) : (
@@ -203,7 +205,7 @@ export default function HistoricoScreen() {
             {/* Child Filter */}
             {children.length > 0 && (
               <View style={styles.filterContainer}>
-                <Text style={styles.filterTitle}>Análises por criança:</Text>
+                <Text style={styles.filterTitle}>{translations.analyticsByChild}</Text>
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.childFilter}>
                   <TouchableOpacity
                     style={[
@@ -216,7 +218,7 @@ export default function HistoricoScreen() {
                       styles.filterChipText,
                       !selectedChild && styles.filterChipTextActive
                     ]}>
-                      Todas
+                      {translations.all}
                     </Text>
                   </TouchableOpacity>
                   {children.map((child) => (
@@ -244,14 +246,14 @@ export default function HistoricoScreen() {
             {selectedChild && analytics && (
               <View style={styles.analyticsContainer}>
                 <Text style={styles.analyticsTitle}>
-                  Análises para {getChildName(selectedChild)}
+                  {translations.analyticsFor} {getChildName(selectedChild)}
                 </Text>
 
                 {/* Summary Stats */}
                 <View style={styles.summaryStats}>
                   <View style={styles.statCard}>
                     <Text style={styles.statNumber}>{analytics.total_situations}</Text>
-                    <Text style={styles.statLabel}>Situações</Text>
+                    <Text style={styles.statLabel}>{translations.situations}</Text>
                   </View>
                   <View style={styles.statCard}>
                     <Text style={styles.statNumber}>{analytics.most_common_attitudes.length}</Text>
@@ -264,7 +266,7 @@ export default function HistoricoScreen() {
                   <View style={styles.insightCard}>
                     <View style={styles.insightHeader}>
                       <Ionicons name="analytics" size={20} color="#2196F3" />
-                      <Text style={styles.insightTitle}>Atitudes Mais Comuns</Text>
+                      <Text style={styles.insightTitle}>{translations.mostCommonAttitudes}</Text>
                     </View>
                     <View style={styles.insightContent}>
                       {analytics.most_common_attitudes.slice(0, 3).map(([attitudeId, count], index) => (
@@ -284,7 +286,7 @@ export default function HistoricoScreen() {
                   <View style={styles.insightCard}>
                     <View style={styles.insightHeader}>
                       <Ionicons name="star" size={20} color="#FFC107" />
-                      <Text style={styles.insightTitle}>Sugestões Mais Eficazes</Text>
+                      <Text style={styles.insightTitle}>{translations.mostEffectiveSuggestions}</Text>
                     </View>
                     <View style={styles.insightContent}>
                       {analytics.most_effective_suggestions.slice(0, 3).map((suggestion, index) => (
@@ -306,7 +308,7 @@ export default function HistoricoScreen() {
             {/* Recent Situations */}
             <View style={styles.recentContainer}>
               <View style={styles.recentHeader}>
-                <Text style={styles.recentTitle}>Situações Recentes</Text>
+                <Text style={styles.recentTitle}>{translations.recentSituations}</Text>
                 {situations.length > 0 && (
                   <WebButton
                     style={styles.deleteAllButton}
@@ -317,7 +319,7 @@ export default function HistoricoScreen() {
                     accessibilityLabel="Eliminar todo o histórico"
                   >
                     <Ionicons name="trash" size={16} color="#FFFFFF" />
-                    <Text style={styles.deleteAllText}>Limpar Tudo</Text>
+                    <Text style={styles.deleteAllText}>{translations.clearAll}</Text>
                   </WebButton>
                 )}
               </View>
@@ -359,7 +361,7 @@ export default function HistoricoScreen() {
                         console.log('🗑️ Eliminar situação específica');
                         handleDeleteSituation(situation);
                       }}
-                      accessibilityLabel="Eliminar esta situação"
+                      accessibilityLabel={translations.deleteSituation}
                     >
                       <Ionicons name="trash-outline" size={16} color="#DC3545" />
                     </WebButton>
