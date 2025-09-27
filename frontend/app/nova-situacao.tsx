@@ -4,9 +4,11 @@ import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useAppContext } from '../contexts/AppContext';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export default function NovaSituacaoScreen() {
   const { children } = useAppContext();
+  const { translations } = useLanguage();
 
   return (
     <SafeAreaView style={styles.container}>
@@ -20,7 +22,7 @@ export default function NovaSituacaoScreen() {
         >
           <Ionicons name="arrow-back" size={24} color="#212529" />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Nova Situação</Text>
+        <Text style={styles.headerTitle}>{translations.newSituation}</Text>
         <View style={styles.headerSpace} />
       </View>
 
@@ -29,9 +31,9 @@ export default function NovaSituacaoScreen() {
           /* No Children State */
           <View style={styles.noChildrenState}>
             <Ionicons name="person-add-outline" size={64} color="#CED4DA" />
-            <Text style={styles.noChildrenTitle}>Nenhuma criança registada</Text>
+            <Text style={styles.noChildrenTitle}>{translations.noChildrenRegistered}</Text>
             <Text style={styles.noChildrenText}>
-              Para registar uma situação emocional, precisa primeiro de criar um perfil para a sua criança.
+              {translations.noChildrenText}
             </Text>
             
             <TouchableOpacity 
@@ -39,7 +41,7 @@ export default function NovaSituacaoScreen() {
               onPress={() => router.push('/criar-perfil')}
             >
               <Ionicons name="person-add" size={20} color="#FFFFFF" />
-              <Text style={styles.createChildButtonText}>Criar Perfil da Criança</Text>
+              <Text style={styles.createChildButtonText}>{translations.createChildProfile}</Text>
             </TouchableOpacity>
           </View>
         ) : (
@@ -60,14 +62,14 @@ export default function NovaSituacaoScreen() {
             </View>
 
             <View style={styles.stepLabels}>
-              <Text style={[styles.stepLabel, styles.stepLabelActive]}>Criança</Text>
-              <Text style={styles.stepLabel}>Atitude</Text>
-              <Text style={styles.stepLabel}>Sugestões</Text>
+              <Text style={[styles.stepLabel, styles.stepLabelActive]}>{translations.child}</Text>
+              <Text style={styles.stepLabel}>{translations.attitude}</Text>
+              <Text style={styles.stepLabel}>{translations.suggestions}</Text>
             </View>
 
-            <Text style={styles.sectionTitle}>Selecione a criança</Text>
+            <Text style={styles.sectionTitle}>{translations.selectChild}</Text>
             <Text style={styles.sectionSubtitle}>
-              Escolha para qual criança deseja registar uma situação emocional
+              {translations.selectChildSubtitle}
             </Text>
 
             <View style={styles.childrenList}>
@@ -101,12 +103,10 @@ export default function NovaSituacaoScreen() {
             <View style={styles.helpCard}>
               <View style={styles.helpHeader}>
                 <Ionicons name="help-circle" size={20} color="#17A2B8" />
-                <Text style={styles.helpTitle}>Como funciona?</Text>
+                <Text style={styles.helpTitle}>{translations.howItWorks}</Text>
               </View>
               <Text style={styles.helpText}>
-                1. <Text style={styles.helpBold}>Selecione a criança</Text> para quem deseja registar a situação{'\n'}
-                2. <Text style={styles.helpBold}>Escolha a atitude</Text> emocional observada{'\n'}
-                3. <Text style={styles.helpBold}>Receba sugestões</Text> personalizadas para a idade da criança
+                {translations.howItWorksSteps}
               </Text>
             </View>
           </View>

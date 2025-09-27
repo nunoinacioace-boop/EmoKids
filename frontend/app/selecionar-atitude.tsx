@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useApi, EmotionalAttitude, SituationRecord } from '../hooks/useApi';
 import { useAppContext } from '../contexts/AppContext';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface AttitudeIconMap {
   [key: string]: string;
@@ -32,6 +33,7 @@ export default function SelecionarAtitudeScreen() {
   const params = useLocalSearchParams();
   const api = useApi();
   const { children, refreshSituations } = useAppContext();
+  const { translations } = useLanguage();
   const [attitudes, setAttitudes] = useState<EmotionalAttitude[]>([]);
   const [loading, setLoading] = useState(true);
   
@@ -104,7 +106,7 @@ export default function SelecionarAtitudeScreen() {
       setAttitudes(appropriateAttitudes);
     } catch (error) {
       console.error('Error loading attitudes:', error);
-      Alert.alert('Erro', 'Não foi possível carregar as atitudes');
+      Alert.alert(translations.error, translations.couldNotLoad);
     } finally {
       setLoading(false);
     }
@@ -131,7 +133,7 @@ export default function SelecionarAtitudeScreen() {
     
     // Check if we have valid parameters before navigation
     if (!childId || !childName) {
-      Alert.alert('Erro', 'Informações da criança não encontradas. Tente novamente.');
+      Alert.alert(translations.error, 'Informações da criança não encontradas. Tente novamente.');
       router.back();
       return;
     }
@@ -161,7 +163,7 @@ export default function SelecionarAtitudeScreen() {
         >
           <Ionicons name="arrow-back" size={24} color="#212529" />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Selecionar Atitude</Text>
+        <Text style={styles.headerTitle}>{translations.selectAttitude}</Text>
         <View style={styles.headerSpace} />
       </View>
 
@@ -183,9 +185,9 @@ export default function SelecionarAtitudeScreen() {
           </View>
 
           <View style={styles.stepLabels}>
-            <Text style={styles.stepLabel}>Criança</Text>
-            <Text style={[styles.stepLabel, styles.stepLabelActive]}>Atitude</Text>
-            <Text style={styles.stepLabel}>Sugestões</Text>
+            <Text style={styles.stepLabel}>{translations.child}</Text>
+            <Text style={[styles.stepLabel, styles.stepLabelActive]}>{translations.attitude}</Text>
+            <Text style={styles.stepLabel}>{translations.suggestions}</Text>
           </View>
         </View>
 
@@ -200,14 +202,14 @@ export default function SelecionarAtitudeScreen() {
           </View>
         </View>
 
-        <Text style={styles.sectionTitle}>Qual atitude observou?</Text>
+        <Text style={styles.sectionTitle}>{translations.whatAttitudeObserved}</Text>
         <Text style={styles.sectionSubtitle}>
-          Selecione a atitude emocional que observou em {childName}
+          {translations.selectAttitudeSubtitle} {childName}
         </Text>
 
         {loading ? (
           <View style={styles.loadingContainer}>
-            <Text style={styles.loadingText}>Carregando atitudes...</Text>
+            <Text style={styles.loadingText}>{translations.loading}</Text>
           </View>
         ) : (
           <View style={styles.attitudesList}>
@@ -243,10 +245,10 @@ export default function SelecionarAtitudeScreen() {
         <View style={styles.infoCard}>
           <View style={styles.infoHeader}>
             <Ionicons name="information-circle" size={20} color="#17A2B8" />
-            <Text style={styles.infoTitle}>Dica</Text>
+            <Text style={styles.infoTitle}>{translations.tip}</Text>
           </View>
           <Text style={styles.infoText}>
-            As atitudes mostradas são adequadas para a idade de {childName} ({childAge} anos). 
+            {translations.attitudeTip} {childName} ({childAge} anos). 
             Se não encontrar a atitude específica, escolha a mais próxima.
           </Text>
         </View>

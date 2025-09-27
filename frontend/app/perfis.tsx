@@ -133,7 +133,7 @@ export default function PerfisScreen() {
                       console.log('Edit button clicked via WebButton!', child);
                       router.push(`/criar-perfil?id=${child.id}&name=${encodeURIComponent(child.name)}&age=${child.age}`);
                     }}
-                    accessibilityLabel={`Editar perfil de ${child.name}`}
+                    accessibilityLabel={`${translations.editProfile} ${child.name}`}
                   >
                     <Ionicons name="pencil" size={16} color="#2196F3" />
                   </WebButton>
@@ -146,7 +146,7 @@ export default function PerfisScreen() {
                       console.log('🗑️ Eliminando perfil de', child.name);
                       handleDeleteChild(child);
                     }}
-                    accessibilityLabel={`Eliminar perfil de ${child.name}`}
+                    accessibilityLabel={`${translations.deleteProfile} ${child.name}`}
                   >
                     <Ionicons name="trash" size={16} color="#DC3545" />
                   </WebButton>
@@ -161,10 +161,10 @@ export default function PerfisScreen() {
           <View style={styles.infoCard}>
             <View style={styles.infoHeader}>
               <Ionicons name="information-circle" size={24} color="#2196F3" />
-              <Text style={styles.infoTitle}>Dica</Text>
+              <Text style={styles.infoTitle}>{translations.tip}</Text>
             </View>
             <Text style={styles.infoText}>
-              As sugestões são personalizadas com base na idade da criança. Mantenha os perfis atualizados para receber as melhores recomendações.
+              {translations.profileTipText}
             </Text>
           </View>
         )}
