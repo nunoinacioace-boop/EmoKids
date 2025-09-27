@@ -117,18 +117,8 @@ EMOTIONAL_ATTITUDES = [
     ),
     EmotionalAttitude(
         id="silencio",
-        name={
-            "pt": "Silêncio",
-            "en": "Silence",
-            "es": "Silencio", 
-            "fr": "Silence"
-        },
-        description={
-            "pt": "Retraimento, não comunicação, isolamento",
-            "en": "Withdrawal, non-communication, isolation",
-            "es": "Retraimiento, no comunicación, aislamiento",
-            "fr": "Repli sur soi, non-communication, isolement"
-        },
+        name="Silêncio",
+        description="Retraimento, não comunicação, isolamento",
         category="retraimento",
         age_groups=["4-6", "7-12", "13-18"]
     ),
