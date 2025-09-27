@@ -670,14 +670,28 @@ async def create_situation_record(situation_data: SituationRecordCreate):
     created_situation = await db.situations.find_one({"_id": result.inserted_id})
     return SituationRecord(**created_situation)
 
-@api_router.get("/situations", response_model=List[SituationRecord])
+@api_router.get("/situations")
 async def get_situations(child_id: str = None, limit: int = 50):
     query = {}
     if child_id:
         query["child_id"] = child_id
     
     situations = await db.situations.find(query).sort("created_at", -1).limit(limit).to_list(limit)
-    return [SituationRecord(**situation) for situation in situations]
+    
+    # Convert to JSON-serializable format with id field like other endpoints
+    result = []
+    for situation in situations:
+        situation_data = {
+            "id": str(situation["_id"]),
+            "child_id": situation["child_id"],
+            "attitude_id": situation["attitude_id"],
+            "suggestion_used_id": situation.get("suggestion_used_id"),
+            "effectiveness_rating": situation.get("effectiveness_rating"),
+            "notes": situation.get("notes"),
+            "created_at": situation["created_at"].isoformat() if situation.get("created_at") else None
+        }
+        result.append(situation_data)
+    return result
 
 @api_router.delete("/situations/{situation_id}")
 async def delete_situation(situation_id: str):
