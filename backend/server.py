@@ -205,6 +205,32 @@ SUGGESTIONS = [
             "Jogo de identificar emoções"
         ]
     ),
+    # Birra - 7-12 anos
+    Suggestion(
+        id="birra_7_12",
+        attitude_id="birra",
+        age_group="7-12",
+        title="Estratégias para Gerir Frustração em Crianças Escolares",
+        description="Abordagens para crianças que conseguem verbalizar melhor as emoções",
+        techniques=[
+            "Conversar sobre as causas da frustração",
+            "Ensinar técnicas de autorregulação",
+            "Estabelecer limites claros mas flexíveis",
+            "Envolver na resolução de problemas"
+        ],
+        helpful_phrases=[
+            "Percebo que isto é muito frustrante para ti",
+            "Vamos pensar numa solução juntos",
+            "É normal sentires-te assim às vezes",
+            "Que tal tentarmos uma abordagem diferente?"
+        ],
+        activities=[
+            "Exercícios de respiração profunda",
+            "Escrever sobre os sentimentos",
+            "Atividade física para libertar tensão",
+            "Técnicas de mindfulness adaptadas"
+        ]
+    ),
     # Silêncio - 4-6 anos
     Suggestion(
         id="silencio_4_6",
@@ -229,6 +255,32 @@ SUGGESTIONS = [
             "Brincar com plasticina",
             "Ler um livro lado a lado",
             "Ouvir música relaxante"
+        ]
+    ),
+    # Silêncio - 7-12 anos
+    Suggestion(
+        id="silencio_7_12",
+        attitude_id="silencio",
+        age_group="7-12",
+        title="Conectar com Crianças Introvertidas ou Preocupadas",
+        description="Estratégias para crianças que preferem processar internamente",
+        techniques=[
+            "Oferecer múltiplas formas de expressão",
+            "Criar momentos de qualidade sem pressão",
+            "Validar a necessidade de espaço",
+            "Usar perguntas indiretas e abertas"
+        ],
+        helpful_phrases=[
+            "Não tens que falar sobre isso agora",
+            "Estou disponível quando precisares",
+            "Às vezes é bom ter tempo para pensar",
+            "Posso ajudar-te de alguma forma?"
+        ],
+        activities=[
+            "Atividades criativas (desenho, escrita)",
+            "Caminhadas sem pressão para falar",
+            "Jogos que não requerem conversa",
+            "Tempo de qualidade lado a lado"
         ]
     ),
     # Choro - 0-3 anos
@@ -257,6 +309,58 @@ SUGGESTIONS = [
             "Passeio ao ar livre"
         ]
     ),
+    # Choro - 4-6 anos
+    Suggestion(
+        id="choro_4_6",
+        attitude_id="choro",
+        age_group="4-6",
+        title="Consolação Empática para Pré-escolares",
+        description="Ajudar crianças a processar emoções intensas",
+        techniques=[
+            "Validar as emoções sem tentar 'resolver'",
+            "Oferecer conforto físico se desejado",
+            "Ajudar a nomear os sentimentos",
+            "Esperar o momento certo para conversar"
+        ],
+        helpful_phrases=[
+            "Vejo que estás muito triste",
+            "Está bem chorar quando nos sentimos assim",
+            "Queres um abraço?",
+            "Vou ficar aqui contigo"
+        ],
+        activities=[
+            "Abraço consolador",
+            "Desenhar os sentimentos",
+            "Ouvir música calmante",
+            "Ler uma história reconfortante"
+        ]
+    ),
+    # Choro - 7-12 anos
+    Suggestion(
+        id="choro_7_12",
+        attitude_id="choro",
+        age_group="7-12",
+        title="Apoio Emocional para Crianças Escolares",
+        description="Estratégias para crianças que conseguem expressar melhor as causas",
+        techniques=[
+            "Escutar ativamente sem julgamento",
+            "Ajudar a identificar gatilhos emocionais",
+            "Ensinar estratégias de coping",
+            "Validar a intensidade dos sentimentos"
+        ],
+        helpful_phrases=[
+            "Parece que algo te está a preocupar muito",
+            "Queres falar sobre o que aconteceu?",
+            "Os teus sentimentos são importantes",
+            "Vamos descobrir o que te pode ajudar"
+        ],
+        activities=[
+            "Conversa empática e escuta ativa",
+            "Diário emocional",
+            "Exercícios de relaxamento",
+            "Atividade física suave (caminhada)"
+        ]
+    ),
     # Agressividade - 4-6 anos
     Suggestion(
         id="agressividade_4_6",
@@ -283,6 +387,32 @@ SUGGESTIONS = [
             "Respiração de 'soprar velas'"
         ]
     ),
+    # Agressividade - 7-12 anos
+    Suggestion(
+        id="agressividade_7_12",
+        attitude_id="agressividade",
+        age_group="7-12",
+        title="Canalização Construtiva da Raiva",
+        description="Ensinar autorregulação e expressão saudável da raiva",
+        techniques=[
+            "Identificar sinais de aviso da raiva",
+            "Ensinar técnicas de pausa e reflexão",
+            "Praticar comunicação assertiva",
+            "Estabelecer consequências claras"
+        ],
+        helpful_phrases=[
+            "Percebo que estás muito zangado, mas bater não resolve",
+            "Vamos parar e respirar antes de reagir",
+            "Como podes expressar isso com palavras?",
+            "Que estratégia queres tentar desta vez?"
+        ],
+        activities=[
+            "Técnica do 'semáforo emocional'",
+            "Escrever sobre a raiva",
+            "Exercício físico intenso",
+            "Role-play de situações difíceis"
+        ]
+    ),
     # Euforia - 4-6 anos
     Suggestion(
         id="euforia_4_6",
@@ -307,6 +437,84 @@ SUGGESTIONS = [
             "Corrida no jardim",
             "Yoga para crianças",
             "Atividade sensorial calmante"
+        ]
+    ),
+    # Euforia - 7-12 anos
+    Suggestion(
+        id="euforia_7_12",
+        attitude_id="euforia",
+        age_group="7-12",
+        title="Autorregulação e Controlo de Impulsos",
+        description="Ensinar crianças a gerir excitement e hiperatividade",
+        techniques=[
+            "Praticar técnicas de autorregulação",
+            "Criar rotinas de 'arrefecimento'",
+            "Usar timers para atividades",
+            "Ensinar consciência corporal"
+        ],
+        helpful_phrases=[
+            "Pareces muito animado! Como podemos canalizar essa energia?",
+            "Vamos tentar acalmar o corpo e a mente",
+            "Consegues sentir como o teu coração está a bater?",
+            "Que tal tentarmos uma atividade mais calma?"
+        ],
+        activities=[
+            "Exercícios de mindfulness",
+            "Atividade física seguida de relaxamento",
+            "Técnicas de respiração 4-7-8",
+            "Desenho ou escrita livre"
+        ]
+    ),
+    # Ansiedade - 7-12 anos
+    Suggestion(
+        id="ansiedade_7_12",
+        attitude_id="ansiedade",
+        age_group="7-12",
+        title="Gestão de Preocupações e Medos",
+        description="Estratégias para crianças que experienciam ansiedade",
+        techniques=[
+            "Validar preocupações sem minimizar",
+            "Ensinar técnicas de respiração",
+            "Criar planos de enfrentamento",
+            "Praticar exposição gradual a medos"
+        ],
+        helpful_phrases=[
+            "Entendo que te sintas preocupado",
+            "Vamos pensar no que realmente pode acontecer",
+            "Já passaste por situações difíceis antes",
+            "Que estratégias te costumam ajudar?"
+        ],
+        activities=[
+            "Caixa de ferramentas de ansiedade",
+            "Exercícios de respiração quadrada",
+            "Técnica dos '5 sentidos'",
+            "Planeamento de situações temidas"
+        ]
+    ),
+    # Ansiedade - 13-18 anos
+    Suggestion(
+        id="ansiedade_13_18",
+        attitude_id="ansiedade",
+        age_group="13-18",
+        title="Apoio a Adolescentes com Ansiedade",
+        description="Estratégias para lidar com ansiedade na adolescência",
+        techniques=[
+            "Promover autonomia no coping",
+            "Ensinar técnicas de reestruturação cognitiva",
+            "Incentivar atividade física regular",
+            "Criar rede de apoio social"
+        ],
+        helpful_phrases=[
+            "A ansiedade é mais comum do que pensas",
+            "Tens ferramentas para lidar com isto",
+            "Não tens que enfrentar isto sozinho",
+            "É corajoso pedires ajuda quando precisas"
+        ],
+        activities=[
+            "Apps de meditação e mindfulness",
+            "Diário de pensamentos e sentimentos",
+            "Atividade física de escolha",
+            "Técnicas de relaxamento progressivo"
         ]
     )
 ]
