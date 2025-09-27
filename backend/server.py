@@ -330,6 +330,9 @@ async def create_child_profile(child_data: ChildProfileCreate):
 @api_router.get("/children", response_model=List[ChildProfile])
 async def get_children():
     children = await db.children.find().sort("created_at", -1).to_list(100)
+    # Convert _id to id for frontend compatibility
+    for child in children:
+        child["id"] = str(child["_id"])
     return [ChildProfile(**child) for child in children]
 
 @api_router.get("/children/{child_id}", response_model=ChildProfile)
