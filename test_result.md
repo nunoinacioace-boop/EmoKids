@@ -318,10 +318,11 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Nova Situação Screen"
     - "Selecionar Atitude Screen"
     - "Frontend-Backend Integration"
-  stuck_tasks: []
+  stuck_tasks:
+    - "Selecionar Atitude Screen"
+    - "Frontend-Backend Integration"
   test_all: false
   test_priority: "high_first"
 
@@ -330,3 +331,5 @@ agent_communication:
     message: "Comprehensive backend testing completed successfully. All 13 API endpoints tested and working correctly. Fixed one ObjectId serialization issue in analytics endpoint. The Family Emotions API is fully functional with proper CRUD operations for children profiles, complete emotional attitudes data, personalized suggestions system, situation tracking, and analytics capabilities. MongoDB integration working properly. All predefined data (attitudes and suggestions) correctly implemented and accessible."
   - agent: "testing"
     message: "Starting frontend testing focused on user-reported issue: Nova Situação → Selecionar Atitude flow. User reports inability to select emotional attitudes. Will test: 1) Children loading in Nova Situação, 2) Navigation to Selecionar Atitude, 3) Attitudes loading from API, 4) Attitude selection functionality, 5) Console logs for debugging. Using mobile viewport (390x844) as requested."
+  - agent: "testing"
+    message: "CRITICAL ISSUE IDENTIFIED: Nova Situação → Selecionar Atitude flow is broken. Root cause: childId parameter is undefined when navigating from Nova Situação to Selecionar Atitude. This causes attitudes to not load properly. The children API returns data but child.id is undefined, breaking the navigation query parameters. The Selecionar Atitude screen shows 'Carregando atitudes...' indefinitely because it cannot filter attitudes without a valid childId. Backend APIs are working correctly - issue is in frontend data handling."
