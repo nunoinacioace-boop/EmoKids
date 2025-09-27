@@ -76,12 +76,12 @@ class EmotionalAttitude(BaseModel):
 class Suggestion(BaseModel):
     id: str
     attitude_id: str
-    age_group: str
-    title: str
-    description: str
-    techniques: List[str]
-    helpful_phrases: List[str]
-    activities: List[str]
+    age_group: str  # "0-3", "4-6", "7-12", "13-18"
+    title: dict  # Changed to support multiple languages
+    description: dict  # Changed to support multiple languages
+    techniques: dict  # Changed to support multiple languages
+    helpful_phrases: dict  # Changed to support multiple languages
+    activities: dict  # Changed to support multiple languages
 
 class SituationRecord(BaseModel):
     id: Optional[PyObjectId] = Field(default_factory=PyObjectId, alias="_id")
