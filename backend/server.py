@@ -145,18 +145,8 @@ EMOTIONAL_ATTITUDES = [
     ),
     EmotionalAttitude(
         id="ansiedade",
-        name={
-            "pt": "Ansiedade",
-            "en": "Anxiety",
-            "es": "Ansiedad",
-            "fr": "Anxiété"
-        },
-        description={
-            "pt": "Preocupação excessiva, nervosismo, medos",
-            "en": "Excessive worry, nervousness, fears",
-            "es": "Preocupación excesiva, nerviosismo, miedos",
-            "fr": "Inquiétude excessive, nervosité, peurs"
-        },
+        name="Ansiedade",
+        description="Preocupação excessiva, nervosismo, medos",
         category="ansiedade",
         age_groups=["7-12", "13-18"]
     ),
