@@ -102,7 +102,7 @@ export default function PerfisScreen() {
               onPress={() => router.push('/criar-perfil')}
             >
               <Ionicons name="person-add" size={20} color="#FFFFFF" />
-              <Text style={styles.createButtonText}>Criar Primeiro Perfil</Text>
+              <Text style={styles.createButtonText}>{translations.createFirstProfile}</Text>
             </TouchableOpacity>
           </View>
         ) : (
