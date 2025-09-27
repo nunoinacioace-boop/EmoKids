@@ -36,9 +36,23 @@ export default function SugestoesScreen() {
   const loadSuggestion = async () => {
     try {
       setLoading(true);
+      
+      console.log('Loading suggestion with params:', {
+        childId,
+        attitudeId,
+        childName,
+        childAge
+      });
+      
+      if (!childId || !attitudeId) {
+        Alert.alert('Erro', 'Parâmetros inválidos');
+        return;
+      }
+      
       const fetchedSuggestion = await api.getSuggestionsForChild(childId, attitudeId);
       setSuggestion(fetchedSuggestion);
     } catch (error) {
+      console.error('Error loading suggestion:', error);
       Alert.alert('Erro', 'Não foi possível carregar as sugestões');
     } finally {
       setLoading(false);
