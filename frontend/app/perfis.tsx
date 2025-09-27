@@ -109,6 +109,8 @@ export default function PerfisScreen() {
                   <TouchableOpacity 
                     style={[styles.actionButton, styles.editButton]}
                     onPress={() => router.push(`/criar-perfil?id=${child.id}&name=${encodeURIComponent(child.name)}&age=${child.age}`)}
+                    // @ts-ignore - onClick for web compatibility
+                    onClick={() => router.push(`/criar-perfil?id=${child.id}&name=${encodeURIComponent(child.name)}&age=${child.age}`)}
                     activeOpacity={0.7}
                     accessibilityRole="button"
                     accessibilityLabel={`Editar perfil de ${child.name}`}
@@ -118,7 +120,12 @@ export default function PerfisScreen() {
                   <TouchableOpacity 
                     style={[styles.actionButton, styles.deleteButton]}
                     onPress={() => {
-                      console.log('Delete button pressed!', child);
+                      console.log('Delete button pressed via onPress!', child);
+                      handleDeleteChild(child);
+                    }}
+                    // @ts-ignore - onClick for web compatibility
+                    onClick={() => {
+                      console.log('Delete button clicked via onClick!', child);
                       handleDeleteChild(child);
                     }}
                     activeOpacity={0.7}
