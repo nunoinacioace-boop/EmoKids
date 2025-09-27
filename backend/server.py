@@ -488,11 +488,25 @@ async def get_child_analytics(child_id: str):
         })
     most_effective_suggestions.sort(key=lambda x: x["average_rating"], reverse=True)
     
+    # Convert recent patterns to JSON-serializable format
+    recent_patterns = []
+    for situation in situations[:10]:
+        pattern = {
+            "id": str(situation["_id"]),
+            "child_id": situation["child_id"],
+            "attitude_id": situation["attitude_id"],
+            "suggestion_used_id": situation.get("suggestion_used_id"),
+            "effectiveness_rating": situation.get("effectiveness_rating"),
+            "notes": situation.get("notes"),
+            "created_at": situation["created_at"].isoformat() if situation.get("created_at") else None
+        }
+        recent_patterns.append(pattern)
+    
     return {
         "total_situations": len(situations),
         "most_common_attitudes": most_common_attitudes,
         "most_effective_suggestions": most_effective_suggestions[:5],
-        "recent_patterns": situations[:10]  # Last 10 situations
+        "recent_patterns": recent_patterns
     }
 
 # Include the router in the main app
