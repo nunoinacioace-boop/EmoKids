@@ -86,7 +86,7 @@ export default function PerfisScreen() {
 
         {loading ? (
           <View style={styles.loadingContainer}>
-            <Text style={styles.loadingText}>Carregando...</Text>
+            <Text style={styles.loadingText}>{translations.loading}</Text>
           </View>
         ) : children.length === 0 ? (
           /* Empty State */
