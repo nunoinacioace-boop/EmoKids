@@ -193,6 +193,41 @@ ATTITUDE_TRANSLATIONS = {
     }
 }
 
+SUGGESTION_TRANSLATIONS = {
+    "birra_0_3": {
+        "title": {
+            "pt": "Técnicas de Acalmia para Bebés/Crianças Pequenas",
+            "en": "Calming Techniques for Babies/Toddlers",
+            "es": "Técnicas de Calma para Bebés/Niños Pequeños",
+            "fr": "Techniques d'Apaisement pour Bébés/Jeunes Enfants"
+        },
+        "description": {
+            "pt": "Abordagens gentis para gerir birras em idades precoces",
+            "en": "Gentle approaches to manage tantrums in early ages",
+            "es": "Enfoques suaves para manejar rabietas en edades tempranas",
+            "fr": "Approches douces pour gérer les colères en bas âge"
+        },
+        "techniques": {
+            "pt": ["Manter-se calmo e usar tom de voz suave", "Oferecer conforto físico (abraço, colo)", "Distrair com brinquedo ou música", "Estabelecer rotina previsível"],
+            "en": ["Stay calm and use a soft voice tone", "Offer physical comfort (hug, lap)", "Distract with toy or music", "Establish predictable routine"],
+            "es": ["Mantener la calma y usar un tono de voz suave", "Ofrecer consuelo físico (abrazo, regazo)", "Distraer con juguete o música", "Establecer rutina predecible"],
+            "fr": ["Rester calme et utiliser un ton de voix doux", "Offrir du réconfort physique (câlin, genoux)", "Distraire avec un jouet ou de la musique", "Établir une routine prévisible"]
+        },
+        "helpful_phrases": {
+            "pt": ["Eu entendo que estás chateado", "Estou aqui contigo", "Vamos respirar juntos", "Quando te acalmares, podemos brincar"],
+            "en": ["I understand you're upset", "I'm here with you", "Let's breathe together", "When you calm down, we can play"],
+            "es": ["Entiendo que estás molesto", "Estoy aquí contigo", "Respiremos juntos", "Cuando te calmes, podemos jugar"],
+            "fr": ["Je comprends que tu es bouleversé", "Je suis là avec toi", "Respirons ensemble", "Quand tu te calmeras, nous pourrons jouer"]
+        },
+        "activities": {
+            "pt": ["Respiração profunda juntos", "Cantar uma música calmante", "Abraço reconfortante", "Brincadeira sensorial simples"],
+            "en": ["Deep breathing together", "Sing a calming song", "Comforting hug", "Simple sensory play"],
+            "es": ["Respiración profunda juntos", "Cantar una canción calmante", "Abrazo reconfortante", "Juego sensorial simple"],
+            "fr": ["Respiration profonde ensemble", "Chanter une chanson apaisante", "Câlin réconfortant", "Jeu sensoriel simple"]
+        }
+    }
+}
+
 def translate_attitude(attitude: EmotionalAttitude, language: str = "pt") -> dict:
     """Translate attitude to requested language"""
     translated = attitude.dict()
@@ -200,6 +235,18 @@ def translate_attitude(attitude: EmotionalAttitude, language: str = "pt") -> dic
         translations = ATTITUDE_TRANSLATIONS[attitude.id]
         translated["name"] = translations["name"].get(language, attitude.name)
         translated["description"] = translations["description"].get(language, attitude.description)
+    return translated
+
+def translate_suggestion(suggestion: Suggestion, language: str = "pt") -> dict:
+    """Translate suggestion to requested language"""
+    translated = suggestion.dict()
+    if suggestion.id in SUGGESTION_TRANSLATIONS:
+        translations = SUGGESTION_TRANSLATIONS[suggestion.id]
+        translated["title"] = translations["title"].get(language, suggestion.title)
+        translated["description"] = translations["description"].get(language, suggestion.description)
+        translated["techniques"] = translations["techniques"].get(language, suggestion.techniques)
+        translated["helpful_phrases"] = translations["helpful_phrases"].get(language, suggestion.helpful_phrases)
+        translated["activities"] = translations["activities"].get(language, suggestion.activities)
     return translated
 
 # === PRE-DEFINED DATA ===
