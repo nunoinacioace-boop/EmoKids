@@ -75,8 +75,17 @@ export default function SugestoesScreen() {
   };
 
   const handleSubmitRating = async () => {
+    console.log('🚀 handleSubmitRating iniciado');
+    console.log('📊 Dados para registar:', {
+      childId,
+      attitudeId,
+      suggestionId: suggestion?.id,
+      selectedRating: selectedRating || undefined,
+      notes: notes || undefined
+    });
+
     try {
-      await api.createSituation(
+      const result = await api.createSituation(
         childId,
         attitudeId,
         suggestion?.id,
@@ -84,30 +93,45 @@ export default function SugestoesScreen() {
         notes || undefined
       );
 
+      console.log('✅ Situação registada com sucesso:', result);
+
       // Close modal immediately after successful submission
       setShowRatingModal(false);
 
-      Alert.alert(
-        'Situação Registada',
-        'A situação foi registada com sucesso!',
-        [
-          {
-            text: 'Ver Histórico',
-            onPress: () => router.push('/historico')
-          },
-          {
-            text: 'Nova Situação',
-            onPress: () => router.push('/nova-situacao')
-          },
-          {
-            text: 'Voltar ao Início',
-            style: 'cancel',
-            onPress: () => router.push('/')
-          }
-        ]
-      );
+      // Use platform-specific notification
+      if (Platform.OS === 'web') {
+        window.alert('Situação registada com sucesso!');
+        // Optional: navigate to history or home
+        router.push('/historico');
+      } else {
+        Alert.alert(
+          'Situação Registada',
+          'A situação foi registada com sucesso!',
+          [
+            {
+              text: 'Ver Histórico',
+              onPress: () => router.push('/historico')
+            },
+            {
+              text: 'Nova Situação',
+              onPress: () => router.push('/nova-situacao')
+            },
+            {
+              text: 'Voltar ao Início',
+              style: 'cancel',
+              onPress: () => router.push('/')
+            }
+          ]
+        );
+      }
     } catch (error) {
-      Alert.alert('Erro', 'Não foi possível registar a situação');
+      console.error('❌ Erro ao registar situação:', error);
+      
+      if (Platform.OS === 'web') {
+        window.alert('Erro: Não foi possível registar a situação');
+      } else {
+        Alert.alert('Erro', 'Não foi possível registar a situação');
+      }
     }
   };
 
