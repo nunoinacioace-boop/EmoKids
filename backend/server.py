@@ -713,8 +713,13 @@ async def delete_child(child_id: str):
 
 # Emotional Attitudes routes
 @api_router.get("/attitudes", response_model=List[EmotionalAttitude])
-async def get_attitudes():
-    return EMOTIONAL_ATTITUDES
+async def get_attitudes(lang: str = "pt"):
+    """Get all emotional attitudes with translations"""
+    translated_attitudes = []
+    for attitude in EMOTIONAL_ATTITUDES:
+        translated = translate_attitude(attitude, lang)
+        translated_attitudes.append(translated)
+    return translated_attitudes
 
 @api_router.get("/attitudes/{attitude_id}", response_model=EmotionalAttitude)
 async def get_attitude(attitude_id: str):
