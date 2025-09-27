@@ -36,9 +36,9 @@ export default function HomeScreen() {
         >
           <View style={styles.buttonContent}>
             <Ionicons name="add-circle" size={40} color="#FFFFFF" />
-            <Text style={styles.buttonTitle}>Nova Situação</Text>
+            <Text style={styles.buttonTitle}>{translations.newSituation}</Text>
             <Text style={styles.buttonSubtitle}>
-              Registar uma nova atitude emocional
+              {translations.registerFirstSituation}
             </Text>
           </View>
         </TouchableOpacity>
