@@ -225,6 +225,38 @@ SUGGESTION_TRANSLATIONS = {
             "es": ["Respiración profunda juntos", "Cantar una canción calmante", "Abrazo reconfortante", "Juego sensorial simple"],
             "fr": ["Respiration profonde ensemble", "Chanter une chanson apaisante", "Câlin réconfortant", "Jeu sensoriel simple"]
         }
+    },
+    "birra_4_6": {
+        "title": {
+            "pt": "Gestão de Birras em Pré-escolares",
+            "en": "Managing Tantrums in Preschoolers", 
+            "es": "Manejo de Rabietas en Preescolares",
+            "fr": "Gestion des Colères chez les Préscolaires"
+        },
+        "description": {
+            "pt": "Estratégias para crianças que já compreendem melhor as emoções",
+            "en": "Strategies for children who better understand emotions",
+            "es": "Estrategias para niños que ya comprenden mejor las emociones",
+            "fr": "Stratégies pour les enfants qui comprennent mieux les émotions"
+        },
+        "techniques": {
+            "pt": ["Validar os sentimentos da criança", "Dar duas opções limitadas", "Usar timer para transições", "Implementar consequências naturais"],
+            "en": ["Validate the child's feelings", "Give two limited options", "Use timer for transitions", "Implement natural consequences"],
+            "es": ["Validar los sentimientos del niño", "Dar dos opciones limitadas", "Usar temporizador para transiciones", "Implementar consecuencias naturales"],
+            "fr": ["Valider les sentiments de l'enfant", "Donner deux options limitées", "Utiliser un minuteur pour les transitions", "Implémenter des conséquences naturelles"]
+        },
+        "helpful_phrases": {
+            "pt": ["Vejo que estás muito zangado", "Podes escolher entre... ou...", "Quando te sentires melhor, podemos conversar", "Todas as pessoas ficam zangadas às vezes"],
+            "en": ["I can see you're very angry", "You can choose between... or...", "When you feel better, we can talk", "Everyone gets angry sometimes"],
+            "es": ["Veo que estás muy enojado", "Puedes elegir entre... o...", "Cuando te sientas mejor, podemos hablar", "Todas las personas se enojan a veces"],
+            "fr": ["Je vois que tu es très en colère", "Tu peux choisir entre... ou...", "Quand tu te sentiras mieux, nous pourrons parler", "Tout le monde se met en colère parfois"]
+        },
+        "activities": {
+            "pt": ["Desenhar os sentimentos", "Contar até 10 juntos", "Técnica do 'local calmo'", "Jogo de identificar emoções"],
+            "en": ["Draw the feelings", "Count to 10 together", "'Calm place' technique", "Emotion identification game"],
+            "es": ["Dibujar los sentimientos", "Contar hasta 10 juntos", "Técnica del 'lugar tranquilo'", "Juego de identificar emociones"],
+            "fr": ["Dessiner les sentiments", "Compter jusqu'à 10 ensemble", "Technique de l'endroit calme", "Jeu d'identification des émotions"]
+        }
     }
 }
 
