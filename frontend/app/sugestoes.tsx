@@ -39,6 +39,40 @@ export default function SugestoesScreen() {
     attitudeName
   });
 
+  // WebButton component for cross-platform compatibility
+  const WebButton = ({ onPress, style, children, accessibilityLabel }: any) => {
+    const flattenedStyle = StyleSheet.flatten(style);
+    
+    if (Platform.OS === 'web') {
+      return (
+        <div
+          onClick={onPress}
+          style={{
+            ...flattenedStyle,
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            userSelect: 'none',
+          }}
+          aria-label={accessibilityLabel}
+        >
+          {children}
+        </div>
+      );
+    }
+    
+    return (
+      <TouchableOpacity 
+        style={flattenedStyle}
+        onPress={onPress}
+        accessibilityLabel={accessibilityLabel}
+      >
+        {children}
+      </TouchableOpacity>
+    );
+  };
+
   useEffect(() => {
     loadSuggestion();
   }, []);
