@@ -37,12 +37,40 @@ export default function SelecionarAtitudeScreen() {
   const childName = params.childName as string;
   const childAge = parseInt(params.childAge as string);
 
-  console.log('SelecionarAtitude - Received params:', {
-    childId,
-    childName,
-    childAge,
-    rawParams: params
-  });
+  // Funções de eliminação
+  const handleDeleteSituation = async (situation: SituationRecord) => {
+    console.log('🗑️ Eliminando situação:', situation);
+    try {
+      await api.deleteSituation(situation.id);
+      await refreshSituations();
+      console.log('✅ Situação eliminada com sucesso!');
+    } catch (error) {
+      console.error('❌ Erro ao eliminar situação:', error);
+    }
+  };
+
+  const handleDeleteChildSituations = async (childId: string) => {
+    const childName = getChildName(childId);
+    console.log('🗑️ Eliminando todas as situações de:', childName);
+    try {
+      await api.deleteChildSituations(childId);
+      await refreshSituations();
+      console.log('✅ Todas as situações eliminadas com sucesso!');
+    } catch (error) {
+      console.error('❌ Erro ao eliminar situações:', error);
+    }
+  };
+
+  const handleDeleteAllSituations = async () => {
+    console.log('🗑️ Eliminando todo o histórico...');
+    try {
+      await api.deleteAllSituations();
+      await refreshSituations();
+      console.log('✅ Todo o histórico eliminado com sucesso!');
+    } catch (error) {
+      console.error('❌ Erro ao eliminar histórico:', error);
+    }
+  };
 
   useEffect(() => {
     console.log('SelecionarAtitude - useEffect triggered');
