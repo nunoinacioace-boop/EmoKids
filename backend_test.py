@@ -76,8 +76,10 @@ class FamilyEmotionsAPITester:
             
             if response.status_code == 200:
                 data = response.json()
-                if "id" in data and data["name"] == "Maria" and data["age"] == 5:
-                    self.created_child_id = data["id"]
+                # Handle both 'id' and '_id' fields
+                child_id = data.get("id") or data.get("_id")
+                if child_id and data["name"] == "Maria" and data["age"] == 5:
+                    self.created_child_id = child_id
                     self.log_test("Create Child Profile", True, f"Child created successfully with ID: {self.created_child_id}")
                     return True
                 else:
