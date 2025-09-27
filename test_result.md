@@ -265,7 +265,41 @@ backend:
         comment: "Fixed ObjectId serialization issue in analytics endpoint. Now properly returns analytics data including total situations, most common attitudes, most effective suggestions, and recent patterns"
 
 frontend:
-  # No frontend testing performed as per instructions
+  - task: "Nova Situação Screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/nova-situacao.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Initial testing - need to verify children loading and navigation to Selecionar Atitude"
+
+  - task: "Selecionar Atitude Screen"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/app/selecionar-atitude.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "User reported issue: cannot select emotional attitudes. Need to test attitude loading from API and click functionality"
+
+  - task: "Frontend-Backend Integration"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/hooks/useApi.ts"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Need to verify API integration for children and attitudes endpoints"
 
 metadata:
   created_by: "testing_agent"
