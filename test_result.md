@@ -314,7 +314,7 @@ frontend:
     implemented: true
     working: false
     file: "/app/frontend/app/perfis.tsx"
-    stuck_count: 1
+    stuck_count: 2
     priority: "high"
     needs_retesting: false
     status_history:
@@ -324,6 +324,9 @@ frontend:
       - working: false
         agent: "testing"
         comment: "❌ CRITICAL ISSUE: Delete buttons are not accessible for automated testing. Children load correctly (5 profiles visible: 3 Gabriel, 2 Maria), delete buttons are visually present (red trash icons), but buttons are not properly implemented for web interaction. TouchableOpacity components with Ionicons don't translate to clickable web elements. API calls work (children load from /api/children), but delete functionality cannot be triggered. Root cause: React Native TouchableOpacity components not rendering as accessible web buttons."
+      - working: false
+        agent: "testing"
+        comment: "❌ COMPREHENSIVE INVESTIGATION COMPLETED: 1) ✅ Navigation to 'Gerir Perfis' works correctly, 2) ✅ Children load properly (5 profiles: 2 Gabriel, 3 Maria), 3) ✅ Delete buttons are visually present (red trash icons), 4) ✅ Code has been updated to use Pressable components with proper accessibility attributes (accessibilityRole='button', accessibilityLabel), 5) ❌ CRITICAL ISSUE: Delete buttons are still not triggering the handleDeleteChild function. The buttons are visible and have proper styling but clicking them does not execute any JavaScript. No console logs show 'handleDeleteChild called', no Alert.alert() appears, no API calls are made. ROOT CAUSE: The Pressable components are not properly handling click events in the web environment, despite having correct accessibility attributes. This is a React Native Web compatibility issue where Pressable onPress events are not being triggered."
 
 metadata:
   created_by: "testing_agent"
@@ -352,3 +355,5 @@ agent_communication:
     message: "CRITICAL ISSUE IDENTIFIED: Nova Situação → Selecionar Atitude flow is broken. Root cause: childId parameter is undefined when navigating from Nova Situação to Selecionar Atitude. This causes attitudes to not load properly. The children API returns data but child.id is undefined, breaking the navigation query parameters. The Selecionar Atitude screen shows 'Carregando atitudes...' indefinitely because it cannot filter attitudes without a valid childId. Backend APIs are working correctly - issue is in frontend data handling."
   - agent: "testing"
     message: "CHILD PROFILE DELETION TESTING COMPLETED: Tested specific user-reported issue with deleting child profiles. FINDINGS: 1) ✅ Navigation to 'Gerir Perfis' works correctly, 2) ✅ Children load properly (5 profiles: 3 Gabriel, 2 Maria), 3) ✅ Delete buttons are visually present (red trash icons), 4) ❌ CRITICAL ISSUE: Delete buttons are not accessible for automated testing - TouchableOpacity components don't render as clickable web elements. 5) ✅ Backend DELETE API works (confirmed in logs), 6) ❌ Frontend delete functionality cannot be triggered due to React Native web compatibility issues. ROOT CAUSE: React Native TouchableOpacity with Ionicons not properly accessible in web environment. This is likely the same issue affecting user's inability to delete profiles."
+  - agent: "testing"
+    message: "COMPREHENSIVE PROFILE DELETION INVESTIGATION COMPLETED: Conducted systematic testing as requested. FINDINGS: 1) ✅ Navigation to 'Gerir Perfis' works perfectly, 2) ✅ Profiles page loads correctly showing 5 child profiles (2 Gabriel, 3 Maria), 3) ✅ Delete buttons are visually present with proper red trash icons, 4) ✅ Code has been updated from TouchableOpacity to Pressable components with proper accessibility attributes, 5) ❌ CRITICAL ISSUE CONFIRMED: Delete buttons do not trigger any JavaScript execution when clicked. No 'handleDeleteChild called' logs, no Alert.alert() modal appears, no API calls are made. The Pressable onPress events are not firing in the web environment. ROOT CAUSE: React Native Web compatibility issue where Pressable components are not properly handling click events, preventing the delete functionality from working. This explains why users cannot delete profiles - the buttons are visible but non-functional."
