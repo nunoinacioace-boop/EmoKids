@@ -11,23 +11,31 @@ export default function PerfisScreen() {
   const handleDeleteChild = (child: any) => {
     console.log('handleDeleteChild called for child:', child);
     
-    // Use window.confirm for web compatibility instead of Alert.alert
-    const confirmed = window.confirm(`Tem certeza que deseja remover o perfil de ${child.name}?`);
-    
-    if (confirmed) {
-      console.log('User confirmed deletion for child:', child.id);
-      removeChild(child.id)
-        .then(() => {
-          console.log('Child deleted successfully');
-        })
-        .catch((error) => {
-          console.error('Error deleting child:', error);
-          // Use window.alert for error message on web
-          window.alert('Erro: Não foi possível remover o perfil');
-        });
-    } else {
-      console.log('User cancelled deletion');
-    }
+    Alert.alert(
+      'Confirmar Eliminação',
+      `Tem certeza que deseja remover o perfil de ${child.name}?`,
+      [
+        {
+          text: 'Cancelar',
+          style: 'cancel',
+          onPress: () => console.log('User cancelled deletion')
+        },
+        {
+          text: 'Eliminar',
+          style: 'destructive',
+          onPress: async () => {
+            console.log('User confirmed deletion for child:', child.id);
+            try {
+              await removeChild(child.id);
+              console.log('Child deleted successfully');
+            } catch (error) {
+              console.error('Error deleting child:', error);
+              Alert.alert('Erro', 'Não foi possível remover o perfil. Tente novamente.');
+            }
+          }
+        }
+      ]
+    );
   };
 
   return (
