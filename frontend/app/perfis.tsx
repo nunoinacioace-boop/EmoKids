@@ -9,6 +9,7 @@ export default function PerfisScreen() {
   const { children, loading, removeChild, error } = useAppContext();
 
   const handleDeleteChild = (child: any) => {
+    console.log('handleDeleteChild called for child:', child);
     Alert.alert(
       'Confirmar Remoção',
       `Tem certeza que deseja remover o perfil de ${child.name}?`,
@@ -21,9 +22,12 @@ export default function PerfisScreen() {
           text: 'Remover',
           style: 'destructive',
           onPress: async () => {
+            console.log('User confirmed deletion for child:', child.id);
             try {
               await removeChild(child.id);
+              console.log('Child deleted successfully');
             } catch (error) {
+              console.error('Error deleting child:', error);
               Alert.alert('Erro', 'Não foi possível remover o perfil');
             }
           },
