@@ -79,7 +79,7 @@ export default function HomeScreen() {
           onPress={() => router.push('/perfis')}
         >
           <Ionicons name="person" size={20} color="#666" />
-          <Text style={styles.profileText}>Gerir Perfis</Text>
+          <Text style={styles.profileText}>{translations.manageProfiles}</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>
