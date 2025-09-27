@@ -333,9 +333,11 @@ metadata:
 
 test_plan:
   current_focus:
+    - "Child Profile Deletion"
     - "Selecionar Atitude Screen"
     - "Frontend-Backend Integration"
   stuck_tasks:
+    - "Child Profile Deletion"
     - "Selecionar Atitude Screen"
     - "Frontend-Backend Integration"
   test_all: false
