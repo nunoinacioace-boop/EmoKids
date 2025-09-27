@@ -44,15 +44,13 @@ export default function PerfisScreen() {
   const { children, loading, removeChild, error } = useAppContext();
 
   const handleDeleteChild = async (child: any) => {
-    console.log('🗑️ INICIANDO ELIMINAÇÃO DIRETA:', child);
+    console.log('🗑️ Eliminando perfil:', child.name);
     
     try {
-      // Eliminação direta sem confirmação para teste
-      console.log('🔄 Chamando removeChild...');
       await removeChild(child.id);
-      console.log('✅ PERFIL ELIMINADO COM SUCESSO!');
+      console.log('✅ Perfil eliminado com sucesso!');
     } catch (error) {
-      console.error('❌ ERRO na eliminação:', error);
+      console.error('❌ Erro na eliminação:', error);
     }
   };
 
