@@ -19,7 +19,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 export default function SugestoesScreen() {
   const params = useLocalSearchParams();
   const api = useApi();
-  const { translations } = useLanguage();
+  const { translations, language } = useLanguage();
   const [suggestion, setSuggestion] = useState<Suggestion | null>(null);
   const [loading, setLoading] = useState(true);
   const [showRatingModal, setShowRatingModal] = useState(false);
