@@ -305,36 +305,64 @@ export default function HistoricoScreen() {
 
             {/* Recent Situations */}
             <View style={styles.recentContainer}>
-              <Text style={styles.recentTitle}>Situações Recentes</Text>
+              <View style={styles.recentHeader}>
+                <Text style={styles.recentTitle}>Situações Recentes</Text>
+                {situations.length > 0 && (
+                  <WebButton
+                    style={styles.deleteAllButton}
+                    onPress={() => {
+                      console.log('🗑️ Eliminar todo o histórico');
+                      handleDeleteAllSituations();
+                    }}
+                    accessibilityLabel="Eliminar todo o histórico"
+                  >
+                    <Ionicons name="trash" size={16} color="#FFFFFF" />
+                    <Text style={styles.deleteAllText}>Limpar Tudo</Text>
+                  </WebButton>
+                )}
+              </View>
               
               <View style={styles.situationsList}>
                 {situations.slice(0, 10).map((situation) => (
                   <View key={situation.id} style={styles.situationCard}>
-                    <View style={styles.situationHeader}>
-                      <View style={styles.situationInfo}>
-                        <Text style={styles.situationChild}>
-                          {getChildName(situation.child_id)}
-                        </Text>
-                        <Text style={styles.situationDate}>
-                          {formatDate(situation.created_at)}
-                        </Text>
-                      </View>
-                      {situation.effectiveness_rating && (
-                        <View style={styles.situationRating}>
-                          {renderStars(situation.effectiveness_rating)}
+                    <View style={styles.situationContent}>
+                      <View style={styles.situationHeader}>
+                        <View style={styles.situationInfo}>
+                          <Text style={styles.situationChild}>
+                            {getChildName(situation.child_id)}
+                          </Text>
+                          <Text style={styles.situationDate}>
+                            {formatDate(situation.created_at)}
+                          </Text>
                         </View>
+                        {situation.effectiveness_rating && (
+                          <View style={styles.situationRating}>
+                            {renderStars(situation.effectiveness_rating)}
+                          </View>
+                        )}
+                      </View>
+                      
+                      <Text style={styles.situationAttitude}>
+                        {getAttitudeName(situation.attitude_id)}
+                      </Text>
+                      
+                      {situation.notes && (
+                        <Text style={styles.situationNotes}>
+                          {situation.notes}
+                        </Text>
                       )}
                     </View>
                     
-                    <Text style={styles.situationAttitude}>
-                      {getAttitudeName(situation.attitude_id)}
-                    </Text>
-                    
-                    {situation.notes && (
-                      <Text style={styles.situationNotes}>
-                        {situation.notes}
-                      </Text>
-                    )}
+                    <WebButton
+                      style={styles.deleteSituationButton}
+                      onPress={() => {
+                        console.log('🗑️ Eliminar situação específica');
+                        handleDeleteSituation(situation);
+                      }}
+                      accessibilityLabel="Eliminar esta situação"
+                    >
+                      <Ionicons name="trash-outline" size={16} color="#DC3545" />
+                    </WebButton>
                   </View>
                 ))}
               </View>
