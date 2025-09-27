@@ -1,359 +1,412 @@
 diff --git a/model.patch b/model.patch
-index 676b5f7..e69de29 100644
+index 4ed1d50..e69de29 100644
 --- a/model.patch
 +++ b/model.patch
-@@ -1,272 +0,0 @@
+@@ -1,359 +0,0 @@
 -diff --git a/model.patch b/model.patch
--index 04d992e..e69de29 100644
+-index 676b5f7..e69de29 100644
 ---- a/model.patch
 -+++ b/model.patch
--@@ -1,267 +0,0 @@
---diff --git a/backend/server.py b/backend/server.py
---index 03c1a96..f41768b 100644
------ a/backend/server.py
---+++ b/backend/server.py
---@@ -32,7 +32,7 @@ class PyObjectId(ObjectId):
---         yield cls.validate
--- 
---     @classmethod
----    def validate(cls, v):
---+    def validate(cls, v, validation_info=None):
---         if not ObjectId.is_valid(v):
---             raise ValueError("Invalid ObjectId")
---         return ObjectId(v)
---@@ -488,11 +488,25 @@ async def get_child_analytics(child_id: str):
---         })
---     most_effective_suggestions.sort(key=lambda x: x["average_rating"], reverse=True)
---     
---+    # Convert recent patterns to JSON-serializable format
---+    recent_patterns = []
---+    for situation in situations[:10]:
---+        pattern = {
---+            "id": str(situation["_id"]),
---+            "child_id": situation["child_id"],
---+            "attitude_id": situation["attitude_id"],
---+            "suggestion_used_id": situation.get("suggestion_used_id"),
---+            "effectiveness_rating": situation.get("effectiveness_rating"),
---+            "notes": situation.get("notes"),
---+            "created_at": situation["created_at"].isoformat() if situation.get("created_at") else None
---+        }
---+        recent_patterns.append(pattern)
---+    
---     return {
---         "total_situations": len(situations),
---         "most_common_attitudes": most_common_attitudes,
---         "most_effective_suggestions": most_effective_suggestions[:5],
----        "recent_patterns": situations[:10]  # Last 10 situations
---+        "recent_patterns": recent_patterns
---     }
--- 
--- # Include the router in the main app
+-@@ -1,272 +0,0 @@
 --diff --git a/model.patch b/model.patch
---index c3b45f7..e69de29 100644
+--index 04d992e..e69de29 100644
 ----- a/model.patch
 --+++ b/model.patch
---@@ -1,29 +0,0 @@
+--@@ -1,267 +0,0 @@
 ---diff --git a/backend/server.py b/backend/server.py
----index 1ae6344..03c1a96 100644
+---index 03c1a96..f41768b 100644
 ------ a/backend/server.py
 ---+++ b/backend/server.py
----@@ -52,7 +52,7 @@ class ChildProfile(BaseModel):
----     updated_at: datetime = Field(default_factory=datetime.utcnow)
+---@@ -32,7 +32,7 @@ class PyObjectId(ObjectId):
+---         yield cls.validate
 --- 
----     model_config = {
-----        "populate_by_name": True,
----+        "validate_by_name": True,
----         "arbitrary_types_allowed": True,
----         "json_encoders": {ObjectId: str}
+---     @classmethod
+----    def validate(cls, v):
+---+    def validate(cls, v, validation_info=None):
+---         if not ObjectId.is_valid(v):
+---             raise ValueError("Invalid ObjectId")
+---         return ObjectId(v)
+---@@ -488,11 +488,25 @@ async def get_child_analytics(child_id: str):
+---         })
+---     most_effective_suggestions.sort(key=lambda x: x["average_rating"], reverse=True)
+---     
+---+    # Convert recent patterns to JSON-serializable format
+---+    recent_patterns = []
+---+    for situation in situations[:10]:
+---+        pattern = {
+---+            "id": str(situation["_id"]),
+---+            "child_id": situation["child_id"],
+---+            "attitude_id": situation["attitude_id"],
+---+            "suggestion_used_id": situation.get("suggestion_used_id"),
+---+            "effectiveness_rating": situation.get("effectiveness_rating"),
+---+            "notes": situation.get("notes"),
+---+            "created_at": situation["created_at"].isoformat() if situation.get("created_at") else None
+---+        }
+---+        recent_patterns.append(pattern)
+---+    
+---     return {
+---         "total_situations": len(situations),
+---         "most_common_attitudes": most_common_attitudes,
+---         "most_effective_suggestions": most_effective_suggestions[:5],
+----        "recent_patterns": situations[:10]  # Last 10 situations
+---+        "recent_patterns": recent_patterns
 ---     }
----@@ -91,10 +91,11 @@ class SituationRecord(BaseModel):
----     notes: Optional[str] = None
----     created_at: datetime = Field(default_factory=datetime.utcnow)
 --- 
-----    class Config:
-----        allow_population_by_field_name = True
-----        arbitrary_types_allowed = True
-----        json_encoders = {ObjectId: str}
----+    model_config = {
----+        "validate_by_name": True,
----+        "arbitrary_types_allowed": True,
----+        "json_encoders": {ObjectId: str}
----+    }
+--- # Include the router in the main app
+---diff --git a/model.patch b/model.patch
+---index c3b45f7..e69de29 100644
+------ a/model.patch
+---+++ b/model.patch
+---@@ -1,29 +0,0 @@
+----diff --git a/backend/server.py b/backend/server.py
+----index 1ae6344..03c1a96 100644
+------- a/backend/server.py
+----+++ b/backend/server.py
+----@@ -52,7 +52,7 @@ class ChildProfile(BaseModel):
+----     updated_at: datetime = Field(default_factory=datetime.utcnow)
+---- 
+----     model_config = {
+-----        "populate_by_name": True,
+----+        "validate_by_name": True,
+----         "arbitrary_types_allowed": True,
+----         "json_encoders": {ObjectId: str}
+----     }
+----@@ -91,10 +91,11 @@ class SituationRecord(BaseModel):
+----     notes: Optional[str] = None
+----     created_at: datetime = Field(default_factory=datetime.utcnow)
+---- 
+-----    class Config:
+-----        allow_population_by_field_name = True
+-----        arbitrary_types_allowed = True
+-----        json_encoders = {ObjectId: str}
+----+    model_config = {
+----+        "validate_by_name": True,
+----+        "arbitrary_types_allowed": True,
+----+        "json_encoders": {ObjectId: str}
+----+    }
+---- 
+---- class SituationRecordCreate(BaseModel):
+----     child_id: str
+---diff --git a/test_result.md b/test_result.md
+---index 187cba4..175abdd 100644
+------ a/test_result.md
+---+++ b/test_result.md
+---@@ -100,4 +100,185 @@
 --- 
---- class SituationRecordCreate(BaseModel):
----     child_id: str
---diff --git a/test_result.md b/test_result.md
---index 187cba4..175abdd 100644
------ a/test_result.md
---+++ b/test_result.md
---@@ -100,4 +100,185 @@
--- 
--- #====================================================================================================
--- # Testing Data - Main Agent and testing sub agent both should log testing data below this section
----#====================================================================================================
---\ No newline at end of file
---+#====================================================================================================
---+
---+user_problem_statement: "Teste completo do backend da app 'Family Emotions' - testar todos os endpoints sistematicamente incluindo health check, perfis de crianças, atitudes emocionais, sugestões, registo de situações e análises."
---+
---+backend:
---+  - task: "Health Check API"
---+    implemented: true
---+    working: true
---+    file: "/app/backend/server.py"
---+    stuck_count: 0
---+    priority: "high"
---+    needs_retesting: false
---+    status_history:
---+      - working: true
---+        agent: "testing"
---+        comment: "GET /api/ endpoint working correctly, returns API name and version"
---+
---+  - task: "Create Child Profile"
---+    implemented: true
---+    working: true
---+    file: "/app/backend/server.py"
---+    stuck_count: 0
---+    priority: "high"
---+    needs_retesting: false
---+    status_history:
---+      - working: true
---+        agent: "testing"
---+        comment: "POST /api/children endpoint working correctly, creates child profiles with proper validation"
---+
---+  - task: "List Child Profiles"
---+    implemented: true
---+    working: true
---+    file: "/app/backend/server.py"
---+    stuck_count: 0
---+    priority: "high"
---+    needs_retesting: false
---+    status_history:
---+      - working: true
---+        agent: "testing"
---+        comment: "GET /api/children endpoint working correctly, returns list of all children sorted by creation date"
---+
---+  - task: "Get Child Profile by ID"
---+    implemented: true
---+    working: true
---+    file: "/app/backend/server.py"
---+    stuck_count: 0
---+    priority: "high"
---+    needs_retesting: false
---+    status_history:
---+      - working: true
---+        agent: "testing"
---+        comment: "GET /api/children/{id} endpoint working correctly, retrieves specific child by ID with proper validation"
---+
---+  - task: "Update Child Profile"
---+    implemented: true
---+    working: true
---+    file: "/app/backend/server.py"
---+    stuck_count: 0
---+    priority: "high"
---+    needs_retesting: false
---+    status_history:
---+      - working: true
---+        agent: "testing"
---+        comment: "PUT /api/children/{id} endpoint working correctly, updates child profiles with proper validation"
---+
---+  - task: "Delete Child Profile"
---+    implemented: true
---+    working: true
---+    file: "/app/backend/server.py"
---+    stuck_count: 0
---+    priority: "high"
---+    needs_retesting: false
---+    status_history:
---+      - working: true
---+        agent: "testing"
---+        comment: "DELETE /api/children/{id} endpoint working correctly, deletes child profiles with proper validation"
---+
---+  - task: "List Emotional Attitudes"
---+    implemented: true
---+    working: true
---+    file: "/app/backend/server.py"
---+    stuck_count: 0
---+    priority: "high"
---+    needs_retesting: false
---+    status_history:
---+      - working: true
---+        agent: "testing"
---+        comment: "GET /api/attitudes endpoint working correctly, returns all 6 predefined attitudes (birra, silêncio, agressividade, choro, euforia, ansiedade)"
---+
---+  - task: "Get Emotional Attitude by ID"
---+    implemented: true
---+    working: true
---+    file: "/app/backend/server.py"
---+    stuck_count: 0
---+    priority: "high"
---+    needs_retesting: false
---+    status_history:
---+      - working: true
---+        agent: "testing"
---+        comment: "GET /api/attitudes/{id} endpoint working correctly, retrieves specific attitude by ID"
---+
---+  - task: "List Suggestions"
---+    implemented: true
---+    working: true
---+    file: "/app/backend/server.py"
---+    stuck_count: 0
---+    priority: "high"
---+    needs_retesting: false
---+    status_history:
---+      - working: true
---+        agent: "testing"
---+        comment: "GET /api/suggestions endpoint working correctly, returns all suggestions with optional filtering by attitude_id and age_group"
---+
---+  - task: "Get Personalized Suggestions"
---+    implemented: true
---+    working: true
---+    file: "/app/backend/server.py"
---+    stuck_count: 0
---+    priority: "high"
---+    needs_retesting: false
---+    status_history:
---+      - working: true
---+        agent: "testing"
---+        comment: "GET /api/suggestions/{child_id}/{attitude_id} endpoint working correctly, returns age-appropriate suggestions based on child's age (tested with 6-year-old getting 4-6 age group suggestions)"
---+
---+  - task: "Create Situation Record"
---+    implemented: true
---+    working: true
---+    file: "/app/backend/server.py"
---+    stuck_count: 0
---+    priority: "high"
---+    needs_retesting: false
---+    status_history:
---+      - working: true
---+        agent: "testing"
---+        comment: "POST /api/situations endpoint working correctly, creates situation records with proper validation including effectiveness ratings"
---+
---+  - task: "List Situation Records"
---+    implemented: true
---+    working: true
---+    file: "/app/backend/server.py"
---+    stuck_count: 0
---+    priority: "high"
---+    needs_retesting: false
---+    status_history:
---+      - working: true
---+        agent: "testing"
---+        comment: "GET /api/situations endpoint working correctly, returns situation records with optional filtering by child_id"
---+
---+  - task: "Child Analytics"
---+    implemented: true
---+    working: true
---+    file: "/app/backend/server.py"
---+    stuck_count: 1
---+    priority: "high"
---+    needs_retesting: false
---+    status_history:
---+      - working: false
---+        agent: "testing"
---+        comment: "Initial test failed due to ObjectId serialization issues in analytics endpoint"
---+      - working: true
---+        agent: "testing"
---+        comment: "Fixed ObjectId serialization issue in analytics endpoint. Now properly returns analytics data including total situations, most common attitudes, most effective suggestions, and recent patterns"
---+
---+frontend:
---+  # No frontend testing performed as per instructions
---+
---+metadata:
---+  created_by: "testing_agent"
---+  version: "1.0"
---+  test_sequence: 1
---+  run_ui: false
---+
---+test_plan:
---+  current_focus: []
---+  stuck_tasks: []
---+  test_all: true
---+  test_priority: "high_first"
---+
---+agent_communication:
---+  - agent: "testing"
---+    message: "Comprehensive backend testing completed successfully. All 13 API endpoints tested and working correctly. Fixed one ObjectId serialization issue in analytics endpoint. The Family Emotions API is fully functional with proper CRUD operations for children profiles, complete emotional attitudes data, personalized suggestions system, situation tracking, and analytics capabilities. MongoDB integration working properly. All predefined data (attitudes and suggestions) correctly implemented and accessible."
---\ No newline at end of file
+--- #====================================================================================================
+--- # Testing Data - Main Agent and testing sub agent both should log testing data below this section
+----#====================================================================================================
+---\ No newline at end of file
+---+#====================================================================================================
+---+
+---+user_problem_statement: "Teste completo do backend da app 'Family Emotions' - testar todos os endpoints sistematicamente incluindo health check, perfis de crianças, atitudes emocionais, sugestões, registo de situações e análises."
+---+
+---+backend:
+---+  - task: "Health Check API"
+---+    implemented: true
+---+    working: true
+---+    file: "/app/backend/server.py"
+---+    stuck_count: 0
+---+    priority: "high"
+---+    needs_retesting: false
+---+    status_history:
+---+      - working: true
+---+        agent: "testing"
+---+        comment: "GET /api/ endpoint working correctly, returns API name and version"
+---+
+---+  - task: "Create Child Profile"
+---+    implemented: true
+---+    working: true
+---+    file: "/app/backend/server.py"
+---+    stuck_count: 0
+---+    priority: "high"
+---+    needs_retesting: false
+---+    status_history:
+---+      - working: true
+---+        agent: "testing"
+---+        comment: "POST /api/children endpoint working correctly, creates child profiles with proper validation"
+---+
+---+  - task: "List Child Profiles"
+---+    implemented: true
+---+    working: true
+---+    file: "/app/backend/server.py"
+---+    stuck_count: 0
+---+    priority: "high"
+---+    needs_retesting: false
+---+    status_history:
+---+      - working: true
+---+        agent: "testing"
+---+        comment: "GET /api/children endpoint working correctly, returns list of all children sorted by creation date"
+---+
+---+  - task: "Get Child Profile by ID"
+---+    implemented: true
+---+    working: true
+---+    file: "/app/backend/server.py"
+---+    stuck_count: 0
+---+    priority: "high"
+---+    needs_retesting: false
+---+    status_history:
+---+      - working: true
+---+        agent: "testing"
+---+        comment: "GET /api/children/{id} endpoint working correctly, retrieves specific child by ID with proper validation"
+---+
+---+  - task: "Update Child Profile"
+---+    implemented: true
+---+    working: true
+---+    file: "/app/backend/server.py"
+---+    stuck_count: 0
+---+    priority: "high"
+---+    needs_retesting: false
+---+    status_history:
+---+      - working: true
+---+        agent: "testing"
+---+        comment: "PUT /api/children/{id} endpoint working correctly, updates child profiles with proper validation"
+---+
+---+  - task: "Delete Child Profile"
+---+    implemented: true
+---+    working: true
+---+    file: "/app/backend/server.py"
+---+    stuck_count: 0
+---+    priority: "high"
+---+    needs_retesting: false
+---+    status_history:
+---+      - working: true
+---+        agent: "testing"
+---+        comment: "DELETE /api/children/{id} endpoint working correctly, deletes child profiles with proper validation"
+---+
+---+  - task: "List Emotional Attitudes"
+---+    implemented: true
+---+    working: true
+---+    file: "/app/backend/server.py"
+---+    stuck_count: 0
+---+    priority: "high"
+---+    needs_retesting: false
+---+    status_history:
+---+      - working: true
+---+        agent: "testing"
+---+        comment: "GET /api/attitudes endpoint working correctly, returns all 6 predefined attitudes (birra, silêncio, agressividade, choro, euforia, ansiedade)"
+---+
+---+  - task: "Get Emotional Attitude by ID"
+---+    implemented: true
+---+    working: true
+---+    file: "/app/backend/server.py"
+---+    stuck_count: 0
+---+    priority: "high"
+---+    needs_retesting: false
+---+    status_history:
+---+      - working: true
+---+        agent: "testing"
+---+        comment: "GET /api/attitudes/{id} endpoint working correctly, retrieves specific attitude by ID"
+---+
+---+  - task: "List Suggestions"
+---+    implemented: true
+---+    working: true
+---+    file: "/app/backend/server.py"
+---+    stuck_count: 0
+---+    priority: "high"
+---+    needs_retesting: false
+---+    status_history:
+---+      - working: true
+---+        agent: "testing"
+---+        comment: "GET /api/suggestions endpoint working correctly, returns all suggestions with optional filtering by attitude_id and age_group"
+---+
+---+  - task: "Get Personalized Suggestions"
+---+    implemented: true
+---+    working: true
+---+    file: "/app/backend/server.py"
+---+    stuck_count: 0
+---+    priority: "high"
+---+    needs_retesting: false
+---+    status_history:
+---+      - working: true
+---+        agent: "testing"
+---+        comment: "GET /api/suggestions/{child_id}/{attitude_id} endpoint working correctly, returns age-appropriate suggestions based on child's age (tested with 6-year-old getting 4-6 age group suggestions)"
+---+
+---+  - task: "Create Situation Record"
+---+    implemented: true
+---+    working: true
+---+    file: "/app/backend/server.py"
+---+    stuck_count: 0
+---+    priority: "high"
+---+    needs_retesting: false
+---+    status_history:
+---+      - working: true
+---+        agent: "testing"
+---+        comment: "POST /api/situations endpoint working correctly, creates situation records with proper validation including effectiveness ratings"
+---+
+---+  - task: "List Situation Records"
+---+    implemented: true
+---+    working: true
+---+    file: "/app/backend/server.py"
+---+    stuck_count: 0
+---+    priority: "high"
+---+    needs_retesting: false
+---+    status_history:
+---+      - working: true
+---+        agent: "testing"
+---+        comment: "GET /api/situations endpoint working correctly, returns situation records with optional filtering by child_id"
+---+
+---+  - task: "Child Analytics"
+---+    implemented: true
+---+    working: true
+---+    file: "/app/backend/server.py"
+---+    stuck_count: 1
+---+    priority: "high"
+---+    needs_retesting: false
+---+    status_history:
+---+      - working: false
+---+        agent: "testing"
+---+        comment: "Initial test failed due to ObjectId serialization issues in analytics endpoint"
+---+      - working: true
+---+        agent: "testing"
+---+        comment: "Fixed ObjectId serialization issue in analytics endpoint. Now properly returns analytics data including total situations, most common attitudes, most effective suggestions, and recent patterns"
+---+
+---+frontend:
+---+  # No frontend testing performed as per instructions
+---+
+---+metadata:
+---+  created_by: "testing_agent"
+---+  version: "1.0"
+---+  test_sequence: 1
+---+  run_ui: false
+---+
+---+test_plan:
+---+  current_focus: []
+---+  stuck_tasks: []
+---+  test_all: true
+---+  test_priority: "high_first"
+---+
+---+agent_communication:
+---+  - agent: "testing"
+---+    message: "Comprehensive backend testing completed successfully. All 13 API endpoints tested and working correctly. Fixed one ObjectId serialization issue in analytics endpoint. The Family Emotions API is fully functional with proper CRUD operations for children profiles, complete emotional attitudes data, personalized suggestions system, situation tracking, and analytics capabilities. MongoDB integration working properly. All predefined data (attitudes and suggestions) correctly implemented and accessible."
+---\ No newline at end of file
+-diff --git a/test_result.md b/test_result.md
+-index 175abdd..0b517c7 100644
+---- a/test_result.md
+-+++ b/test_result.md
+-@@ -265,7 +265,50 @@ backend:
+-         comment: "Fixed ObjectId serialization issue in analytics endpoint. Now properly returns analytics data including total situations, most common attitudes, most effective suggestions, and recent patterns"
+- 
+- frontend:
+--  # No frontend testing performed as per instructions
+-+  - task: "Nova Situação Screen"
+-+    implemented: true
+-+    working: true
+-+    file: "/app/frontend/app/nova-situacao.tsx"
+-+    stuck_count: 0
+-+    priority: "high"
+-+    needs_retesting: false
+-+    status_history:
+-+      - working: "NA"
+-+        agent: "testing"
+-+        comment: "Initial testing - need to verify children loading and navigation to Selecionar Atitude"
+-+      - working: true
+-+        agent: "testing"
+-+        comment: "✅ WORKING: Screen loads correctly, displays 6 children (3 Gabriel, 3 Maria), navigation to Selecionar Atitude works. Minor: React key prop warning for child list items."
+-+
+-+  - task: "Selecionar Atitude Screen"
+-+    implemented: true
+-+    working: false
+-+    file: "/app/frontend/app/selecionar-atitude.tsx"
+-+    stuck_count: 1
+-+    priority: "high"
+-+    needs_retesting: false
+-+    status_history:
+-+      - working: "NA"
+-+        agent: "testing"
+-+        comment: "User reported issue: cannot select emotional attitudes. Need to test attitude loading from API and click functionality"
+-+      - working: false
+-+        agent: "testing"
+-+        comment: "❌ CRITICAL ISSUE: childId parameter is undefined in navigation, causing attitudes not to load. Screen shows 'Carregando atitudes...' indefinitely. API call to /api/attitudes is made but attitudes don't display. Root cause: child.id is undefined in children data from API."
+-+
+-+  - task: "Frontend-Backend Integration"
+-+    implemented: true
+-+    working: false
+-+    file: "/app/frontend/hooks/useApi.ts"
+-+    stuck_count: 1
+-+    priority: "high"
+-+    needs_retesting: false
+-+    status_history:
+-+      - working: "NA"
+-+        agent: "testing"
+-+        comment: "Need to verify API integration for children and attitudes endpoints"
+-+      - working: false
+-+        agent: "testing"
+-+        comment: "❌ ISSUE: Children API returns data but child.id is undefined, breaking navigation parameters. Attitudes API works but frontend filtering fails due to missing childId. Backend logs show successful API calls but frontend parameter passing is broken."
+- 
+- metadata:
+-   created_by: "testing_agent"
+-@@ -274,11 +317,19 @@ metadata:
+-   run_ui: false
+- 
+- test_plan:
+--  current_focus: []
+--  stuck_tasks: []
+--  test_all: true
+-+  current_focus:
+-+    - "Selecionar Atitude Screen"
+-+    - "Frontend-Backend Integration"
+-+  stuck_tasks:
+-+    - "Selecionar Atitude Screen"
+-+    - "Frontend-Backend Integration"
+-+  test_all: false
+-   test_priority: "high_first"
+- 
+- agent_communication:
+-   - agent: "testing"
+--    message: "Comprehensive backend testing completed successfully. All 13 API endpoints tested and working correctly. Fixed one ObjectId serialization issue in analytics endpoint. The Family Emotions API is fully functional with proper CRUD operations for children profiles, complete emotional attitudes data, personalized suggestions system, situation tracking, and analytics capabilities. MongoDB integration working properly. All predefined data (attitudes and suggestions) correctly implemented and accessible."
+-\ No newline at end of file
+-+    message: "Comprehensive backend testing completed successfully. All 13 API endpoints tested and working correctly. Fixed one ObjectId serialization issue in analytics endpoint. The Family Emotions API is fully functional with proper CRUD operations for children profiles, complete emotional attitudes data, personalized suggestions system, situation tracking, and analytics capabilities. MongoDB integration working properly. All predefined data (attitudes and suggestions) correctly implemented and accessible."
+-+  - agent: "testing"
+-+    message: "Starting frontend testing focused on user-reported issue: Nova Situação → Selecionar Atitude flow. User reports inability to select emotional attitudes. Will test: 1) Children loading in Nova Situação, 2) Navigation to Selecionar Atitude, 3) Attitudes loading from API, 4) Attitude selection functionality, 5) Console logs for debugging. Using mobile viewport (390x844) as requested."
+-+  - agent: "testing"
+-+    message: "CRITICAL ISSUE IDENTIFIED: Nova Situação → Selecionar Atitude flow is broken. Root cause: childId parameter is undefined when navigating from Nova Situação to Selecionar Atitude. This causes attitudes to not load properly. The children API returns data but child.id is undefined, breaking the navigation query parameters. The Selecionar Atitude screen shows 'Carregando atitudes...' indefinitely because it cannot filter attitudes without a valid childId. Backend APIs are working correctly - issue is in frontend data handling."
+-\ No newline at end of file
 diff --git a/test_result.md b/test_result.md
-index 175abdd..0b517c7 100644
+index 0b517c7..17c60b1 100644
 --- a/test_result.md
 +++ b/test_result.md
-@@ -265,7 +265,50 @@ backend:
-         comment: "Fixed ObjectId serialization issue in analytics endpoint. Now properly returns analytics data including total situations, most common attitudes, most effective suggestions, and recent patterns"
+@@ -310,6 +310,21 @@ frontend:
+         agent: "testing"
+         comment: "❌ ISSUE: Children API returns data but child.id is undefined, breaking navigation parameters. Attitudes API works but frontend filtering fails due to missing childId. Backend logs show successful API calls but frontend parameter passing is broken."
  
- frontend:
--  # No frontend testing performed as per instructions
-+  - task: "Nova Situação Screen"
-+    implemented: true
-+    working: true
-+    file: "/app/frontend/app/nova-situacao.tsx"
-+    stuck_count: 0
-+    priority: "high"
-+    needs_retesting: false
-+    status_history:
-+      - working: "NA"
-+        agent: "testing"
-+        comment: "Initial testing - need to verify children loading and navigation to Selecionar Atitude"
-+      - working: true
-+        agent: "testing"
-+        comment: "✅ WORKING: Screen loads correctly, displays 6 children (3 Gabriel, 3 Maria), navigation to Selecionar Atitude works. Minor: React key prop warning for child list items."
-+
-+  - task: "Selecionar Atitude Screen"
++  - task: "Child Profile Deletion"
 +    implemented: true
 +    working: false
-+    file: "/app/frontend/app/selecionar-atitude.tsx"
++    file: "/app/frontend/app/perfis.tsx"
 +    stuck_count: 1
 +    priority: "high"
 +    needs_retesting: false
 +    status_history:
 +      - working: "NA"
 +        agent: "testing"
-+        comment: "User reported issue: cannot select emotional attitudes. Need to test attitude loading from API and click functionality"
++        comment: "User reported: Cannot delete child profiles from 'Perfis das Crianças' screen. Delete buttons (trash icons) not working."
 +      - working: false
 +        agent: "testing"
-+        comment: "❌ CRITICAL ISSUE: childId parameter is undefined in navigation, causing attitudes not to load. Screen shows 'Carregando atitudes...' indefinitely. API call to /api/attitudes is made but attitudes don't display. Root cause: child.id is undefined in children data from API."
++        comment: "❌ CRITICAL ISSUE: Delete buttons are not accessible for automated testing. Children load correctly (5 profiles visible: 3 Gabriel, 2 Maria), delete buttons are visually present (red trash icons), but buttons are not properly implemented for web interaction. TouchableOpacity components with Ionicons don't translate to clickable web elements. API calls work (children load from /api/children), but delete functionality cannot be triggered. Root cause: React Native TouchableOpacity components not rendering as accessible web buttons."
 +
-+  - task: "Frontend-Backend Integration"
-+    implemented: true
-+    working: false
-+    file: "/app/frontend/hooks/useApi.ts"
-+    stuck_count: 1
-+    priority: "high"
-+    needs_retesting: false
-+    status_history:
-+      - working: "NA"
-+        agent: "testing"
-+        comment: "Need to verify API integration for children and attitudes endpoints"
-+      - working: false
-+        agent: "testing"
-+        comment: "❌ ISSUE: Children API returns data but child.id is undefined, breaking navigation parameters. Attitudes API works but frontend filtering fails due to missing childId. Backend logs show successful API calls but frontend parameter passing is broken."
- 
  metadata:
    created_by: "testing_agent"
-@@ -274,11 +317,19 @@ metadata:
-   run_ui: false
+   version: "1.0"
+@@ -318,9 +333,11 @@ metadata:
  
  test_plan:
--  current_focus: []
--  stuck_tasks: []
--  test_all: true
-+  current_focus:
-+    - "Selecionar Atitude Screen"
-+    - "Frontend-Backend Integration"
-+  stuck_tasks:
-+    - "Selecionar Atitude Screen"
-+    - "Frontend-Backend Integration"
-+  test_all: false
-   test_priority: "high_first"
- 
- agent_communication:
+   current_focus:
++    - "Child Profile Deletion"
+     - "Selecionar Atitude Screen"
+     - "Frontend-Backend Integration"
+   stuck_tasks:
++    - "Child Profile Deletion"
+     - "Selecionar Atitude Screen"
+     - "Frontend-Backend Integration"
+   test_all: false
+@@ -332,4 +349,6 @@ agent_communication:
    - agent: "testing"
--    message: "Comprehensive backend testing completed successfully. All 13 API endpoints tested and working correctly. Fixed one ObjectId serialization issue in analytics endpoint. The Family Emotions API is fully functional with proper CRUD operations for children profiles, complete emotional attitudes data, personalized suggestions system, situation tracking, and analytics capabilities. MongoDB integration working properly. All predefined data (attitudes and suggestions) correctly implemented and accessible."
+     message: "Starting frontend testing focused on user-reported issue: Nova Situação → Selecionar Atitude flow. User reports inability to select emotional attitudes. Will test: 1) Children loading in Nova Situação, 2) Navigation to Selecionar Atitude, 3) Attitudes loading from API, 4) Attitude selection functionality, 5) Console logs for debugging. Using mobile viewport (390x844) as requested."
+   - agent: "testing"
+-    message: "CRITICAL ISSUE IDENTIFIED: Nova Situação → Selecionar Atitude flow is broken. Root cause: childId parameter is undefined when navigating from Nova Situação to Selecionar Atitude. This causes attitudes to not load properly. The children API returns data but child.id is undefined, breaking the navigation query parameters. The Selecionar Atitude screen shows 'Carregando atitudes...' indefinitely because it cannot filter attitudes without a valid childId. Backend APIs are working correctly - issue is in frontend data handling."
 \ No newline at end of file
-+    message: "Comprehensive backend testing completed successfully. All 13 API endpoints tested and working correctly. Fixed one ObjectId serialization issue in analytics endpoint. The Family Emotions API is fully functional with proper CRUD operations for children profiles, complete emotional attitudes data, personalized suggestions system, situation tracking, and analytics capabilities. MongoDB integration working properly. All predefined data (attitudes and suggestions) correctly implemented and accessible."
-+  - agent: "testing"
-+    message: "Starting frontend testing focused on user-reported issue: Nova Situação → Selecionar Atitude flow. User reports inability to select emotional attitudes. Will test: 1) Children loading in Nova Situação, 2) Navigation to Selecionar Atitude, 3) Attitudes loading from API, 4) Attitude selection functionality, 5) Console logs for debugging. Using mobile viewport (390x844) as requested."
-+  - agent: "testing"
 +    message: "CRITICAL ISSUE IDENTIFIED: Nova Situação → Selecionar Atitude flow is broken. Root cause: childId parameter is undefined when navigating from Nova Situação to Selecionar Atitude. This causes attitudes to not load properly. The children API returns data but child.id is undefined, breaking the navigation query parameters. The Selecionar Atitude screen shows 'Carregando atitudes...' indefinitely because it cannot filter attitudes without a valid childId. Backend APIs are working correctly - issue is in frontend data handling."
++  - agent: "testing"
++    message: "CHILD PROFILE DELETION TESTING COMPLETED: Tested specific user-reported issue with deleting child profiles. FINDINGS: 1) ✅ Navigation to 'Gerir Perfis' works correctly, 2) ✅ Children load properly (5 profiles: 3 Gabriel, 2 Maria), 3) ✅ Delete buttons are visually present (red trash icons), 4) ❌ CRITICAL ISSUE: Delete buttons are not accessible for automated testing - TouchableOpacity components don't render as clickable web elements. 5) ✅ Backend DELETE API works (confirmed in logs), 6) ❌ Frontend delete functionality cannot be triggered due to React Native web compatibility issues. ROOT CAUSE: React Native TouchableOpacity with Ionicons not properly accessible in web environment. This is likely the same issue affecting user's inability to delete profiles."
 \ No newline at end of file
