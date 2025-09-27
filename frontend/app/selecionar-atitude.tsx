@@ -68,9 +68,25 @@ export default function SelecionarAtitudeScreen() {
   };
 
   const handleSelectAttitude = (attitude: EmotionalAttitude) => {
-    router.push(
-      `/sugestoes?childId=${childId}&childName=${encodeURIComponent(childName)}&childAge=${childAge}&attitudeId=${attitude.id}&attitudeName=${encodeURIComponent(attitude.name)}`
-    );
+    console.log('Navigating to suggestions with:', {
+      childId,
+      childName,
+      childAge,
+      attitudeId: attitude.id,
+      attitudeName: attitude.name
+    });
+    
+    // Using router.push with object parameters instead of query string
+    router.push({
+      pathname: '/sugestoes',
+      params: {
+        childId: childId,
+        childName: childName,
+        childAge: childAge.toString(),
+        attitudeId: attitude.id,
+        attitudeName: attitude.name
+      }
+    });
   };
 
   return (
