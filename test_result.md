@@ -369,13 +369,11 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Selecionar Atitude Screen"
-    - "Frontend-Backend Integration"
-  stuck_tasks:
-    - "Selecionar Atitude Screen"
-    - "Frontend-Backend Integration"
+    - "Multi-Language Support Implementation"
+    - "Language Selection UI Manual Testing"
+  stuck_tasks: []
   test_all: false
-  test_priority: "high_first"
+  test_priority: "manual_testing_needed"
 
 agent_communication:
   - agent: "testing"
