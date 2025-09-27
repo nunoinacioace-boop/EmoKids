@@ -5,6 +5,38 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useAppContext } from '../contexts/AppContext';
 
+// Componente de botão web-nativo para garantir funcionamento
+const WebButton = ({ onPress, style, children, accessibilityLabel }: any) => {
+  if (Platform.OS === 'web') {
+    return (
+      <div
+        onClick={onPress}
+        style={{
+          ...style,
+          cursor: 'pointer',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          userSelect: 'none',
+        }}
+        aria-label={accessibilityLabel}
+      >
+        {children}
+      </div>
+    );
+  }
+  
+  return (
+    <TouchableOpacity 
+      style={style}
+      onPress={onPress}
+      accessibilityLabel={accessibilityLabel}
+    >
+      {children}
+    </TouchableOpacity>
+  );
+};
+
 export default function PerfisScreen() {
   const { children, loading, removeChild, error } = useAppContext();
 
