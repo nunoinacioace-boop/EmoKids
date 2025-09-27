@@ -7,12 +7,15 @@ import { useAppContext } from '../contexts/AppContext';
 
 // Componente de botão web-nativo para garantir funcionamento
 const WebButton = ({ onPress, style, children, accessibilityLabel }: any) => {
+  // Flatten styles to prevent React Native Web CSS errors
+  const flattenedStyle = StyleSheet.flatten(style);
+  
   if (Platform.OS === 'web') {
     return (
       <div
         onClick={onPress}
         style={{
-          ...style,
+          ...flattenedStyle,
           cursor: 'pointer',
           display: 'flex',
           alignItems: 'center',
@@ -28,7 +31,7 @@ const WebButton = ({ onPress, style, children, accessibilityLabel }: any) => {
   
   return (
     <TouchableOpacity 
-      style={style}
+      style={flattenedStyle}
       onPress={onPress}
       accessibilityLabel={accessibilityLabel}
     >
