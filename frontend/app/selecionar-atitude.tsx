@@ -3,7 +3,8 @@ import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, ScrollView, Ale
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useApi, EmotionalAttitude } from '../hooks/useApi';
+import { useApi, EmotionalAttitude, SituationRecord } from '../hooks/useApi';
+import { useAppContext } from '../contexts/AppContext';
 
 interface AttitudeIconMap {
   [key: string]: string;
