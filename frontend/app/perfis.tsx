@@ -68,7 +68,7 @@ export default function PerfisScreen() {
         >
           <Ionicons name="arrow-back" size={24} color="#212529" />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Perfis das Crianças</Text>
+        <Text style={styles.headerTitle}>{translations.childProfiles}</Text>
         <TouchableOpacity 
           style={styles.addButton}
           onPress={() => router.push('/criar-perfil')}
