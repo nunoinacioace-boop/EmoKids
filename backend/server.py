@@ -45,7 +45,7 @@ class PyObjectId(ObjectId):
 # === MODELS ===
 
 class ChildProfile(BaseModel):
-    id: Optional[PyObjectId] = Field(default_factory=PyObjectId, alias="_id")
+    id: Optional[str] = Field(default=None, alias="_id")
     name: str = Field(..., min_length=1, max_length=50)
     age: int = Field(..., ge=0, le=18)
     created_at: datetime = Field(default_factory=datetime.utcnow)
@@ -54,7 +54,8 @@ class ChildProfile(BaseModel):
     model_config = {
         "validate_by_name": True,
         "arbitrary_types_allowed": True,
-        "json_encoders": {ObjectId: str}
+        "json_encoders": {ObjectId: str},
+        "populate_by_name": True
     }
 
 class ChildProfileCreate(BaseModel):
