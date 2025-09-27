@@ -649,13 +649,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
   },
-  modalButton: {
+  skipButton: {
     paddingVertical: 12,
     paddingHorizontal: 24,
     borderRadius: 8,
     minWidth: 120,
-  },
-  skipButton: {
     backgroundColor: '#F8F9FA',
     borderWidth: 1,
     borderColor: '#DEE2E6',
@@ -667,6 +665,10 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   submitButton: {
+    paddingVertical: 12,
+    paddingHorizontal: 24,
+    borderRadius: 8,
+    minWidth: 120,
     backgroundColor: '#E91E63',
   },
   submitButtonText: {
