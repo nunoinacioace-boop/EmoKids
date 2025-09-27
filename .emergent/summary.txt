@@ -1,0 +1,121 @@
+<analysis>
+This trajectory details the development of the Family Emotions app, handled by an AI engineer. The process was highly iterative, particularly when addressing cross-platform compatibility issues inherent to Expo/React Native Web. The AI engineer followed a structured plan, breaking down development into phases, but frequently encountered and resolved complex bugs, often requiring deep debugging and consultation with a  and  agents. Key challenges included Pydantic v2 migration, correct data serialization (ObjectId to uid=0(root) gid=0(root) groups=0(root)), navigation parameter passing, rendering/event handling inconsistencies between React Native and React Native Web (specifically , , , and array-based styles), and backend API issues. The engineer demonstrated persistence, systematically addressing user feedback and leveraging various tools to identify root causes and implement robust, platform-aware solutions, culminating in significant feature additions and bug fixes, with multi-language support as the ongoing task.
+</analysis>
+
+<product_requirements>
+The user wants to create an app called Family Emotions to help parents manage children's emotional attitudes.
+**Core Functionalities:**
+1.  **Initial Screen:** Options for Nova Situação (New Situation) and Histórico (History).
+2.  **Attitude Selection:** Users select an observed child attitude (e.g., birra (tantrum), silêncio (silence), agressividade (aggression), choro (crying), euforia (euphoria)).
+3.  **Emotional Approach Suggestions:** Based on the selected attitude and child's profile, the app provides suggestions (e.g., regulation techniques, useful phrases, activities). These suggestions should be pre-defined based on attitude categories and personalized by age.
+4.  **Situation Logging:** Register situations for future analysis and allow rating the effectiveness of the approach. The modal for rating/registering should close after submission and navigate to the main menu.
+5.  **Child Profiles:** Create and manage child profiles (name, age, preferences for personalized suggestions). Profiles should be deletable.
+6.  **History & Analysis:** View a history of registered situations, analyze patterns over time, and identify more effective approaches. The history entries should be deletable individually and in bulk.
+7.  **Multi-language Support:** The application should support 4 languages: Portuguese, English, Spanish, and French.
+**Design Principles:** Intuitive, modern, accessible, visually appealing, fast, responsive, and easy to use on mobile devices.
+</product_requirements>
+
+<key_technical_concepts>
+- **Expo & React Native:** Cross-platform mobile development framework.
+- **Expo Router:** File-based navigation for React Native apps.
+- **FastAPI:** Python web framework for the backend APIs.
+- **MongoDB:** NoSQL database for data storage.
+- **Pydantic v2:** Data validation and serialization for FastAPI models.
+- **useApi Hook:** Custom React hook for API interactions.
+- **React Native Web compatibility:** Significant focus on handling differences in UI components (e.g., , , ) and styling (array vs. object) between native mobile and web platforms.
+- **i18n & AsyncStorage:** For internationalization and local data persistence.
+</key_technical_concepts>
+
+<code_architecture>
+The application follows a full-stack architecture with an Expo (React Native) frontend, a FastAPI backend, and a MongoDB database.
+
+
+
+-   **/app/backend/server.py**:
+    -   **Summary**: This is the core of the FastAPI backend. It defines all API endpoints for managing children, attitudes, suggestions, and situation records. It connects to MongoDB.
+    -   **Changes**:
+        -   Migrated to Pydantic v2, adjusting models (, , , , ) to handle  serialization to uid=0(root) gid=0(root) groups=0(root) string for frontend compatibility.
+        -   Added  transformer and  for Pydantic models to ensure  is exposed as uid=0(root) gid=0(root) groups=0(root).
+        -   Implemented CRUD operations for  (create, get all, get by ID, update, delete).
+        -   Implemented , , ,  endpoints.
+        -   Added pre-defined attitudes and suggestions, including new suggestions for age groups 7-12 and 13-18.
+
+-   **/app/frontend/app/index.tsx**:
+    -   **Summary**: The entry point and main screen of the Expo Router application. It serves as the home screen with navigation options.
+    -   **Changes**: Initial setup of the main navigation buttons (Nova Situação and Histórico).
+
+-   **/app/frontend/app/perfis.tsx**:
+    -   **Summary**: Manages child profiles (create, view, edit, delete). Displays a list of children.
+    -   **Changes**:
+        -   Implemented  and  logic.
+        -   Extensive changes to ensure delete functionality worked across platforms, addressing / and / compatibility issues.
+        -   Introduced  component and flattened styles to resolve React Native Web rendering issues.
+
+-   **/app/frontend/app/nova-situacao.tsx**:
+    -   **Summary**: Screen for initiating a new situation, allowing selection of a child profile.
+    -   **Changes**:
+        -   Adjusted navigation logic to pass  and  parameters correctly to  using URL query strings.
+
+-   **/app/frontend/app/selecionar-atitude.tsx**:
+    -   **Summary**: Screen where users select the observed child's emotional attitude.
+    -   **Changes**:
+        -   Implemented logic to filter attitudes based on selected child's age.
+        -   Adjusted navigation logic to pass , , and  parameters correctly to  using URL query strings.
+
+-   **/app/frontend/app/sugestoes.tsx**:
+    -   **Summary**: Displays emotional approach suggestions based on the selected attitude and child's age. Allows registering the situation and rating the suggestion's effectiveness.
+    -   **Changes**:
+        -   Robust parameter validation and fallback for , , .
+        -   Implemented  and  to create situation records.
+        -   Modified modal behavior: closes automatically on successful submission.
+        -   Added a Fechar button to the modal.
+        -   Updated modal buttons to use the  component and flattened styles for cross-platform compatibility.
+        -   Modified navigation after registering/evaluating to go back to the main menu ().
+
+-   **/app/frontend/app/historico.tsx**:
+    -   **Summary**: Displays a history of registered emotional situations and analysis.
+    -   **Changes**:
+        -   Implemented functionality to fetch and display situation records.
+        -   Added buttons for individual situation deletion and a Eliminar Tudo (Delete All) button, incorporating platform-specific confirmation ( or ).
+
+-   **/app/frontend/hooks/useApi.ts**:
+    -   **Summary**: Centralized custom hook for all frontend-to-backend API calls.
+    -   **Changes**:
+        -   Corrected API URL configuration.
+        -   Added , , , , , , , , ,  API methods.
+        -   Ensured all methods handle uid=0(root) gid=0(root) groups=0(root) fields correctly based on backend serialization.
+
+-   **/app/frontend/contexts/AppContext.tsx**:
+    -   **Summary**: Provides global state for children and situations, and functions to interact with them (refresh, add, remove).
+    -   **Changes**: Integrated  calls for managing children and situations.
+
+-   **/app/frontend/i18n/translations.ts**:
+    -   **Summary**: Stores translation strings for different languages.
+    -   **Changes**: Created as the initial step for multi-language support.
+
+-   **/app/frontend/contexts/LanguageContext.tsx**:
+    -   **Summary**: Context for managing the current language of the application.
+    -   **Changes**: Created as the initial step for multi-language support, including  for persistence.
+</code_architecture>
+
+<pending_tasks>
+-   Integrate the  into the main application layout ( or ).
+-   Create a settings screen or component to allow users to select their preferred language.
+-   Implement actual translation usage across all UI text elements.
+</pending_tasks>
+
+<current_work>
+Immediately before this summary request, the AI engineer was working on implementing multi-language support for the application, as requested by the user (app com opção de 4 ideomas: Portugues, Ingles, espanhol, Frances).
+
+The following steps have been completed:
+1.  **Creation of Translation Files:** A file  was created to hold the localized strings.
+2.  **Creation of Language Context:** A React context file  was created to manage the application's current language state. This context is designed to store the selected language and provide functions to change it.
+3.  **Installation of AsyncStorage:** The  library was installed using yarn add v1.22.22
+info Visit https://yarnpkg.com/en/docs/cli/add for documentation about this command. to persist the user's language preference across app sessions.
+
+The engineer is currently at the stage of integrating this language context into the main application structure and preparing to build the UI for language selection.
+</current_work>
+
+<optional_next_step>
+Integrate the  into the main application layout and then create a dedicated screen for language selection.
+</optional_next_step>

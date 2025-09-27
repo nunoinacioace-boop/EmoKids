@@ -11,7 +11,7 @@ const getApiBaseUrl = () => {
     return process.env.EXPO_PUBLIC_BACKEND_URL;
   }
   // Fallback to the preview URL
-  return 'https://family-emotions.preview.emergentagent.com';
+  return 'https://parenthelper-5.preview.emergentagent.com';
 };
 
 const API_BASE_URL = getApiBaseUrl();
