@@ -267,39 +267,48 @@ backend:
 frontend:
   - task: "Nova Situação Screen"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/app/nova-situacao.tsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "testing"
         comment: "Initial testing - need to verify children loading and navigation to Selecionar Atitude"
+      - working: true
+        agent: "testing"
+        comment: "✅ WORKING: Screen loads correctly, displays 6 children (3 Gabriel, 3 Maria), navigation to Selecionar Atitude works. Minor: React key prop warning for child list items."
 
   - task: "Selecionar Atitude Screen"
     implemented: true
-    working: "NA"
+    working: false
     file: "/app/frontend/app/selecionar-atitude.tsx"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "testing"
         comment: "User reported issue: cannot select emotional attitudes. Need to test attitude loading from API and click functionality"
+      - working: false
+        agent: "testing"
+        comment: "❌ CRITICAL ISSUE: childId parameter is undefined in navigation, causing attitudes not to load. Screen shows 'Carregando atitudes...' indefinitely. API call to /api/attitudes is made but attitudes don't display. Root cause: child.id is undefined in children data from API."
 
   - task: "Frontend-Backend Integration"
     implemented: true
-    working: "NA"
+    working: false
     file: "/app/frontend/hooks/useApi.ts"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "testing"
         comment: "Need to verify API integration for children and attitudes endpoints"
+      - working: false
+        agent: "testing"
+        comment: "❌ ISSUE: Children API returns data but child.id is undefined, breaking navigation parameters. Attitudes API works but frontend filtering fails due to missing childId. Backend logs show successful API calls but frontend parameter passing is broken."
 
 metadata:
   created_by: "testing_agent"
