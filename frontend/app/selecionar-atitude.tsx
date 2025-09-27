@@ -76,6 +76,8 @@ export default function SelecionarAtitudeScreen() {
   };
 
   const getAgeGroup = (age: number): string => {
+    console.log('Getting age group for age:', age);
+    if (isNaN(age) || age < 0) return "4-6"; // Default fallback
     if (age <= 3) return "0-3";
     if (age <= 6) return "4-6";
     if (age <= 12) return "7-12";
@@ -83,6 +85,7 @@ export default function SelecionarAtitudeScreen() {
   };
 
   const handleSelectAttitude = (attitude: EmotionalAttitude) => {
+    console.log('Attitude selected:', attitude);
     console.log('Navigating to suggestions with:', {
       childId,
       childName,
@@ -90,6 +93,13 @@ export default function SelecionarAtitudeScreen() {
       attitudeId: attitude.id,
       attitudeName: attitude.name
     });
+    
+    // Check if we have valid parameters before navigation
+    if (!childId || !childName) {
+      Alert.alert('Erro', 'Informações da criança não encontradas. Tente novamente.');
+      router.back();
+      return;
+    }
     
     // Using query string navigation (more reliable with Expo Router)
     const queryParams = new URLSearchParams({
@@ -100,6 +110,7 @@ export default function SelecionarAtitudeScreen() {
       attitudeName: attitude.name
     });
     
+    console.log('Query params:', queryParams.toString());
     router.push(`/sugestoes?${queryParams.toString()}`);
   };
 
