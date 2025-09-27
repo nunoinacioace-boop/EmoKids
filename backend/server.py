@@ -92,7 +92,7 @@ class SituationRecord(BaseModel):
     created_at: datetime = Field(default_factory=datetime.utcnow)
 
     model_config = {
-        "populate_by_name": True,
+        "validate_by_name": True,
         "arbitrary_types_allowed": True,
         "json_encoders": {ObjectId: str}
     }
