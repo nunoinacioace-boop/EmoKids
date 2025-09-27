@@ -24,10 +24,19 @@ export default function SugestoesScreen() {
   const [notes, setNotes] = useState('');
   
   const childId = params.childId as string;
-  const childName = params.childName as string;
-  const childAge = parseInt(params.childAge as string);
+  const childName = decodeURIComponent((params.childName as string) || 'Criança');
+  const childAge = parseInt(params.childAge as string) || 0;
   const attitudeId = params.attitudeId as string;
-  const attitudeName = params.attitudeName as string;
+  const attitudeName = decodeURIComponent((params.attitudeName as string) || 'Atitude');
+
+  console.log('Sugestoes Screen - Raw params:', params);
+  console.log('Sugestoes Screen - Processed params:', {
+    childId,
+    childName,
+    childAge,
+    attitudeId,
+    attitudeName
+  });
 
   useEffect(() => {
     loadSuggestion();
