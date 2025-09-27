@@ -63,11 +63,11 @@ export default function HomeScreen() {
         <View style={styles.statsRow}>
           <View style={styles.statItem}>
             <Text style={styles.statNumber}>{loading ? '...' : totalSituations}</Text>
-            <Text style={styles.statLabel}>Situações</Text>
+            <Text style={styles.statLabel}>{translations.situations}</Text>
           </View>
           <View style={styles.statItem}>
             <Text style={styles.statNumber}>{loading ? '...' : totalChildren}</Text>
-            <Text style={styles.statLabel}>Crianças</Text>
+            <Text style={styles.statLabel}>{translations.children}</Text>
           </View>
         </View>
       </View>
