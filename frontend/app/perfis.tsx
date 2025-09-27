@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useAppContext } from '../contexts/AppContext';
+import { useLanguage } from '../contexts/LanguageContext';
 
 // Componente de botão web-nativo para garantir funcionamento
 const WebButton = ({ onPress, style, children, accessibilityLabel }: any) => {
