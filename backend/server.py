@@ -131,18 +131,8 @@ EMOTIONAL_ATTITUDES = [
     ),
     EmotionalAttitude(
         id="choro",
-        name={
-            "pt": "Choro",
-            "en": "Crying",
-            "es": "Llanto",
-            "fr": "Pleurs"
-        },
-        description={
-            "pt": "Choro prolongado sem motivo aparente",
-            "en": "Prolonged crying without apparent reason",
-            "es": "Llanto prolongado sin razón aparente",
-            "fr": "Pleurs prolongés sans raison apparente"
-        },
+        name="Choro",
+        description="Choro prolongado sem motivo aparente",
         category="tristeza",
         age_groups=["0-3", "4-6", "7-12"]
     ),
