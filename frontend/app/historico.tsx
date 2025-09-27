@@ -1,10 +1,99 @@
-import React from 'react';
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, ScrollView } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import { useAppContext } from '../contexts/AppContext';
+import { useApi, SituationRecord, EmotionalAttitude } from '../hooks/useApi';
+
+interface Analytics {
+  total_situations: number;
+  most_common_attitudes: [string, number][];
+  most_effective_suggestions: Array<{
+    suggestion_id: string;
+    average_rating: number;
+    usage_count: number;
+  }>;
+  recent_patterns: any[];
+}
 
 export default function HistoricoScreen() {
+  const { children, situations, refreshSituations } = useAppContext();
+  const api = useApi();
+  const [analytics, setAnalytics] = useState<Analytics | null>(null);
+  const [attitudes, setAttitudes] = useState<EmotionalAttitude[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [selectedChild, setSelectedChild] = useState<string | null>(null);
+
+  useEffect(() => {
+    loadAttitudes();
+    if (situations.length > 0) {
+      refreshSituations();
+    }
+  }, []);
+
+  useEffect(() => {
+    if (selectedChild && children.length > 0) {
+      loadAnalytics(selectedChild);
+    }
+  }, [selectedChild]);
+
+  const loadAttitudes = async () => {
+    try {
+      const fetchedAttitudes = await api.getAttitudes();
+      setAttitudes(fetchedAttitudes);
+    } catch (error) {
+      console.error('Error loading attitudes:', error);
+    }
+  };
+
+  const loadAnalytics = async (childId: string) => {
+    try {
+      setLoading(true);
+      const fetchedAnalytics = await api.getChildAnalytics(childId);
+      setAnalytics(fetchedAnalytics);
+    } catch (error) {
+      Alert.alert('Erro', 'Não foi possível carregar as análises');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const getAttitudeName = (attitudeId: string): string => {
+    const attitude = attitudes.find(att => att.id === attitudeId);
+    return attitude ? attitude.name : attitudeId;
+  };
+
+  const getChildName = (childId: string): string => {
+    const child = children.find(c => c.id === childId);
+    return child ? child.name : 'Criança';
+  };
+
+  const formatDate = (dateString: string): string => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('pt-PT', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  };
+
+  const renderStars = (rating: number) => {
+    const stars = [];
+    for (let i = 1; i <= 5; i++) {
+      stars.push(
+        <Ionicons
+          key={i}
+          name={i <= rating ? 'star' : 'star-outline'}
+          size={12}
+          color="#FFC107"
+        />
+      );
+    }
+    return stars;
+  };
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar style="dark" />
