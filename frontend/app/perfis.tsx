@@ -106,22 +106,27 @@ export default function PerfisScreen() {
                 </View>
                 
                 <View style={styles.childActions}>
-                  <Pressable 
+                  <TouchableOpacity 
                     style={[styles.actionButton, styles.editButton]}
                     onPress={() => router.push(`/criar-perfil?id=${child.id}&name=${encodeURIComponent(child.name)}&age=${child.age}`)}
+                    activeOpacity={0.7}
                     accessibilityRole="button"
                     accessibilityLabel={`Editar perfil de ${child.name}`}
                   >
                     <Ionicons name="pencil" size={16} color="#2196F3" />
-                  </Pressable>
-                  <Pressable 
+                  </TouchableOpacity>
+                  <TouchableOpacity 
                     style={[styles.actionButton, styles.deleteButton]}
-                    onPress={() => handleDeleteChild(child)}
+                    onPress={() => {
+                      console.log('Delete button pressed!', child);
+                      handleDeleteChild(child);
+                    }}
+                    activeOpacity={0.7}
                     accessibilityRole="button"
                     accessibilityLabel={`Eliminar perfil de ${child.name}`}
                   >
                     <Ionicons name="trash" size={16} color="#DC3545" />
-                  </Pressable>
+                  </TouchableOpacity>
                 </View>
               </View>
             ))}
