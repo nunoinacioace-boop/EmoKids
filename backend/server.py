@@ -124,18 +124,8 @@ EMOTIONAL_ATTITUDES = [
     ),
     EmotionalAttitude(
         id="agressividade",
-        name={
-            "pt": "Agressividade",
-            "en": "Aggression",
-            "es": "Agresividad",
-            "fr": "Agressivité"
-        },
-        description={
-            "pt": "Comportamento violento, bater, atirar objetos",
-            "en": "Violent behavior, hitting, throwing objects",
-            "es": "Comportamiento violento, golpear, arrojar objetos",
-            "fr": "Comportement violent, frapper, lancer des objets"
-        },
+        name="Agressividade",
+        description="Comportamento violento, bater, atirar objetos",
         category="agressao",
         age_groups=["4-6", "7-12", "13-18"]
     ),
