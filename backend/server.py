@@ -789,7 +789,7 @@ async def get_suggestions(attitude_id: str = None, age_group: str = None):
     return filtered_suggestions
 
 @api_router.get("/suggestions/{child_id}/{attitude_id}")
-async def get_suggestions_for_child(child_id: str, attitude_id: str):
+async def get_suggestions_for_child(child_id: str, attitude_id: str, lang: str = "pt"):
     # Get child to determine age group
     if not ObjectId.is_valid(child_id):
         raise HTTPException(status_code=400, detail="Invalid child ID format")
@@ -816,7 +816,9 @@ async def get_suggestions_for_child(child_id: str, attitude_id: str):
     if not suggestion:
         raise HTTPException(status_code=404, detail="No suggestion found for this combination")
     
-    return suggestion
+    # Translate the suggestion
+    translated_suggestion = translate_suggestion(suggestion, lang)
+    return translated_suggestion
 
 # Situation Records routes
 @api_router.post("/situations", response_model=SituationRecord)
