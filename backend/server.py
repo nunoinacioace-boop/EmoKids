@@ -526,7 +526,7 @@ async def root():
     return {"message": "Family Emotions API", "version": "1.0.0"}
 
 # Child Profile routes
-@api_router.post("/children", response_model=ChildProfile)
+@api_router.post("/children")
 async def create_child_profile(child_data: ChildProfileCreate):
     child_dict = child_data.dict()
     child_dict["created_at"] = datetime.utcnow()
@@ -534,7 +534,16 @@ async def create_child_profile(child_data: ChildProfileCreate):
     
     result = await db.children.insert_one(child_dict)
     created_child = await db.children.find_one({"_id": result.inserted_id})
-    return ChildProfile(**created_child)
+    
+    # Convert to JSON-serializable format like in get_children
+    child_response = {
+        "id": str(created_child["_id"]),
+        "name": created_child["name"],
+        "age": created_child["age"],
+        "created_at": created_child["created_at"].isoformat() if created_child.get("created_at") else None,
+        "updated_at": created_child["updated_at"].isoformat() if created_child.get("updated_at") else None
+    }
+    return child_response
 
 @api_router.get("/children")
 async def get_children():
