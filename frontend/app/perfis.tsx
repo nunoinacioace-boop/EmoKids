@@ -92,9 +92,9 @@ export default function PerfisScreen() {
           /* Empty State */
           <View style={styles.emptyState}>
             <Ionicons name="people-outline" size={64} color="#CED4DA" />
-            <Text style={styles.emptyTitle}>Nenhum perfil criado</Text>
+            <Text style={styles.emptyTitle}>{translations.noProfiles}</Text>
             <Text style={styles.emptyText}>
-              Crie perfis para as suas crianças para personalizar as sugestões emocionais por idade.
+              {translations.noProfilesText}
             </Text>
             
             <TouchableOpacity 
