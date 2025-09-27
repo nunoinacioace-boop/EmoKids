@@ -80,7 +80,7 @@ export default function PerfisScreen() {
       <ScrollView style={styles.content}>
         {error && (
           <View style={styles.errorContainer}>
-            <Text style={styles.errorText}>Erro: {error}</Text>
+            <Text style={styles.errorText}>{translations.error}: {error}</Text>
           </View>
         )}
 
