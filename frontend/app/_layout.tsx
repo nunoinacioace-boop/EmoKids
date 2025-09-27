@@ -19,7 +19,6 @@ export default function RootLayout() {
           <Stack.Screen name="criar-perfil" />
           <Stack.Screen name="selecionar-atitude" />
           <Stack.Screen name="sugestoes" />
-          <Stack.Screen name="configuracoes" />
         </Stack>
       </AppProvider>
     </LanguageProvider>
