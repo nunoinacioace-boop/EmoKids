@@ -1,10 +1,37 @@
 import React from 'react';
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import { useAppContext } from '../contexts/AppContext';
 
 export default function PerfisScreen() {
+  const { children, loading, removeChild, error } = useAppContext();
+
+  const handleDeleteChild = (child: any) => {
+    Alert.alert(
+      'Confirmar Remoção',
+      `Tem certeza que deseja remover o perfil de ${child.name}?`,
+      [
+        {
+          text: 'Cancelar',
+          style: 'cancel',
+        },
+        {
+          text: 'Remover',
+          style: 'destructive',
+          onPress: async () => {
+            try {
+              await removeChild(child.id);
+            } catch (error) {
+              Alert.alert('Erro', 'Não foi possível remover o perfil');
+            }
+          },
+        },
+      ]
+    );
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar style="dark" />
@@ -18,37 +45,91 @@ export default function PerfisScreen() {
           <Ionicons name="arrow-back" size={24} color="#212529" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Perfis das Crianças</Text>
-        <TouchableOpacity style={styles.addButton}>
+        <TouchableOpacity 
+          style={styles.addButton}
+          onPress={() => router.push('/criar-perfil')}
+        >
           <Ionicons name="add" size={24} color="#E91E63" />
         </TouchableOpacity>
       </View>
 
       <ScrollView style={styles.content}>
-        {/* Empty State */}
-        <View style={styles.emptyState}>
-          <Ionicons name="people-outline" size={64} color="#CED4DA" />
-          <Text style={styles.emptyTitle}>Nenhum perfil criado</Text>
-          <Text style={styles.emptyText}>
-            Crie perfis para as suas crianças para personalizar as sugestões emocionais por idade.
-          </Text>
-          
-          <TouchableOpacity style={styles.createButton}>
-            <Ionicons name="person-add" size={20} color="#FFFFFF" />
-            <Text style={styles.createButtonText}>Criar Primeiro Perfil</Text>
-          </TouchableOpacity>
-        </View>
+        {error && (
+          <View style={styles.errorContainer}>
+            <Text style={styles.errorText}>Erro: {error}</Text>
+          </View>
+        )}
+
+        {loading ? (
+          <View style={styles.loadingContainer}>
+            <Text style={styles.loadingText}>Carregando...</Text>
+          </View>
+        ) : children.length === 0 ? (
+          /* Empty State */
+          <View style={styles.emptyState}>
+            <Ionicons name="people-outline" size={64} color="#CED4DA" />
+            <Text style={styles.emptyTitle}>Nenhum perfil criado</Text>
+            <Text style={styles.emptyText}>
+              Crie perfis para as suas crianças para personalizar as sugestões emocionais por idade.
+            </Text>
+            
+            <TouchableOpacity 
+              style={styles.createButton}
+              onPress={() => router.push('/criar-perfil')}
+            >
+              <Ionicons name="person-add" size={20} color="#FFFFFF" />
+              <Text style={styles.createButtonText}>Criar Primeiro Perfil</Text>
+            </TouchableOpacity>
+          </View>
+        ) : (
+          /* Children List */
+          <View style={styles.childrenList}>
+            {children.map((child) => (
+              <View key={child.id} style={styles.childCard}>
+                <View style={styles.childInfo}>
+                  <View style={styles.childAvatar}>
+                    <Ionicons name="person" size={24} color="#E91E63" />
+                  </View>
+                  <View style={styles.childDetails}>
+                    <Text style={styles.childName}>{child.name}</Text>
+                    <Text style={styles.childAge}>{child.age} anos</Text>
+                    <Text style={styles.childDate}>
+                      Criado em {new Date(child.created_at).toLocaleDateString('pt-PT')}
+                    </Text>
+                  </View>
+                </View>
+                
+                <View style={styles.childActions}>
+                  <TouchableOpacity 
+                    style={[styles.actionButton, styles.editButton]}
+                    onPress={() => router.push(`/criar-perfil?id=${child.id}&name=${encodeURIComponent(child.name)}&age=${child.age}`)}
+                  >
+                    <Ionicons name="pencil" size={16} color="#2196F3" />
+                  </TouchableOpacity>
+                  <TouchableOpacity 
+                    style={[styles.actionButton, styles.deleteButton]}
+                    onPress={() => handleDeleteChild(child)}
+                  >
+                    <Ionicons name="trash" size={16} color="#DC3545" />
+                  </TouchableOpacity>
+                </View>
+              </View>
+            ))}
+          </View>
+        )}
 
         {/* Info Card */}
-        <View style={styles.infoCard}>
-          <View style={styles.infoHeader}>
-            <Ionicons name="information-circle" size={24} color="#2196F3" />
-            <Text style={styles.infoTitle}>Sobre os Perfis</Text>
+        {children.length > 0 && (
+          <View style={styles.infoCard}>
+            <View style={styles.infoHeader}>
+              <Ionicons name="information-circle" size={24} color="#2196F3" />
+              <Text style={styles.infoTitle}>Dica</Text>
+            </View>
+            <Text style={styles.infoText}>
+              As sugestões são personalizadas com base na idade da criança. Mantenha os perfis atualizados para receber as melhores recomendações.
+            </Text>
           </View>
-          <Text style={styles.infoText}>
-            Os perfis ajudam a personalizar as sugestões emocionais com base na idade da criança. 
-            Você precisará apenas do nome e idade para começar.
-          </Text>
-        </View>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
@@ -87,6 +168,24 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: 24,
   },
+  errorContainer: {
+    backgroundColor: '#F8D7DA',
+    padding: 16,
+    borderRadius: 8,
+    marginTop: 16,
+  },
+  errorText: {
+    color: '#721C24',
+    textAlign: 'center',
+  },
+  loadingContainer: {
+    padding: 48,
+    alignItems: 'center',
+  },
+  loadingText: {
+    fontSize: 16,
+    color: '#6C757D',
+  },
   emptyState: {
     alignItems: 'center',
     paddingVertical: 48,
@@ -120,11 +219,80 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     marginLeft: 8,
   },
+  childrenList: {
+    paddingTop: 24,
+    gap: 12,
+  },
+  childCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    padding: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    elevation: 2,
+  },
+  childInfo: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  childAvatar: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    backgroundColor: '#FCE4EC',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
+  childDetails: {
+    flex: 1,
+  },
+  childName: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#212529',
+    marginBottom: 2,
+  },
+  childAge: {
+    fontSize: 14,
+    color: '#6C757D',
+    marginBottom: 2,
+  },
+  childDate: {
+    fontSize: 12,
+    color: '#ADB5BD',
+  },
+  childActions: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  actionButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  editButton: {
+    backgroundColor: '#E3F2FD',
+  },
+  deleteButton: {
+    backgroundColor: '#FFEBEE',
+  },
   infoCard: {
     backgroundColor: '#FFFFFF',
     padding: 20,
     borderRadius: 12,
     marginTop: 24,
+    marginBottom: 32,
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
