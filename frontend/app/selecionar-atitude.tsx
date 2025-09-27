@@ -83,17 +83,16 @@ export default function SelecionarAtitudeScreen() {
       attitudeName: attitude.name
     });
     
-    // Using router.push with object parameters instead of query string
-    router.push({
-      pathname: '/sugestoes',
-      params: {
-        childId: childId,
-        childName: childName,
-        childAge: childAge.toString(),
-        attitudeId: attitude.id,
-        attitudeName: attitude.name
-      }
+    // Using query string navigation (more reliable with Expo Router)
+    const queryParams = new URLSearchParams({
+      childId: childId,
+      childName: childName,
+      childAge: childAge.toString(),
+      attitudeId: attitude.id,
+      attitudeName: attitude.name
     });
+    
+    router.push(`/sugestoes?${queryParams.toString()}`);
   };
 
   return (
