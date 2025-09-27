@@ -43,6 +43,7 @@ const WebButton = ({ onPress, style, children, accessibilityLabel }: any) => {
 
 export default function PerfisScreen() {
   const { children, loading, removeChild, error } = useAppContext();
+  const { translations } = useLanguage();
 
   const handleDeleteChild = async (child: any) => {
     console.log('🗑️ Eliminando perfil:', child.name);
