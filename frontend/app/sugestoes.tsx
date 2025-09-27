@@ -84,31 +84,25 @@ export default function SugestoesScreen() {
         notes || undefined
       );
 
+      // Close modal immediately after successful submission
+      setShowRatingModal(false);
+
       Alert.alert(
         'Situação Registada',
         'A situação foi registada com sucesso!',
         [
           {
             text: 'Ver Histórico',
-            onPress: () => {
-              setShowRatingModal(false);
-              router.push('/historico');
-            }
+            onPress: () => router.push('/historico')
           },
           {
             text: 'Nova Situação',
-            onPress: () => {
-              setShowRatingModal(false);
-              router.push('/nova-situacao');
-            }
+            onPress: () => router.push('/nova-situacao')
           },
           {
             text: 'Voltar ao Início',
             style: 'cancel',
-            onPress: () => {
-              setShowRatingModal(false);
-              router.push('/');
-            }
+            onPress: () => router.push('/')
           }
         ]
       );
