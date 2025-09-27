@@ -290,11 +290,13 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   actionButton: {
-    width: 36,
-    height: 36,
+    width: 40,
+    height: 40,
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
+    zIndex: 10,
+    elevation: 5,
   },
   editButton: {
     backgroundColor: '#E3F2FD',
