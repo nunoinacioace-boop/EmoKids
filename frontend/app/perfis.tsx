@@ -138,34 +138,26 @@ export default function PerfisScreen() {
                 </View>
                 
                 <View style={styles.childActions}>
-                  <TouchableOpacity 
+                  <WebButton
                     style={[styles.actionButton, styles.editButton]}
-                    onPress={() => router.push(`/criar-perfil?id=${child.id}&name=${encodeURIComponent(child.name)}&age=${child.age}`)}
-                    // @ts-ignore - onClick for web compatibility
-                    onClick={() => router.push(`/criar-perfil?id=${child.id}&name=${encodeURIComponent(child.name)}&age=${child.age}`)}
-                    activeOpacity={0.7}
-                    accessibilityRole="button"
+                    onPress={() => {
+                      console.log('Edit button clicked via WebButton!', child);
+                      router.push(`/criar-perfil?id=${child.id}&name=${encodeURIComponent(child.name)}&age=${child.age}`);
+                    }}
                     accessibilityLabel={`Editar perfil de ${child.name}`}
                   >
                     <Ionicons name="pencil" size={16} color="#2196F3" />
-                  </TouchableOpacity>
-                  <TouchableOpacity 
+                  </WebButton>
+                  <WebButton
                     style={[styles.actionButton, styles.deleteButton]}
                     onPress={() => {
-                      console.log('Delete button pressed via onPress!', child);
+                      console.log('Delete button clicked via WebButton!', child);
                       handleDeleteChild(child);
                     }}
-                    // @ts-ignore - onClick for web compatibility
-                    onClick={() => {
-                      console.log('Delete button clicked via onClick!', child);
-                      handleDeleteChild(child);
-                    }}
-                    activeOpacity={0.7}
-                    accessibilityRole="button"
                     accessibilityLabel={`Eliminar perfil de ${child.name}`}
                   >
                     <Ionicons name="trash" size={16} color="#DC3545" />
-                  </TouchableOpacity>
+                  </WebButton>
                 </View>
               </View>
             ))}
