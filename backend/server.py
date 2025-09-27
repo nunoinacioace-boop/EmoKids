@@ -138,18 +138,8 @@ EMOTIONAL_ATTITUDES = [
     ),
     EmotionalAttitude(
         id="euforia",
-        name={
-            "pt": "Euforia Excessiva",
-            "en": "Excessive Euphoria",
-            "es": "Euforia Excesiva",
-            "fr": "Euphorie Excessive"
-        },
-        description={
-            "pt": "Excitação extrema, hiperatividade, dificuldade em se acalmar",
-            "en": "Extreme excitement, hyperactivity, difficulty calming down",
-            "es": "Excitación extrema, hiperactividad, dificultad para calmarse",
-            "fr": "Excitation extrême, hyperactivité, difficulté à se calmer"
-        },
+        name="Euforia Excessiva",
+        description="Excitação extrema, hiperatividade, dificuldade em se acalmar",
         category="excitacao",
         age_groups=["4-6", "7-12", "13-18"]
     ),
