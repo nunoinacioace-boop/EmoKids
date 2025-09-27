@@ -1,7 +1,20 @@
 import { useState, useCallback } from 'react';
 import Constants from 'expo-constants';
 
-const API_BASE_URL = Constants.expoConfig?.extra?.EXPO_PUBLIC_BACKEND_URL || process.env.EXPO_PUBLIC_BACKEND_URL || '';
+// Get the backend URL from environment variables
+const getApiBaseUrl = () => {
+  // Try different ways to get the backend URL
+  if (Constants.expoConfig?.extra?.EXPO_PUBLIC_BACKEND_URL) {
+    return Constants.expoConfig.extra.EXPO_PUBLIC_BACKEND_URL;
+  }
+  if (process.env.EXPO_PUBLIC_BACKEND_URL) {
+    return process.env.EXPO_PUBLIC_BACKEND_URL;
+  }
+  // Fallback to the preview URL
+  return 'https://family-emotions.preview.emergentagent.com';
+};
+
+const API_BASE_URL = getApiBaseUrl();
 
 export interface ChildProfile {
   id: string;
