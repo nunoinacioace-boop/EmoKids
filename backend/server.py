@@ -708,7 +708,22 @@ SUGGESTIONS = [
 
 @api_router.get("/")
 async def root():
-    return {"message": "Family Emotions API", "version": "1.0.0"}
+    try:
+        # Test MongoDB connection
+        await client.admin.command('ping')
+        return {
+            "message": "Family Emotions API is running", 
+            "version": "1.0.0",
+            "database": "connected",
+            "mongo_url": mongo_url.replace(mongo_url.split('@')[0] + '@' if '@' in mongo_url else '', '****@') if '@' in mongo_url else mongo_url
+        }
+    except Exception as e:
+        return {
+            "message": "Family Emotions API is running", 
+            "version": "1.0.0",
+            "database": "error",
+            "error": str(e)
+        }
 
 # Child Profile routes
 @api_router.post("/children")
