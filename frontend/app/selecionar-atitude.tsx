@@ -37,6 +37,13 @@ export default function SelecionarAtitudeScreen() {
   const childName = params.childName as string;
   const childAge = parseInt(params.childAge as string);
 
+  console.log('SelecionarAtitude - Received params:', {
+    childId,
+    childName,
+    childAge,
+    rawParams: params
+  });
+
   useEffect(() => {
     loadAttitudes();
   }, []);
