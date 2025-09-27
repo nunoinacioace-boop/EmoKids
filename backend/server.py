@@ -679,6 +679,28 @@ async def get_situations(child_id: str = None, limit: int = 50):
     situations = await db.situations.find(query).sort("created_at", -1).limit(limit).to_list(limit)
     return [SituationRecord(**situation) for situation in situations]
 
+@api_router.delete("/situations/{situation_id}")
+async def delete_situation(situation_id: str):
+    if not ObjectId.is_valid(situation_id):
+        raise HTTPException(status_code=400, detail="Invalid situation ID format")
+    
+    result = await db.situations.delete_one({"_id": ObjectId(situation_id)})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Situation not found")
+    return {"message": "Situation deleted successfully"}
+
+@api_router.delete("/situations/child/{child_id}")
+async def delete_child_situations(child_id: str):
+    """Delete all situations for a specific child"""
+    result = await db.situations.delete_many({"child_id": child_id})
+    return {"message": f"Deleted {result.deleted_count} situations for child"}
+
+@api_router.delete("/situations")
+async def delete_all_situations():
+    """Delete all situations from the database"""
+    result = await db.situations.delete_many({})
+    return {"message": f"Deleted {result.deleted_count} situations total"}
+
 @api_router.get("/analytics/child/{child_id}")
 async def get_child_analytics(child_id: str):
     if not ObjectId.is_valid(child_id):
