@@ -68,8 +68,8 @@ class ChildProfileUpdate(BaseModel):
 
 class EmotionalAttitude(BaseModel):
     id: str
-    name: str
-    description: str
+    name: dict  # Changed to support multiple languages
+    description: dict  # Changed to support multiple languages
     category: str
     age_groups: List[str]  # ["0-3", "4-6", "7-12", "13-18"]
 
