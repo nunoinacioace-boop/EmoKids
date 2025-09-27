@@ -308,11 +308,16 @@ metadata:
   run_ui: false
 
 test_plan:
-  current_focus: []
+  current_focus:
+    - "Nova Situação Screen"
+    - "Selecionar Atitude Screen"
+    - "Frontend-Backend Integration"
   stuck_tasks: []
-  test_all: true
+  test_all: false
   test_priority: "high_first"
 
 agent_communication:
   - agent: "testing"
     message: "Comprehensive backend testing completed successfully. All 13 API endpoints tested and working correctly. Fixed one ObjectId serialization issue in analytics endpoint. The Family Emotions API is fully functional with proper CRUD operations for children profiles, complete emotional attitudes data, personalized suggestions system, situation tracking, and analytics capabilities. MongoDB integration working properly. All predefined data (attitudes and suggestions) correctly implemented and accessible."
+  - agent: "testing"
+    message: "Starting frontend testing focused on user-reported issue: Nova Situação → Selecionar Atitude flow. User reports inability to select emotional attitudes. Will test: 1) Children loading in Nova Situação, 2) Navigation to Selecionar Atitude, 3) Attitudes loading from API, 4) Attitude selection functionality, 5) Console logs for debugging. Using mobile viewport (390x844) as requested."
