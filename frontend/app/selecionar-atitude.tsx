@@ -33,7 +33,7 @@ export default function SelecionarAtitudeScreen() {
   const params = useLocalSearchParams();
   const api = useApi();
   const { children, refreshSituations } = useAppContext();
-  const { translations } = useLanguage();
+  const { translations, language } = useLanguage();
   const [attitudes, setAttitudes] = useState<EmotionalAttitude[]>([]);
   const [loading, setLoading] = useState(true);
   
