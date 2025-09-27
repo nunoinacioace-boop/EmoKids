@@ -45,22 +45,30 @@ export default function SelecionarAtitudeScreen() {
   });
 
   useEffect(() => {
+    console.log('SelecionarAtitude - useEffect triggered');
     loadAttitudes();
   }, []);
 
   const loadAttitudes = async () => {
     try {
+      console.log('Loading attitudes...');
       setLoading(true);
       const fetchedAttitudes = await api.getAttitudes();
       
+      console.log('Fetched attitudes:', fetchedAttitudes);
+      
       // Filter attitudes appropriate for child's age
       const ageGroup = getAgeGroup(childAge);
+      console.log('Age group for child:', ageGroup);
+      
       const appropriateAttitudes = fetchedAttitudes.filter(attitude => 
         attitude.age_groups.includes(ageGroup)
       );
       
+      console.log('Appropriate attitudes:', appropriateAttitudes);
       setAttitudes(appropriateAttitudes);
     } catch (error) {
+      console.error('Error loading attitudes:', error);
       Alert.alert('Erro', 'Não foi possível carregar as atitudes');
     } finally {
       setLoading(false);
