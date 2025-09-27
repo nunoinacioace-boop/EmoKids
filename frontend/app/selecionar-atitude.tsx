@@ -39,6 +39,11 @@ export default function SelecionarAtitudeScreen() {
   const childName = params.childName as string;
   const childAge = parseInt(params.childAge as string);
 
+  const getChildName = (childId: string): string => {
+    const child = children.find(c => c.id === childId);
+    return child ? child.name : 'Criança';
+  };
+
   // Funções de eliminação
   const handleDeleteSituation = async (situation: SituationRecord) => {
     console.log('🗑️ Eliminando situação:', situation);
