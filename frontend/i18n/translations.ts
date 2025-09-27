@@ -129,6 +129,30 @@ export interface Translations {
   english: string;
   spanish: string;
   french: string;
+  
+  // Missing translations
+  analyticsFor: string;
+  analyticsByChild: string;
+  all: string;
+  mostCommonAttitudes: string;
+  mostEffectiveSuggestions: string;
+  recentSituations: string;
+  clearAll: string;
+  deleteSituation: string;
+  noSuggestionsFound: string;
+  situationRegistered: string;
+  situationRegisteredSuccess: string;
+  howEffective: string;
+  rateEffectiveness: string;
+  registerWithoutRating: string;
+  register: string;
+  registerRating: string;
+  registerSituation: string;
+  techniques: string;
+  helpfulPhrases: string;
+  activities: string;
+  noSituationsRegistered: string;
+  noSituationsText: string;
 }
 
 export const translations: Record<string, Translations> = {
