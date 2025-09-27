@@ -540,7 +540,6 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 24,
     margin: 24,
-    alignItems: 'center',
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
@@ -550,11 +549,20 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 5,
   },
+  modalHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  closeButton: {
+    padding: 4,
+  },
   modalTitle: {
     fontSize: 20,
     fontWeight: 'bold',
     color: '#212529',
-    marginBottom: 8,
+    flex: 1,
     textAlign: 'center',
   },
   modalSubtitle: {
