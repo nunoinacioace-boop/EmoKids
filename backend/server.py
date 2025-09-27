@@ -110,18 +110,8 @@ class SituationRecordCreate(BaseModel):
 EMOTIONAL_ATTITUDES = [
     EmotionalAttitude(
         id="birra",
-        name={
-            "pt": "Birra",
-            "en": "Tantrum", 
-            "es": "Rabieta",
-            "fr": "Colère"
-        },
-        description={
-            "pt": "Choro intenso, gritos, resistência a instruções",
-            "en": "Intense crying, screaming, resistance to instructions",
-            "es": "Llanto intenso, gritos, resistencia a instrucciones", 
-            "fr": "Pleurs intenses, cris, résistance aux instructions"
-        },
+        name="Birra",
+        description="Choro intenso, gritos, resistência a instruções",
         category="resistencia",
         age_groups=["0-3", "4-6", "7-12"]
     ),
