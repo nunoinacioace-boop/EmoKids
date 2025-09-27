@@ -59,7 +59,7 @@ export default function HomeScreen() {
 
       {/* Quick Stats */}
       <View style={styles.quickStats}>
-        <Text style={styles.statsTitle}>Resumo Rápido</Text>
+        <Text style={styles.statsTitle}>{translations.quickSummary}</Text>
         <View style={styles.statsRow}>
           <View style={styles.statItem}>
             <Text style={styles.statNumber}>{loading ? '...' : totalSituations}</Text>
