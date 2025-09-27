@@ -97,7 +97,8 @@ export default function SugestoesScreen() {
         return;
       }
       
-      const fetchedSuggestion = await api.getSuggestionsForChild(childId, attitudeId);
+      const currentLanguage = language || 'pt';
+      const fetchedSuggestion = await api.getSuggestionsForChild(childId, attitudeId, currentLanguage);
       setSuggestion(fetchedSuggestion);
     } catch (error) {
       console.error('Error loading suggestion:', error);
