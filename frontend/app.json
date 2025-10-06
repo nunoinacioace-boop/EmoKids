@@ -1,8 +1,9 @@
 {
   "expo": {
     "name": "Family Emotions",
-    "slug": "family-emotions",
+    "slug": "family-emotions", 
     "version": "1.0.0",
+    "owner": "family-emotions",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "family-emotions",
