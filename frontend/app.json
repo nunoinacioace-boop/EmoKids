@@ -1,21 +1,31 @@
 {
   "expo": {
-    "name": "frontend",
-    "slug": "frontend",
+    "name": "Family Emotions",
+    "slug": "family-emotions",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "frontend",
+    "scheme": "family-emotions",
     "userInterfaceStyle": "automatic",
+    "description": "App para ajudar pais a gerir as emoções das crianças com sugestões personalizadas",
+    "privacy": "public",
+    "platforms": ["ios", "android", "web"],
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.familyemotions.app",
+      "buildNumber": "1"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#000"
+        "backgroundColor": "#E91E63"
       },
+      "package": "com.familyemotions.app",
+      "versionCode": 1,
+      "compileSdkVersion": 34,
+      "targetSdkVersion": 34,
+      "permissions": [],
       "edgeToEdgeEnabled": true
     },
     "web": {
