@@ -1,0 +1,4 @@
+yarn install
+git add yarn.lock
+git commit -m "Add yarn.lock to fix dependency install"
+git push
