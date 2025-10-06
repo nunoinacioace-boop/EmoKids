@@ -26,7 +26,8 @@
       "compileSdkVersion": 34,
       "targetSdkVersion": 34,
       "permissions": [],
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "jsEngine": "jsc"
     },
     "web": {
       "bundler": "metro",
