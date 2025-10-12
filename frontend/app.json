@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "Family Emotions",
-    "slug": "family-emotions", 
+    "name": "emokids",
+    "slug": "emokids", 
     "version": "1.0.0",
     "owner": "nunoinacio",
-    "projectId": "family-emotions",
+    "projectId": "emokids",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "family-emotions",
