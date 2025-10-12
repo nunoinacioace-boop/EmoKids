@@ -1,10 +1,11 @@
 {
   "expo": {
-    "name": "Family Emotions",
-    "slug": "family-emotions", 
+    "name": "emokids",
+    "slug": "emokids", 
     "version": "1.0.0",
+    "sdkVersion": "49.0.0",
     "owner": "nunoinacio",
-    "projectId": "family-emotions",
+    "projectId": "emokids",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "family-emotions",
@@ -53,7 +54,7 @@
     },
     "extra": {
       "eas": {
-        "projectId": "7e5cf2e6-170e-4de0-94dc-9cda7c2127dc"
+        "projectId": "7e5cf2e6-176e-4de0-944c-9cda7c2127ac"
       }
     }
   }
