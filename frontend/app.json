@@ -3,7 +3,6 @@
     "name": "emokids",
     "slug": "emokids", 
     "version": "1.0.0",
-    "sdkVersion": "49.0.0",
     "owner": "nunoinacio",
     "projectId": "emokids",
     "orientation": "portrait",
