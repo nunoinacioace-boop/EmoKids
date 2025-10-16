@@ -484,6 +484,8 @@ export const translations: Record<string, Translations> = {
     // Additional translations for emotions screen
     years: "years",
     attitudeNotFoundText: "If you don't find the specific attitude, choose the closest one.",
+    invalidParameters: "Invalid parameters. Please try again from the beginning.",
+    couldNotRegisterSituation: "Could not register the situation",
   },
   
   es: {
