@@ -298,6 +298,70 @@ SUGGESTION_TRANSLATIONS = {
             "es": ["Ejercicios de respiración profunda", "Escribir sobre los sentimientos", "Actividad física para liberar tensión", "Técnicas de mindfulness adaptadas"],
             "fr": ["Exercices de respiration profonde", "Écrire sur les sentiments", "Activité physique pour libérer la tension", "Techniques de pleine conscience adaptées"]
         }
+    },
+    "silencio_4_6": {
+        "title": {
+            "pt": "Encorajar Comunicação em Crianças Retraídas",
+            "en": "Encouraging Communication in Withdrawn Children",
+            "es": "Fomentar la Comunicación en Niños Retraídos",
+            "fr": "Encourager la Communication chez les Enfants Renfermés"
+        },
+        "description": {
+            "pt": "Formas gentis de conectar com crianças silenciosas",
+            "en": "Gentle ways to connect with silent children",
+            "es": "Formas suaves de conectar con niños silenciosos",
+            "fr": "Façons douces de se connecter avec les enfants silencieux"
+        },
+        "techniques": {
+            "pt": ["Respeitar o espaço da criança", "Usar atividades não-verbais", "Fazer perguntas abertas simples", "Ser paciente e disponível"],
+            "en": ["Respect the child's space", "Use non-verbal activities", "Ask simple open-ended questions", "Be patient and available"],
+            "es": ["Respetar el espacio del niño", "Usar actividades no verbales", "Hacer preguntas abiertas simples", "Ser paciente y disponible"],
+            "fr": ["Respecter l'espace de l'enfant", "Utiliser des activités non verbales", "Poser des questions ouvertes simples", "Être patient et disponible"]
+        },
+        "helpful_phrases": {
+            "pt": ["Estou aqui se quiseres conversar", "Não precisas falar agora se não quiseres", "Posso sentar-me contigo?", "Quando estiveres pronto, podes contar-me"],
+            "en": ["I'm here if you want to talk", "You don't have to talk now if you don't want to", "Can I sit with you?", "When you're ready, you can tell me"],
+            "es": ["Estoy aquí si quieres hablar", "No tienes que hablar ahora si no quieres", "¿Puedo sentarme contigo?", "Cuando estés listo, puedes contarme"],
+            "fr": ["Je suis là si tu veux parler", "Tu n'as pas besoin de parler maintenant si tu ne veux pas", "Puis-je m'asseoir avec toi?", "Quand tu seras prêt, tu peux me dire"]
+        },
+        "activities": {
+            "pt": ["Desenhar juntos", "Brincar com plasticina", "Ler um livro lado a lado", "Ouvir música relaxante"],
+            "en": ["Draw together", "Play with playdough", "Read a book side by side", "Listen to relaxing music"],
+            "es": ["Dibujar juntos", "Jugar con plastilina", "Leer un libro lado a lado", "Escuchar música relajante"],
+            "fr": ["Dessiner ensemble", "Jouer avec de la pâte à modeler", "Lire un livre côte à côte", "Écouter de la musique relaxante"]
+        }
+    },
+    "silencio_7_12": {
+        "title": {
+            "pt": "Conectar com Crianças Introvertidas ou Preocupadas",
+            "en": "Connecting with Introverted or Worried Children",
+            "es": "Conectar con Niños Introvertidos o Preocupados",
+            "fr": "Se Connecter avec les Enfants Introvertis ou Inquiets"
+        },
+        "description": {
+            "pt": "Estratégias para crianças que preferem processar internamente",
+            "en": "Strategies for children who prefer to process internally",
+            "es": "Estrategias para niños que prefieren procesar internamente",
+            "fr": "Stratégies pour les enfants qui préfèrent traiter intérieurement"
+        },
+        "techniques": {
+            "pt": ["Oferecer múltiplas formas de expressão", "Criar momentos de qualidade sem pressão", "Validar a necessidade de espaço", "Usar perguntas indiretas e abertas"],
+            "en": ["Offer multiple forms of expression", "Create quality moments without pressure", "Validate the need for space", "Use indirect and open questions"],
+            "es": ["Ofrecer múltiples formas de expresión", "Crear momentos de calidad sin presión", "Validar la necesidad de espacio", "Usar preguntas indirectas y abiertas"],
+            "fr": ["Offrir plusieurs formes d'expression", "Créer des moments de qualité sans pression", "Valider le besoin d'espace", "Utiliser des questions indirectes et ouvertes"]
+        },
+        "helpful_phrases": {
+            "pt": ["Não tens que falar sobre isso agora", "Estou disponível quando precisares", "Às vezes é bom ter tempo para pensar", "Posso ajudar-te de alguma forma?"],
+            "en": ["You don't have to talk about it now", "I'm available when you need", "Sometimes it's good to have time to think", "Can I help you in any way?"],
+            "es": ["No tienes que hablar de eso ahora", "Estoy disponible cuando necesites", "A veces es bueno tener tiempo para pensar", "¿Puedo ayudarte de alguna manera?"],
+            "fr": ["Tu n'as pas à en parler maintenant", "Je suis disponible quand tu as besoin", "Parfois c'est bon d'avoir du temps pour réfléchir", "Puis-je t'aider d'une manière quelconque?"]
+        },
+        "activities": {
+            "pt": ["Atividades criativas (desenho, escrita)", "Caminhadas sem pressão para falar", "Jogos que não requerem conversa", "Tempo de qualidade lado a lado"],
+            "en": ["Creative activities (drawing, writing)", "Walks without pressure to talk", "Games that don't require conversation", "Quality time side by side"],
+            "es": ["Actividades creativas (dibujo, escritura)", "Caminatas sin presión para hablar", "Juegos que no requieren conversación", "Tiempo de calidad lado a lado"],
+            "fr": ["Activités créatives (dessin, écriture)", "Promenades sans pression pour parler", "Jeux qui ne nécessitent pas de conversation", "Temps de qualité côte à côte"]
+        }
     }
 }
 
