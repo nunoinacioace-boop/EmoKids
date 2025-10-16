@@ -10,7 +10,7 @@ import sys
 from datetime import datetime
 
 # Get backend URL from environment
-BACKEND_URL = "https://parenthelper-5.preview.emergentagent.com/api"
+BACKEND_URL = "https://parent-helper-22.preview.emergentagent.com/api"
 
 class FamilyEmotionsAPITester:
     def __init__(self):
