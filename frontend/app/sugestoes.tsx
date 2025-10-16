@@ -76,8 +76,9 @@ export default function SugestoesScreen() {
   };
 
   useEffect(() => {
+    console.log('Sugestoes - useEffect triggered', { language });
     loadSuggestion();
-  }, []);
+  }, [language]); // Add language as dependency
 
   const loadSuggestion = async () => {
     try {
