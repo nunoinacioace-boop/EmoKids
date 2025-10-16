@@ -362,6 +362,102 @@ SUGGESTION_TRANSLATIONS = {
             "es": ["Actividades creativas (dibujo, escritura)", "Caminatas sin presión para hablar", "Juegos que no requieren conversación", "Tiempo de calidad lado a lado"],
             "fr": ["Activités créatives (dessin, écriture)", "Promenades sans pression pour parler", "Jeux qui ne nécessitent pas de conversation", "Temps de qualité côte à côte"]
         }
+    },
+    "choro_0_3": {
+        "title": {
+            "pt": "Confortar Bebés que Choram",
+            "en": "Comforting Crying Babies",
+            "es": "Consolar Bebés que Lloran",
+            "fr": "Réconforter les Bébés qui Pleurent"
+        },
+        "description": {
+            "pt": "Técnicas de consolação para os mais pequenos",
+            "en": "Consolation techniques for the little ones",
+            "es": "Técnicas de consuelo para los más pequeños",
+            "fr": "Techniques de réconfort pour les tout-petits"
+        },
+        "techniques": {
+            "pt": ["Verificar necessidades básicas (fome, fralda, sono)", "Usar movimento rítmico (embalar)", "Som calmante (susurros, música suave)", "Contacto pele a pele"],
+            "en": ["Check basic needs (hunger, diaper, sleep)", "Use rhythmic movement (rocking)", "Calming sound (whispers, soft music)", "Skin-to-skin contact"],
+            "es": ["Verificar necesidades básicas (hambre, pañal, sueño)", "Usar movimiento rítmico (mecer)", "Sonido calmante (susurros, música suave)", "Contacto piel con piel"],
+            "fr": ["Vérifier les besoins de base (faim, couche, sommeil)", "Utiliser des mouvements rythmiques (bercer)", "Son apaisant (chuchotements, musique douce)", "Contact peau à peau"]
+        },
+        "helpful_phrases": {
+            "pt": ["Está tudo bem, mamã/papá está aqui", "Eu sei, eu sei...", "Vamos ver o que precisas", "Estás seguro comigo"],
+            "en": ["It's okay, mommy/daddy is here", "I know, I know...", "Let's see what you need", "You're safe with me"],
+            "es": ["Está bien, mamá/papá está aquí", "Lo sé, lo sé...", "Veamos qué necesitas", "Estás seguro conmigo"],
+            "fr": ["C'est bon, maman/papa est là", "Je sais, je sais...", "Voyons ce dont tu as besoin", "Tu es en sécurité avec moi"]
+        },
+        "activities": {
+            "pt": ["Embalar suavemente", "Massagem relaxante", "Cantar nana", "Passeio ao ar livre"],
+            "en": ["Rock gently", "Relaxing massage", "Sing lullaby", "Outdoor walk"],
+            "es": ["Mecer suavemente", "Masaje relajante", "Cantar nana", "Paseo al aire libre"],
+            "fr": ["Bercer doucement", "Massage relaxant", "Chanter berceuse", "Promenade en plein air"]
+        }
+    },
+    "choro_4_6": {
+        "title": {
+            "pt": "Consolação Empática para Pré-escolares",
+            "en": "Empathetic Consolation for Preschoolers",
+            "es": "Consuelo Empático para Preescolares",
+            "fr": "Consolation Empathique pour les Préscolaires"
+        },
+        "description": {
+            "pt": "Ajudar crianças a processar emoções intensas",
+            "en": "Help children process intense emotions",
+            "es": "Ayudar a los niños a procesar emociones intensas",
+            "fr": "Aider les enfants à traiter les émotions intenses"
+        },
+        "techniques": {
+            "pt": ["Validar as emoções sem tentar 'resolver'", "Oferecer conforto físico se desejado", "Ajudar a nomear os sentimentos", "Esperar o momento certo para conversar"],
+            "en": ["Validate emotions without trying to 'fix'", "Offer physical comfort if desired", "Help name the feelings", "Wait for the right moment to talk"],
+            "es": ["Validar las emociones sin intentar 'resolver'", "Ofrecer consuelo físico si lo desea", "Ayudar a nombrar los sentimientos", "Esperar el momento adecuado para conversar"],
+            "fr": ["Valider les émotions sans essayer de 'résoudre'", "Offrir du réconfort physique si souhaité", "Aider à nommer les sentiments", "Attendre le bon moment pour parler"]
+        },
+        "helpful_phrases": {
+            "pt": ["Vejo que estás muito triste", "Está bem chorar quando nos sentimos assim", "Queres um abraço?", "Vou ficar aqui contigo"],
+            "en": ["I can see you're very sad", "It's okay to cry when we feel this way", "Do you want a hug?", "I'll stay here with you"],
+            "es": ["Veo que estás muy triste", "Está bien llorar cuando nos sentimos así", "¿Quieres un abrazo?", "Me quedaré aquí contigo"],
+            "fr": ["Je vois que tu es très triste", "C'est normal de pleurer quand on se sent ainsi", "Tu veux un câlin?", "Je vais rester ici avec toi"]
+        },
+        "activities": {
+            "pt": ["Abraço consolador", "Desenhar os sentimentos", "Ouvir música calmante", "Ler uma história reconfortante"],
+            "en": ["Comforting hug", "Draw the feelings", "Listen to calming music", "Read a comforting story"],
+            "es": ["Abrazo reconfortante", "Dibujar los sentimientos", "Escuchar música calmante", "Leer una historia reconfortante"],
+            "fr": ["Câlin réconfortant", "Dessiner les sentiments", "Écouter de la musique apaisante", "Lire une histoire réconfortante"]
+        }
+    },
+    "choro_7_12": {
+        "title": {
+            "pt": "Apoio Emocional para Crianças Escolares",
+            "en": "Emotional Support for School-Age Children",
+            "es": "Apoyo Emocional para Niños en Edad Escolar",
+            "fr": "Soutien Émotionnel pour les Enfants d'Âge Scolaire"
+        },
+        "description": {
+            "pt": "Estratégias para crianças que conseguem expressar melhor as causas",
+            "en": "Strategies for children who can better express the causes",
+            "es": "Estrategias para niños que pueden expresar mejor las causas",
+            "fr": "Stratégies pour les enfants qui peuvent mieux exprimer les causes"
+        },
+        "techniques": {
+            "pt": ["Escutar ativamente sem julgamento", "Ajudar a identificar gatilhos emocionais", "Ensinar estratégias de coping", "Validar a intensidade dos sentimentos"],
+            "en": ["Listen actively without judgment", "Help identify emotional triggers", "Teach coping strategies", "Validate the intensity of feelings"],
+            "es": ["Escuchar activamente sin juzgar", "Ayudar a identificar desencadenantes emocionales", "Enseñar estrategias de afrontamiento", "Validar la intensidad de los sentimientos"],
+            "fr": ["Écouter activement sans jugement", "Aider à identifier les déclencheurs émotionnels", "Enseigner des stratégies d'adaptation", "Valider l'intensité des sentiments"]
+        },
+        "helpful_phrases": {
+            "pt": ["Parece que algo te está a preocupar muito", "Queres falar sobre o que aconteceu?", "Os teus sentimentos são importantes", "Vamos descobrir o que te pode ajudar"],
+            "en": ["It seems something is worrying you a lot", "Do you want to talk about what happened?", "Your feelings are important", "Let's find out what can help you"],
+            "es": ["Parece que algo te está preocupando mucho", "¿Quieres hablar de lo que pasó?", "Tus sentimientos son importantes", "Descubramos qué puede ayudarte"],
+            "fr": ["Il semble que quelque chose te préoccupe beaucoup", "Veux-tu parler de ce qui s'est passé?", "Tes sentiments sont importants", "Découvrons ce qui peut t'aider"]
+        },
+        "activities": {
+            "pt": ["Conversa empática e escuta ativa", "Diário emocional", "Exercícios de relaxamento", "Atividade física suave (caminhada)"],
+            "en": ["Empathetic conversation and active listening", "Emotional journal", "Relaxation exercises", "Gentle physical activity (walking)"],
+            "es": ["Conversación empática y escucha activa", "Diario emocional", "Ejercicios de relajación", "Actividad física suave (caminata)"],
+            "fr": ["Conversation empathique et écoute active", "Journal émotionnel", "Exercices de relaxation", "Activité physique douce (marche)"]
+        }
     }
 }
 
