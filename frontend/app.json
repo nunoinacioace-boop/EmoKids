@@ -20,10 +20,6 @@
       "buildNumber": "1"
     },
     "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#E91E63"
-      },
       "package": "com.familyemotions.app",
       "versionCode": 1,
       "permissions": [],
