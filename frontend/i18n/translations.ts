@@ -153,6 +153,10 @@ export interface Translations {
   activities: string;
   noSituationsRegistered: string;
   noSituationsText: string;
+  
+  // Additional translations for emotions screen
+  years: string;
+  attitudeNotFoundText: string;
 }
 
 export const translations: Record<string, Translations> = {
