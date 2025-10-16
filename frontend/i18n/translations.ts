@@ -614,7 +614,9 @@ export const translations: Record<string, Translations> = {
     spanish: "Español",
     french: "Francés",
     
-    // Emotional Attitudes
+    // Additional translations for emotions screen
+    years: "años",
+    attitudeNotFoundText: "Si no encuentra la actitud específica, elija la más cercana.",
   },
   
   fr: {
