@@ -92,7 +92,7 @@ export default function SugestoesScreen() {
       
       if (!childId || !attitudeId || childId === 'undefined' || attitudeId === 'undefined') {
         console.error('Invalid parameters:', { childId, attitudeId });
-        Alert.alert(translations.error, 'Parâmetros inválidos. Por favor, tente novamente a partir do início.');
+        Alert.alert(translations.error, translations.invalidParameters);
         router.back();
         return;
       }
