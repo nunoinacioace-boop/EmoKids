@@ -157,9 +157,9 @@ export default function SugestoesScreen() {
       console.error('❌ Erro ao registar situação:', error);
       
       if (Platform.OS === 'web') {
-        window.alert(`${translations.error}: Não foi possível registar a situação`);
+        window.alert(`${translations.error}: ${translations.couldNotRegisterSituation}`);
       } else {
-        Alert.alert(translations.error, 'Não foi possível registar a situação');
+        Alert.alert(translations.error, translations.couldNotRegisterSituation);
       }
     }
   };
