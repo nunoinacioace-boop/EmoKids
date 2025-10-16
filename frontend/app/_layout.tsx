@@ -11,15 +11,7 @@ export default function RootLayout() {
           screenOptions={{
             headerShown: false,
           }}
-        >
-          <Stack.Screen name="index" />
-          <Stack.Screen name="nova-situacao" />
-          <Stack.Screen name="historico" />
-          <Stack.Screen name="perfis" />
-          <Stack.Screen name="criar-perfil" />
-          <Stack.Screen name="selecionar-atitude" />
-          <Stack.Screen name="sugestoes" />
-        </Stack>
+        />
       </AppProvider>
     </LanguageProvider>
   );
