@@ -266,6 +266,38 @@ SUGGESTION_TRANSLATIONS = {
             "es": ["Dibujar los sentimientos", "Contar hasta 10 juntos", "Técnica del 'lugar tranquilo'", "Juego de identificar emociones"],
             "fr": ["Dessiner les sentiments", "Compter jusqu'à 10 ensemble", "Technique de l'endroit calme", "Jeu d'identification des émotions"]
         }
+    },
+    "birra_7_12": {
+        "title": {
+            "pt": "Estratégias para Gerir Frustração em Crianças Escolares",
+            "en": "Strategies for Managing Frustration in School-Age Children",
+            "es": "Estrategias para Gestionar la Frustración en Niños en Edad Escolar",
+            "fr": "Stratégies pour Gérer la Frustration chez les Enfants d'Âge Scolaire"
+        },
+        "description": {
+            "pt": "Abordagens para crianças que conseguem verbalizar melhor as emoções",
+            "en": "Approaches for children who can better verbalize emotions",
+            "es": "Enfoques para niños que pueden verbalizar mejor las emociones",
+            "fr": "Approches pour les enfants qui peuvent mieux verbaliser les émotions"
+        },
+        "techniques": {
+            "pt": ["Conversar sobre as causas da frustração", "Ensinar técnicas de autorregulação", "Estabelecer limites claros mas flexíveis", "Envolver na resolução de problemas"],
+            "en": ["Discuss the causes of frustration", "Teach self-regulation techniques", "Establish clear but flexible limits", "Involve in problem-solving"],
+            "es": ["Conversar sobre las causas de la frustración", "Enseñar técnicas de autorregulación", "Establecer límites claros pero flexibles", "Involucrar en la resolución de problemas"],
+            "fr": ["Discuter des causes de la frustration", "Enseigner des techniques d'autorégulation", "Établir des limites claires mais flexibles", "Impliquer dans la résolution de problèmes"]
+        },
+        "helpful_phrases": {
+            "pt": ["Percebo que isto é muito frustrante para ti", "Vamos pensar numa solução juntos", "É normal sentires-te assim às vezes", "Que tal tentarmos uma abordagem diferente?"],
+            "en": ["I understand this is very frustrating for you", "Let's think of a solution together", "It's normal to feel this way sometimes", "How about we try a different approach?"],
+            "es": ["Entiendo que esto es muy frustrante para ti", "Pensemos en una solución juntos", "Es normal sentirse así a veces", "¿Qué tal si probamos un enfoque diferente?"],
+            "fr": ["Je comprends que c'est très frustrant pour toi", "Pensons à une solution ensemble", "C'est normal de se sentir ainsi parfois", "Et si on essayait une approche différente?"]
+        },
+        "activities": {
+            "pt": ["Exercícios de respiração profunda", "Escrever sobre os sentimentos", "Atividade física para libertar tensão", "Técnicas de mindfulness adaptadas"],
+            "en": ["Deep breathing exercises", "Writing about feelings", "Physical activity to release tension", "Adapted mindfulness techniques"],
+            "es": ["Ejercicios de respiración profunda", "Escribir sobre los sentimientos", "Actividad física para liberar tensión", "Técnicas de mindfulness adaptadas"],
+            "fr": ["Exercices de respiration profonde", "Écrire sur les sentiments", "Activité physique pour libérer la tension", "Techniques de pleine conscience adaptées"]
+        }
     }
 }
 
