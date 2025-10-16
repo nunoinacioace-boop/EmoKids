@@ -458,6 +458,198 @@ SUGGESTION_TRANSLATIONS = {
             "es": ["Conversación empática y escucha activa", "Diario emocional", "Ejercicios de relajación", "Actividad física suave (caminata)"],
             "fr": ["Conversation empathique et écoute active", "Journal émotionnel", "Exercices de relaxation", "Activité physique douce (marche)"]
         }
+    },
+    "agressividade_4_6": {
+        "title": {
+            "pt": "Gerir Comportamento Agressivo",
+            "en": "Managing Aggressive Behavior",
+            "es": "Gestionar Comportamiento Agresivo",
+            "fr": "Gérer le Comportement Agressif"
+        },
+        "description": {
+            "pt": "Estratégias para redirecionar agressividade de forma construtiva",
+            "en": "Strategies to redirect aggression constructively",
+            "es": "Estrategias para redirigir la agresividad de forma constructiva",
+            "fr": "Stratégies pour rediriger l'agressivité de manière constructive"
+        },
+        "techniques": {
+            "pt": ["Manter-se calmo e firme", "Remover a criança da situação", "Ensinar formas alternativas de expressar raiva", "Estabelecer limites claros"],
+            "en": ["Stay calm and firm", "Remove the child from the situation", "Teach alternative ways to express anger", "Establish clear limits"],
+            "es": ["Mantener la calma y firmeza", "Sacar al niño de la situación", "Enseñar formas alternativas de expresar ira", "Establecer límites claros"],
+            "fr": ["Rester calme et ferme", "Retirer l'enfant de la situation", "Enseigner des moyens alternatifs d'exprimer la colère", "Établir des limites claires"]
+        },
+        "helpful_phrases": {
+            "pt": ["Não podes bater, mas podes dizer que estás zangado", "Vou manter-te e aos outros seguros", "Quando te acalmares, podemos resolver isto", "A tua raiva é válida, mas precisamos de formas seguras de a expressar"],
+            "en": ["You can't hit, but you can say you're angry", "I will keep you and others safe", "When you calm down, we can solve this", "Your anger is valid, but we need safe ways to express it"],
+            "es": ["No puedes golpear, pero puedes decir que estás enojado", "Mantendré seguros a ti y a los demás", "Cuando te calmes, podemos resolver esto", "Tu ira es válida, pero necesitamos formas seguras de expresarla"],
+            "fr": ["Tu ne peux pas frapper, mais tu peux dire que tu es en colère", "Je vais te garder en sécurité, toi et les autres", "Quand tu te calmeras, nous pourrons résoudre cela", "Ta colère est valide, mais nous avons besoin de moyens sûrs pour l'exprimer"]
+        },
+        "activities": {
+            "pt": ["Socar uma almofada", "Correr ou fazer exercício", "Desenhar a raiva", "Respiração de 'soprar velas'"],
+            "en": ["Punch a pillow", "Run or exercise", "Draw the anger", "Blow out candles breathing"],
+            "es": ["Golpear una almohada", "Correr o hacer ejercicio", "Dibujar la ira", "Respiración de 'soplar velas'"],
+            "fr": ["Frapper un oreiller", "Courir ou faire de l'exercice", "Dessiner la colère", "Respiration de 'souffler les bougies'"]
+        }
+    },
+    "agressividade_7_12": {
+        "title": {
+            "pt": "Canalização Construtiva da Raiva",
+            "en": "Constructive Channeling of Anger",
+            "es": "Canalización Constructiva de la Ira",
+            "fr": "Canalisation Constructive de la Colère"
+        },
+        "description": {
+            "pt": "Ensinar autorregulação e expressão saudável da raiva",
+            "en": "Teaching self-regulation and healthy anger expression",
+            "es": "Enseñar autorregulación y expresión saludable de la ira",
+            "fr": "Enseigner l'autorégulation et l'expression saine de la colère"
+        },
+        "techniques": {
+            "pt": ["Identificar sinais de aviso da raiva", "Ensinar técnicas de pausa e reflexão", "Praticar comunicação assertiva", "Estabelecer consequências claras"],
+            "en": ["Identify anger warning signs", "Teach pause and reflection techniques", "Practice assertive communication", "Establish clear consequences"],
+            "es": ["Identificar señales de advertencia de la ira", "Enseñar técnicas de pausa y reflexión", "Practicar comunicación asertiva", "Establecer consecuencias claras"],
+            "fr": ["Identifier les signes avant-coureurs de la colère", "Enseigner des techniques de pause et de réflexion", "Pratiquer la communication assertive", "Établir des conséquences claires"]
+        },
+        "helpful_phrases": {
+            "pt": ["Percebo que estás muito zangado, mas bater não resolve", "Vamos parar e respirar antes de reagir", "Como podes expressar isso com palavras?", "Que estratégia queres tentar desta vez?"],
+            "en": ["I understand you're very angry, but hitting doesn't solve it", "Let's stop and breathe before reacting", "How can you express that with words?", "What strategy do you want to try this time?"],
+            "es": ["Entiendo que estás muy enojado, pero golpear no resuelve", "Vamos a parar y respirar antes de reaccionar", "¿Cómo puedes expresar eso con palabras?", "¿Qué estrategia quieres intentar esta vez?"],
+            "fr": ["Je comprends que tu es très en colère, mais frapper ne résout pas", "Arrêtons-nous et respirons avant de réagir", "Comment peux-tu exprimer cela avec des mots?", "Quelle stratégie veux-tu essayer cette fois?"]
+        },
+        "activities": {
+            "pt": ["Técnica do 'semáforo emocional'", "Escrever sobre a raiva", "Exercício físico intenso", "Role-play de situações difíceis"],
+            "en": ["Emotional traffic light technique", "Write about anger", "Intense physical exercise", "Role-play difficult situations"],
+            "es": ["Técnica del 'semáforo emocional'", "Escribir sobre la ira", "Ejercicio físico intenso", "Juego de roles de situaciones difíciles"],
+            "fr": ["Technique du 'feu de circulation émotionnel'", "Écrire sur la colère", "Exercice physique intense", "Jeu de rôle de situations difficiles"]
+        }
+    },
+    "euforia_4_6": {
+        "title": {
+            "pt": "Canalizar Energia Excessiva",
+            "en": "Channeling Excessive Energy",
+            "es": "Canalizar Energía Excesiva",
+            "fr": "Canaliser l'Énergie Excessive"
+        },
+        "description": {
+            "pt": "Ajudar crianças muito excitadas a encontrar equilíbrio",
+            "en": "Help very excited children find balance",
+            "es": "Ayudar a niños muy excitados a encontrar equilibrio",
+            "fr": "Aider les enfants très excités à trouver l'équilibre"
+        },
+        "techniques": {
+            "pt": ["Criar atividades físicas estruturadas", "Estabelecer momentos de calma obrigatórios", "Usar técnicas de respiração", "Reduzir estímulos do ambiente"],
+            "en": ["Create structured physical activities", "Establish mandatory calm moments", "Use breathing techniques", "Reduce environmental stimuli"],
+            "es": ["Crear actividades físicas estructuradas", "Establecer momentos de calma obligatorios", "Usar técnicas de respiración", "Reducir estímulos del ambiente"],
+            "fr": ["Créer des activités physiques structurées", "Établir des moments de calme obligatoires", "Utiliser des techniques de respiration", "Réduire les stimuli environnementaux"]
+        },
+        "helpful_phrases": {
+            "pt": ["Vejo que tens muita energia!", "Vamos usar essa energia de forma divertida", "Agora é hora de acalmar o corpo", "Respira comigo para te sentires melhor"],
+            "en": ["I see you have a lot of energy!", "Let's use that energy in a fun way", "Now it's time to calm the body", "Breathe with me to feel better"],
+            "es": ["¡Veo que tienes mucha energía!", "Usemos esa energía de forma divertida", "Ahora es hora de calmar el cuerpo", "Respira conmigo para sentirte mejor"],
+            "fr": ["Je vois que tu as beaucoup d'énergie!", "Utilisons cette énergie de manière amusante", "Maintenant il est temps de calmer le corps", "Respire avec moi pour te sentir mieux"]
+        },
+        "activities": {
+            "pt": ["Dança livre seguida de relaxamento", "Corrida no jardim", "Yoga para crianças", "Atividade sensorial calmante"],
+            "en": ["Free dance followed by relaxation", "Running in the garden", "Yoga for children", "Calming sensory activity"],
+            "es": ["Baile libre seguido de relajación", "Correr en el jardín", "Yoga para niños", "Actividad sensorial calmante"],
+            "fr": ["Danse libre suivie de relaxation", "Course dans le jardin", "Yoga pour enfants", "Activité sensorielle apaisante"]
+        }
+    },
+    "euforia_7_12": {
+        "title": {
+            "pt": "Autorregulação e Controlo de Impulsos",
+            "en": "Self-Regulation and Impulse Control",
+            "es": "Autorregulación y Control de Impulsos",
+            "fr": "Autorégulation et Contrôle des Impulsions"
+        },
+        "description": {
+            "pt": "Ensinar crianças a gerir excitement e hiperatividade",
+            "en": "Teach children to manage excitement and hyperactivity",
+            "es": "Enseñar a los niños a gestionar la excitación y la hiperactividad",
+            "fr": "Apprendre aux enfants à gérer l'excitation et l'hyperactivité"
+        },
+        "techniques": {
+            "pt": ["Praticar técnicas de autorregulação", "Criar rotinas de 'arrefecimento'", "Usar timers para atividades", "Ensinar consciência corporal"],
+            "en": ["Practice self-regulation techniques", "Create cool-down routines", "Use timers for activities", "Teach body awareness"],
+            "es": ["Practicar técnicas de autorregulación", "Crear rutinas de 'enfriamiento'", "Usar temporizadores para actividades", "Enseñar conciencia corporal"],
+            "fr": ["Pratiquer des techniques d'autorégulation", "Créer des routines de 'refroidissement'", "Utiliser des minuteries pour les activités", "Enseigner la conscience corporelle"]
+        },
+        "helpful_phrases": {
+            "pt": ["Pareces muito animado! Como podemos canalizar essa energia?", "Vamos tentar acalmar o corpo e a mente", "Consegues sentir como o teu coração está a bater?", "Que tal tentarmos uma atividade mais calma?"],
+            "en": ["You seem very excited! How can we channel that energy?", "Let's try to calm the body and mind", "Can you feel how your heart is beating?", "How about we try a calmer activity?"],
+            "es": ["¡Pareces muy emocionado! ¿Cómo podemos canalizar esa energía?", "Intentemos calmar el cuerpo y la mente", "¿Puedes sentir cómo late tu corazón?", "¿Qué tal si probamos una actividad más tranquila?"],
+            "fr": ["Tu sembles très excité! Comment pouvons-nous canaliser cette énergie?", "Essayons de calmer le corps et l'esprit", "Peux-tu sentir comment ton cœur bat?", "Et si on essayait une activité plus calme?"]
+        },
+        "activities": {
+            "pt": ["Exercícios de mindfulness", "Atividade física seguida de relaxamento", "Técnicas de respiração 4-7-8", "Desenho ou escrita livre"],
+            "en": ["Mindfulness exercises", "Physical activity followed by relaxation", "4-7-8 breathing techniques", "Free drawing or writing"],
+            "es": ["Ejercicios de mindfulness", "Actividad física seguida de relajación", "Técnicas de respiración 4-7-8", "Dibujo o escritura libre"],
+            "fr": ["Exercices de pleine conscience", "Activité physique suivie de relaxation", "Techniques de respiration 4-7-8", "Dessin ou écriture libre"]
+        }
+    },
+    "ansiedade_7_12": {
+        "title": {
+            "pt": "Gestão de Preocupações e Medos",
+            "en": "Managing Worries and Fears",
+            "es": "Gestión de Preocupaciones y Miedos",
+            "fr": "Gestion des Inquiétudes et des Peurs"
+        },
+        "description": {
+            "pt": "Estratégias para crianças que experienciam ansiedade",
+            "en": "Strategies for children experiencing anxiety",
+            "es": "Estrategias para niños que experimentan ansiedad",
+            "fr": "Stratégies pour les enfants qui vivent de l'anxiété"
+        },
+        "techniques": {
+            "pt": ["Validar preocupações sem minimizar", "Ensinar técnicas de respiração", "Criar planos de enfrentamento", "Praticar exposição gradual a medos"],
+            "en": ["Validate concerns without minimizing", "Teach breathing techniques", "Create coping plans", "Practice gradual exposure to fears"],
+            "es": ["Validar preocupaciones sin minimizar", "Enseñar técnicas de respiración", "Crear planes de afrontamiento", "Practicar exposición gradual a miedos"],
+            "fr": ["Valider les préoccupations sans minimiser", "Enseigner des techniques de respiration", "Créer des plans d'adaptation", "Pratiquer l'exposition graduelle aux peurs"]
+        },
+        "helpful_phrases": {
+            "pt": ["Entendo que te sintas preocupado", "Vamos pensar no que realmente pode acontecer", "Já passaste por situações difíceis antes", "Que estratégias te costumam ajudar?"],
+            "en": ["I understand you feel worried", "Let's think about what can really happen", "You've been through difficult situations before", "What strategies usually help you?"],
+            "es": ["Entiendo que te sientas preocupado", "Pensemos en lo que realmente puede pasar", "Ya has pasado por situaciones difíciles antes", "¿Qué estrategias suelen ayudarte?"],
+            "fr": ["Je comprends que tu te sentes inquiet", "Pensons à ce qui peut vraiment arriver", "Tu as déjà traversé des situations difficiles", "Quelles stratégies t'aident habituellement?"]
+        },
+        "activities": {
+            "pt": ["Caixa de ferramentas de ansiedade", "Exercícios de respiração quadrada", "Técnica dos '5 sentidos'", "Planeamento de situações temidas"],
+            "en": ["Anxiety toolbox", "Square breathing exercises", "'5 senses' technique", "Planning feared situations"],
+            "es": ["Caja de herramientas de ansiedad", "Ejercicios de respiración cuadrada", "Técnica de los '5 sentidos'", "Planificación de situaciones temidas"],
+            "fr": ["Boîte à outils d'anxiété", "Exercices de respiration carrée", "Technique des '5 sens'", "Planification des situations redoutées"]
+        }
+    },
+    "ansiedade_13_18": {
+        "title": {
+            "pt": "Apoio a Adolescentes com Ansiedade",
+            "en": "Supporting Adolescents with Anxiety",
+            "es": "Apoyo a Adolescentes con Ansiedad",
+            "fr": "Soutien aux Adolescents avec Anxiété"
+        },
+        "description": {
+            "pt": "Estratégias para lidar com ansiedade na adolescência",
+            "en": "Strategies for dealing with anxiety in adolescence",
+            "es": "Estrategias para lidiar con la ansiedad en la adolescencia",
+            "fr": "Stratégies pour faire face à l'anxiété à l'adolescence"
+        },
+        "techniques": {
+            "pt": ["Promover autonomia no coping", "Ensinar técnicas de reestruturação cognitiva", "Incentivar atividade física regular", "Criar rede de apoio social"],
+            "en": ["Promote autonomy in coping", "Teach cognitive restructuring techniques", "Encourage regular physical activity", "Create social support network"],
+            "es": ["Promover autonomía en el afrontamiento", "Enseñar técnicas de reestructuración cognitiva", "Fomentar actividad física regular", "Crear red de apoyo social"],
+            "fr": ["Promouvoir l'autonomie dans l'adaptation", "Enseigner des techniques de restructuration cognitive", "Encourager l'activité physique régulière", "Créer un réseau de soutien social"]
+        },
+        "helpful_phrases": {
+            "pt": ["A ansiedade é mais comum do que pensas", "Tens ferramentas para lidar com isto", "Não tens que enfrentar isto sozinho", "É corajoso pedires ajuda quando precisas"],
+            "en": ["Anxiety is more common than you think", "You have tools to deal with this", "You don't have to face this alone", "It's brave to ask for help when you need it"],
+            "es": ["La ansiedad es más común de lo que piensas", "Tienes herramientas para lidiar con esto", "No tienes que enfrentar esto solo", "Es valiente pedir ayuda cuando la necesitas"],
+            "fr": ["L'anxiété est plus courante que tu ne le penses", "Tu as des outils pour faire face à cela", "Tu n'as pas à affronter cela seul", "C'est courageux de demander de l'aide quand tu en as besoin"]
+        },
+        "activities": {
+            "pt": ["Apps de meditação e mindfulness", "Diário de pensamentos e sentimentos", "Atividade física de escolha", "Técnicas de relaxamento progressivo"],
+            "en": ["Meditation and mindfulness apps", "Thoughts and feelings journal", "Physical activity of choice", "Progressive relaxation techniques"],
+            "es": ["Apps de meditación y mindfulness", "Diario de pensamientos y sentimientos", "Actividad física de elección", "Técnicas de relajación progresiva"],
+            "fr": ["Applications de méditation et pleine conscience", "Journal de pensées et sentiments", "Activité physique au choix", "Techniques de relaxation progressive"]
+        }
     }
 }
 
