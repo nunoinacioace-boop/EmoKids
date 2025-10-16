@@ -315,6 +315,10 @@ export const translations: Record<string, Translations> = {
     activities: "Atividades",
     noSituationsRegistered: "Nenhuma situação registada",
     noSituationsText: "Comece a registar situações emocionais das suas crianças para ver análises e padrões aqui.",
+    
+    // Additional translations for emotions screen
+    years: "anos",
+    attitudeNotFoundText: "Se não encontrar a atitude específica, escolha a mais próxima.",
   },
   
   en: {
