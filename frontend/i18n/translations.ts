@@ -786,6 +786,8 @@ export const translations: Record<string, Translations> = {
     // Additional translations for emotions screen
     years: "ans",
     attitudeNotFoundText: "Si vous ne trouvez pas l'attitude spécifique, choisissez la plus proche.",
+    invalidParameters: "Paramètres invalides. Veuillez réessayer depuis le début.",
+    couldNotRegisterSituation: "Impossible d'enregistrer la situation",
   }
 };
 
