@@ -249,8 +249,7 @@ export default function SelecionarAtitudeScreen() {
             <Text style={styles.infoTitle}>{translations.tip}</Text>
           </View>
           <Text style={styles.infoText}>
-            {translations.attitudeTip} {childName} ({childAge} anos). 
-            Se não encontrar a atitude específica, escolha a mais próxima.
+            {translations.attitudeTip} {childName} ({childAge} {translations.years}). {translations.attitudeNotFoundText}
           </Text>
         </View>
       </ScrollView>
