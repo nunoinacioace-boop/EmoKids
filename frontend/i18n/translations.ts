@@ -614,7 +614,7 @@ export const translations: Record<string, Translations> = {
     spanish: "Español",
     french: "Francés",
     
-    // All Spanish translations are now complete
+    // Emotional Attitudes
   },
   
   fr: {
