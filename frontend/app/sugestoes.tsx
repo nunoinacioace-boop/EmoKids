@@ -228,7 +228,7 @@ export default function SugestoesScreen() {
         <View style={styles.situationSummary}>
           <View style={styles.summaryItem}>
             <Ionicons name="person" size={16} color="#E91E63" />
-            <Text style={styles.summaryText}>{childName} ({childAge} anos)</Text>
+            <Text style={styles.summaryText}>{childName} ({childAge} {translations.years})</Text>
           </View>
           <View style={styles.summaryItem}>
             <Ionicons name="information-circle" size={16} color="#6C757D" />
