@@ -199,7 +199,7 @@ export default function SelecionarAtitudeScreen() {
           </View>
           <View>
             <Text style={styles.childName}>{childName}</Text>
-            <Text style={styles.childAge}>{childAge} anos</Text>
+            <Text style={styles.childAge}>{childAge} {translations.years}</Text>
           </View>
         </View>
 
