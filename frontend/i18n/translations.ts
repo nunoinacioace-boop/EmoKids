@@ -157,6 +157,8 @@ export interface Translations {
   // Additional translations for emotions screen
   years: string;
   attitudeNotFoundText: string;
+  invalidParameters: string;
+  couldNotRegisterSituation: string;
 }
 
 export const translations: Record<string, Translations> = {
