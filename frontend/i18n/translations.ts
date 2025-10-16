@@ -774,6 +774,10 @@ export const translations: Record<string, Translations> = {
     activities: "Activités",
     noSituationsRegistered: "Aucune situation enregistrée",
     noSituationsText: "Commencez à enregistrer les situations émotionnelles de vos enfants pour voir les analyses et les modèles ici.",
+    
+    // Additional translations for emotions screen
+    years: "ans",
+    attitudeNotFoundText: "Si vous ne trouvez pas l'attitude spécifique, choisissez la plus proche.",
   }
 };
 
