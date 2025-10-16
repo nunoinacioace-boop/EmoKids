@@ -1,17 +1,20 @@
 {
   "expo": {
     "name": "emokids",
-    "slug": "emokids", 
+    "slug": "emokids",
     "version": "1.0.0",
     "owner": "nunoinacio",
-    "projectId": "emokids",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "family-emotions",
     "userInterfaceStyle": "automatic",
     "description": "App para ajudar pais a gerir as emoções das crianças com sugestões personalizadas",
     "privacy": "public",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
@@ -25,15 +28,11 @@
       },
       "package": "com.familyemotions.app",
       "versionCode": 1,
-      "compileSdkVersion": 34,
-      "targetSdkVersion": 34,
       "permissions": [],
-      "edgeToEdgeEnabled": true,
-      "jsEngine": "jsc"
+      "edgeToEdgeEnabled": true
     },
     "web": {
       "bundler": "metro",
-      "output": "static",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
