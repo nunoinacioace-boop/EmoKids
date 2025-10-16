@@ -5,11 +5,9 @@
     "version": "1.0.0",
     "owner": "nunoinacio",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
     "scheme": "family-emotions",
     "userInterfaceStyle": "automatic",
     "description": "App para ajudar pais a gerir as emoções das crianças com sugestões personalizadas",
-    "privacy": "public",
     "platforms": [
       "ios",
       "android",
