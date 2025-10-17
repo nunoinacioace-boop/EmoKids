@@ -16,11 +16,11 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.familyemotions.app",
+      "bundleIdentifier": "com.nunoinacio.app",
       "buildNumber": "1"
     },
     "android": {
-      "package": "com.familyemotions.app",
+      "package": "com.nunoinacio.app",
       "versionCode": 1,
       "permissions": [],
       "edgeToEdgeEnabled": true
